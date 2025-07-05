@@ -30,11 +30,12 @@ const Signup = () => {
     return (
         <div className="min-h-screen flex items-center justify-center px-4">
             <div className="w-full xmd:w-1/2 xmd:p-8 rounded-lg">
-                <Link to={"/"}>
-                    <div className="flex justify-center items-center mb-4">
+
+                <div className="flex justify-center items-center mb-4">
+                    <Link to={"/"}>
                         <img src={ImageProvider.logo} alt="Logo" className="h-20" />
-                    </div>
-                </Link>
+                    </Link>
+                </div>
 
                 <form
                     className="space-y-4 xmd:w-8/12 mx-auto"

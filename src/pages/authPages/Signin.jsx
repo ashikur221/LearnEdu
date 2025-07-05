@@ -23,12 +23,11 @@ const Signin = () => {
         <div className="min-h-screen flex items-center justify-center  px-4">
             <div className="w-full xmd:w-1/2 xmd:p-8 rounded-lg">
                 {/* Logo */}
-                <Link to={"/"}>
-                    <div className="flex justify-center items-center mb-4">
+                <div className="flex justify-center items-center mb-4">
+                    <Link to={"/"}>
                         <img src={ImageProvider.logo} alt="Logo" className="h-20" />
-
-                    </div>
-                </Link>
+                    </Link>
+                </div>
 
                 {/* Heading */}
                 <h2 className="text-center text-xl xmd:text-3xl font-semibold text-gray-800  mb-6 font-merriweather">
@@ -96,7 +95,7 @@ const Signin = () => {
 
                         </div>
                         <Link
-                            to="/forgot-password"
+                            to="/forget-password"
                             className="hover:underline"
                         >
                             Forgot password?
