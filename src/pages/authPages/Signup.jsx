@@ -85,7 +85,7 @@ const Signup = () => {
                             type="text"
                             placeholder="Enter your name"
                             {...register("name", { required: "Full name is required" })}
-                            className={`w-full px-4 py-2 border bg-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.name}`}
+                            className={`w-full px-4 py-2 border bg-gray-200 rounded-md placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.name}`}
                         />
                         {errors.name && (
                             <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>
@@ -104,7 +104,7 @@ const Signup = () => {
                                     message: "Invalid email address",
                                 },
                             })}
-                            className={`w-full px-4 py-2 border bg-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.email}`}
+                            className={`w-full px-4 py-2 border placeholder:text-gray-400 bg-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.email}`}
                         />
                         {errors.email && (
                             <p className="text-xs text-red-500 mt-1">
@@ -125,10 +125,10 @@ const Signup = () => {
                                     message: "Password must be at least 6 characters",
                                 },
                             })}
-                            className={`w-full px-4 py-2 border bg-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.password}`}
+                            className={`w-full px-4 py-2 border placeholder:text-gray-400 bg-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.password}`}
                         />
                         <div
-                            className="absolute top-9 right-3 cursor-pointer"
+                            className="absolute top-10 right-3 cursor-pointer"
                             onClick={() => setShowPassword(!showPassword)}
                         >
                             {showPassword ? <FaEyeSlash /> : <FaEye />}
@@ -150,10 +150,10 @@ const Signup = () => {
                                 validate: (value) =>
                                     value === watch("password") || "Passwords do not match",
                             })}
-                            className={`w-full px-4 py-2 border bg-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.password_confirmation}`}
+                            className={`w-full px-4 py-2 placeholder:text-gray-400 border bg-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.password_confirmation}`}
                         />
                         <div
-                            className="absolute top-9 right-3 cursor-pointer"
+                            className="absolute top-10 right-3 cursor-pointer"
                             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                         >
                             {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}

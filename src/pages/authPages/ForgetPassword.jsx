@@ -69,7 +69,7 @@ const ForgetPassword = () => {
                     {/* Submit */}
                     <button
                         type="submit"
-                        className="w-full bg-theme-primary text-white py-2 rounded-full border cursor-pointer transition transform hover:scale-105 duration-150 delay-100"
+                        className="w-full bg-theme-primary text-white py-4 rounded-full border cursor-pointer transition transform hover:scale-105 duration-150 delay-100"
                     >
                         Continue
                     </button>
