@@ -1,6 +1,8 @@
 import Dashboard from "@/components/admin/Dashboard";
 import AdminLayout from "@/layout/AdminLayout";
 import Layout from "@/layout/Layout";
+import Signin from "@/pages/authPages/Signin";
+import Signup from "@/pages/authPages/Signup";
 import Home from "@/pages/home/Home";
 
 
@@ -29,6 +31,17 @@ const router = createBrowserRouter([
       },
     ],
   },
+
+  // auth routes  
+  {
+    path: "/signup",
+    element: <Signup />,
+  },
+  {
+    path: "/signin",
+    element: <Signin />
+  }
+
 ]);
 
 export default router;
