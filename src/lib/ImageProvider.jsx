@@ -27,6 +27,10 @@ import rocket from "@/assets/images/rocket.png";
 import batch from "@/assets/images/batch.png";
 import mat from "@/assets/images/mat.png";
 import newsletter from "@/assets/images/newsletter.png";
+import blog from "@/assets/images/blog.png";
+import blog1 from "@/assets/images/blog1.png";
+import blog2 from "@/assets/images/blog2.png";
+import footer from "@/assets/images/footer.png";
 
 export const ImageProvider = {
   logo: logo,
@@ -58,4 +62,8 @@ export const ImageProvider = {
   batch,
   mat,
   newsletter,
+  blog,
+  blog1,
+  blog2,
+  footer,
 };
