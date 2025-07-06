@@ -23,6 +23,9 @@ import facebook from "@/assets/images/facebook.png";
 import twitter from "@/assets/images/twitter.png";
 import linkedin from "@/assets/images/linkedin.png";
 import behance from "@/assets/images/behance.png";
+import rocket from "@/assets/images/rocket.png";
+import batch from "@/assets/images/batch.png";
+import mat from "@/assets/images/mat.png";
 
 export const ImageProvider = {
   logo: logo,
@@ -50,4 +53,7 @@ export const ImageProvider = {
   twitter,
   linkedin,
   behance,
+  rocket,
+  batch,
+  mat,
 };

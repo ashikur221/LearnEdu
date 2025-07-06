@@ -166,8 +166,14 @@ const OurInstructor = () => {
       </Swiper>
 
       <div className="flex items-center justify-center mt-12">
-        <CommonButton className="w-[14%] flex items-center justify-center gap-2">
-          Join Us <ChevronRight size={20} />
+        <CommonButton className="w-[14%] group flex items-center justify-center gap-2 overflow-hidden">
+          <span className="transform transition-all duration-300 group-hover:-translate-x-2">
+            Join Us
+          </span>
+          <ChevronRight
+            size={20}
+            className="transform transition-all duration-300 group-hover:translate-x-1"
+          />
         </CommonButton>
       </div>
     </div>
