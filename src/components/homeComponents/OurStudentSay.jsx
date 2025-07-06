@@ -111,7 +111,7 @@ const OurStudentSay = () => {
         <button className="prev-btn border border-theme-primary text-theme-primary p-3  rounded-full hover:bg-theme-primary hover:text-white transform transition-all duration-200 ease-in-out cursor-pointer">
           <MoveLeft size={20} />
         </button>
-        <button className="prev-btn border border-theme-primary text-theme-primary p-3  rounded-full hover:bg-theme-primary hover:text-white transform transition-all duration-200 ease-in-out cursor-pointer">
+        <button className="next-btn border border-theme-primary text-theme-primary p-3  rounded-full hover:bg-theme-primary hover:text-white transform transition-all duration-200 ease-in-out cursor-pointer">
           <MoveRight size={20} />
         </button>
       </div>

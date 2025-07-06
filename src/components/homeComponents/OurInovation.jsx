@@ -26,7 +26,7 @@ const OurInovation = () => {
         </div>
 
         <div className="absolute -bottom-1 left-1/2 md:left-0 md:translate-x-0 -translate-x-1/2 md:w-[390px] w-[90%] bg-theme-primary h-[110px] rounded-tr-[70px] rounded-bl-[70px] flex items-center justify-center gap-4 px-4">
-          <div className="bg-white h-[60px] w-[60px] rounded-full flex items-center justify-center">
+          <div className="bg-white h-[60px] w-[60px] text-theme-secondary  rounded-full flex items-center justify-center">
             <Call className="w-6 h-6" />
           </div>
           <div className="text-white">

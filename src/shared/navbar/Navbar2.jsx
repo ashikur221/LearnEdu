@@ -1,5 +1,5 @@
 import { Popover } from "antd";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import SubLinkSection from "./SubLinkSection";
 import { IoMdArrowDropdown } from "react-icons/io";
@@ -51,6 +51,20 @@ const Navbar2 = () => {
       path: "/content",
     },
   ];
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 10) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const [openPopover, setOpenPopover] = useState(null);
   const location = useLocation();
@@ -60,7 +74,11 @@ const Navbar2 = () => {
     ?.sublinks.some((link) => location.pathname.startsWith(link.path));
 
   return (
-    <div className="bg-theme-primary py-3">
+    <div
+      className={`bg-theme-primary py-3 z-[999] transition-all duration-800 ${
+        scrolled ? "fixed top-0 left-0 w-full shadow-md" : "relative"
+      }`}
+    >
       <div className="section-padding-x">
         <div className="hidden md:flex justify-between items-center gap-4">
           <nav className="flex items-center xl:gap-8 gap-4 whitespace-nowrap">
