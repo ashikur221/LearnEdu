@@ -5,6 +5,8 @@ import nav1 from "@/assets/images/Nav1.png";
 import nav2 from "@/assets/images/Nav2.png";
 import homebanner from "@/assets/images/homebanner.png";
 import light from "@/assets/images/light.png";
+import inovation1 from "@/assets/images/inovation1.png";
+import inovation2 from "@/assets/images/inovation2.png";
 
 export const ImageProvider = {
   logo: logo,
@@ -14,4 +16,6 @@ export const ImageProvider = {
   nav2,
   homebanner,
   light,
+  inovation1,
+  inovation2,
 };

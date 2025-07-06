@@ -1,4 +1,5 @@
 import { HomeBanner } from "@/components/homeComponents/HomeBanner";
+import OurInovation from "@/components/homeComponents/OurInovation";
 import OurRating from "@/components/homeComponents/OurRating";
 import React from "react";
 import { ScrollRestoration } from "react-router-dom";
@@ -9,6 +10,7 @@ const Home = () => {
       <ScrollRestoration />
       <HomeBanner />
       <OurRating />
+      <OurInovation />
     </div>
   );
 };
