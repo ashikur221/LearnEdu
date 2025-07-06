@@ -19,6 +19,7 @@
 
   --color-theme-primary: #1f2a61;
   --color-theme-secondary: #d2a123;
+  --color-gray: #7f7f7f;
   --color-bg-custom: linear-gradient(red, yellow);
 
   /* breakpoint */
