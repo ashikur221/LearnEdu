@@ -7,6 +7,25 @@ import homebanner from "@/assets/images/homebanner.png";
 import light from "@/assets/images/light.png";
 import inovation1 from "@/assets/images/inovation1.png";
 import inovation2 from "@/assets/images/inovation2.png";
+import inovation3 from "@/assets/images/inovation3.png";
+import featuer from "@/assets/images/feature.png";
+import feature1 from "@/assets/images/feature1.png";
+import course from "@/assets/images/course.png";
+import icon from "@/assets/images/icon.png";
+import icon1 from "@/assets/images/icon1.png";
+import icon2 from "@/assets/images/icon2.png";
+import icon3 from "@/assets/images/icon3.png";
+import instructor from "@/assets/images/instructor.png";
+import instructor1 from "@/assets/images/instructor1.png";
+import instructor2 from "@/assets/images/instructor2.png";
+import instructor3 from "@/assets/images/instructor3.png";
+import facebook from "@/assets/images/facebook.png";
+import twitter from "@/assets/images/twitter.png";
+import linkedin from "@/assets/images/linkedin.png";
+import behance from "@/assets/images/behance.png";
+import rocket from "@/assets/images/rocket.png";
+import batch from "@/assets/images/batch.png";
+import mat from "@/assets/images/mat.png";
 import newsletter from "@/assets/images/newsletter.png";
 
 export const ImageProvider = {
@@ -19,5 +38,24 @@ export const ImageProvider = {
   light,
   inovation1,
   inovation2,
+  inovation3,
+  featuer,
+  feature1,
+  course,
+  icon,
+  icon1,
+  icon2,
+  icon3,
+  instructor,
+  instructor1,
+  instructor2,
+  instructor3,
+  facebook,
+  twitter,
+  linkedin,
+  behance,
+  rocket,
+  batch,
+  mat,
   newsletter,
 };
