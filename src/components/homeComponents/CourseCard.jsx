@@ -187,7 +187,7 @@ const CourseCard = () => {
           </div>
         ))}
       </div>
-      <div className="flex items-center justify-end mt-6">
+      <div className="flex items-center justify-end mt-6    ">
         <button className="px-6 py-2 md:py-3.5 text-sm font-medium rounded-full text-theme-primary border border-theme-primary hover:bg-theme-secondary hover:text-white hover:border-theme-secondary transition cursor-pointer">
           {" "}
           View All

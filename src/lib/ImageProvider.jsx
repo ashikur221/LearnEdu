@@ -15,6 +15,14 @@ import icon from "@/assets/images/icon.png";
 import icon1 from "@/assets/images/icon1.png";
 import icon2 from "@/assets/images/icon2.png";
 import icon3 from "@/assets/images/icon3.png";
+import instructor from "@/assets/images/instructor.png";
+import instructor1 from "@/assets/images/instructor1.png";
+import instructor2 from "@/assets/images/instructor2.png";
+import instructor3 from "@/assets/images/instructor3.png";
+import facebook from "@/assets/images/facebook.png";
+import twitter from "@/assets/images/twitter.png";
+import linkedin from "@/assets/images/linkedin.png";
+import behance from "@/assets/images/behance.png";
 
 export const ImageProvider = {
   logo: logo,
@@ -34,4 +42,12 @@ export const ImageProvider = {
   icon1,
   icon2,
   icon3,
+  instructor,
+  instructor1,
+  instructor2,
+  instructor3,
+  facebook,
+  twitter,
+  linkedin,
+  behance,
 };
