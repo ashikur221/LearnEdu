@@ -6,6 +6,7 @@ import OverviewSection from "./OverviewSection";
 import { Link } from "react-router-dom";
 import CurriculumSection from "./CurriculumSection";
 import InstructorSection from "./InstructorSection";
+import ReviewSection from "./ReviewSection";
 
 
 
@@ -40,7 +41,7 @@ export default function CourseTabs({ courseData, data2 }) {
         ),
         Review: (
             <div>
-                {/* <ReviewSection rattings={data2} allData={data} /> */}
+                <ReviewSection rattings={data2} allData={courseData} />
             </div>
         ),
     };
