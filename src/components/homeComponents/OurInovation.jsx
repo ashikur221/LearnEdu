@@ -64,7 +64,7 @@ const OurInovation = () => {
           </p>
         </Title>
         <div className="mt-8 flex flex-row gap-6">
-          <div className="borer-r border-dashed pr-6">
+          <div className="border-r-2 border-dashed pr-6">
             <h3 className="text-lg lg:text-3xl font-semibold mb-2">2.6k</h3>
             <p className="text-gray">Successfully Trained</p>
           </div>

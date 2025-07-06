@@ -1,3 +1,4 @@
+import CourseCard from "@/components/homeComponents/CourseCard";
 import { HomeBanner } from "@/components/homeComponents/HomeBanner";
 import OurInovation from "@/components/homeComponents/OurInovation";
 import OurRating from "@/components/homeComponents/OurRating";
@@ -11,6 +12,7 @@ const Home = () => {
       <HomeBanner />
       <OurRating />
       <OurInovation />
+      <CourseCard />
     </div>
   );
 };
