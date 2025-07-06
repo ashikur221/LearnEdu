@@ -8,11 +8,13 @@ import Signin from "@/pages/authPages/Signin";
 import Signup from "@/pages/authPages/Signup";
 import VerifyOTP from "@/pages/authPages/VerifyOTP";
 import Home from "@/pages/home/Home";
+import CourseDetailsPage from "@/pages/student/course/CourseDetailsPage";
 
 
 import { createBrowserRouter } from "react-router-dom";
 
 const router = createBrowserRouter([
+  // student routes 
   {
     path: "/",
     element: <Layout />,
@@ -21,6 +23,10 @@ const router = createBrowserRouter([
         path: "/",
         element: <Home />,
       },
+      {
+        path: "/course-details",
+        element: <CourseDetailsPage />
+      }
 
     ],
   },
