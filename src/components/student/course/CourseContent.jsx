@@ -130,11 +130,11 @@ const response = {
     "review_statistics": {
         "5_star": {
             "count": 0,
-            "percentage": "0%"
+            "percentage": "20%"
         },
         "4_star": {
             "count": 0,
-            "percentage": "0%"
+            "percentage": "40%"
         },
         "3_star": {
             "count": 1,
@@ -142,11 +142,11 @@ const response = {
         },
         "2_star": {
             "count": 0,
-            "percentage": "0%"
+            "percentage": "30%"
         },
         "1_star": {
             "count": 0,
-            "percentage": "0%"
+            "percentage": "70%"
         }
     },
     "isEnroll": true,
