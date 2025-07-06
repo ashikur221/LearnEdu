@@ -230,7 +230,7 @@ const CourseContent = () => {
                 <div ref={leftSectionRef} className="w-full lg:w-3/4 space-y-6 lg:space-y-10">
                     <CourseLeftSection course={course} />
 
-                    <CourseTabs data={course} data2={response?.review_statistics} />
+                    <CourseTabs courseData={course} data2={response?.review_statistics} />
                 </div>
 
                 {/* right card */}
