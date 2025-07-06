@@ -26,6 +26,7 @@ import behance from "@/assets/images/behance.png";
 import rocket from "@/assets/images/rocket.png";
 import batch from "@/assets/images/batch.png";
 import mat from "@/assets/images/mat.png";
+import newsletter from "@/assets/images/newsletter.png";
 
 export const ImageProvider = {
   logo: logo,
@@ -56,4 +57,5 @@ export const ImageProvider = {
   rocket,
   batch,
   mat,
+  newsletter,
 };
