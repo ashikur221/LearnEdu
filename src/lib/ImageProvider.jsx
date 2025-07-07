@@ -31,6 +31,7 @@ import blog from "@/assets/images/blog.png";
 import blog1 from "@/assets/images/blog1.png";
 import blog2 from "@/assets/images/blog2.png";
 import footer from "@/assets/images/footer.png";
+import about from "@/assets/images/aboutus.png";
 
 export const ImageProvider = {
   logo: logo,
@@ -66,4 +67,5 @@ export const ImageProvider = {
   blog1,
   blog2,
   footer,
+  about,
 };
