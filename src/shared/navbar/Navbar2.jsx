@@ -42,7 +42,7 @@ const Navbar2 = () => {
     {
       id: 5,
       name: "Blog",
-      path: "/blog",
+      path: "/blogs",
     },
 
     {
