@@ -4,10 +4,12 @@ import ContactForm from '@/components/student/contact/ContactForm';
 import Newsletter from '@/components/student/course/Newsletter';
 import { ImageProvider2 } from '@/lib/ImageProvider2';
 import React from 'react';
+import { ScrollRestoration } from 'react-router-dom';
 
 const ContactPage = () => {
     return (
         <div>
+            <ScrollRestoration />
             <CommonBanner bannerImg={ImageProvider2.contactBanner} title="Contact Us" />
             <CommonPageWrapper>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
