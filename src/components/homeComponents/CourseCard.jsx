@@ -1,7 +1,9 @@
 import { Book, Clock, HalfStar, Star } from "@/assets/icon";
+import StarRating from "@/common/StartRating";
 import Title from "@/common/Title";
 import { ImageProvider } from "@/lib/ImageProvider";
 import React from "react";
+import { Link } from "react-router-dom";
 const courses = [
   {
     id: 1,
@@ -14,7 +16,7 @@ const courses = [
     lessons: "25 Lesson",
     price: "355$",
     oldPrice: "499$",
-    rating: "4.9",
+    rating: "3.9",
   },
   {
     id: 2,
@@ -129,7 +131,8 @@ const CourseCard = () => {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-12">
         {courses.map((course, index) => (
-          <div
+          <Link
+            to={`/course-details`}
             key={course.id}
             className="border-2 rounded-lg p-5 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:shadow-lg transform transition-all duration-500 ease-in-out cursor-pointer"
           >
@@ -175,16 +178,10 @@ const CourseCard = () => {
               </div>
               <div className="flex items-center gap-2">
                 <p>{course.rating}</p>
-                <div className="flex items-center gap-1">
-                  <Star />
-                  <Star />
-                  <Star />
-                  <Star />
-                  <HalfStar />
-                </div>
+                <StarRating rating={course.rating} />
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
       <div className="flex items-center justify-end mt-6    ">
