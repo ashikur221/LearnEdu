@@ -11,6 +11,7 @@ import {
 } from "@/assets/icon";
 import { ImageProvider } from "@/lib/ImageProvider";
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -61,16 +62,20 @@ const Footer = () => {
               Quick Link
             </h2>
             <ul className="mt-4 flex flex-col gap-3 text-[#FFFFFFCC] text-base">
-              {["Home", "About Us", "Course", "Blog", "Contact Us"].map(
-                (item, idx) => (
-                  <li
-                    key={idx}
-                    className="transition duration-200 ease-in-out hover:underline hover:translate-x-1 cursor-pointer"
-                  >
-                    {item}
-                  </li>
-                )
-              )}
+              {[
+                { label: "Home", path: "/" },
+                { label: "About Us", path: "/about-us" },
+                { label: "Course", path: "/course" },
+                { label: "Blog", path: "/blogs" },
+                { label: "Contact Us", path: "/contact-us" },
+              ].map((item, idx) => (
+                <li
+                  key={idx}
+                  className="transition duration-200 ease-in-out hover:underline hover:translate-x-1 cursor-pointer"
+                >
+                  <Link to={item.path}>{item.label}</Link>
+                </li>
+              ))}
             </ul>
           </div>
 
