@@ -32,6 +32,13 @@ import blog1 from "@/assets/images/blog1.png";
 import blog2 from "@/assets/images/blog2.png";
 import footer from "@/assets/images/footer.png";
 import about from "@/assets/images/aboutus.png";
+import ourservice from "@/assets/images/ourservice.png";
+import service from "@/assets/images/service.png";
+import service1 from "@/assets/images/service1.png";
+import service2 from "@/assets/images/service2.png";
+import featuree from "@/assets/images/featuree.png";
+import accordian from "@/assets/images/accordian.png";
+import flower from "@/assets/images/flower.png";
 
 export const ImageProvider = {
   logo: logo,
@@ -68,4 +75,11 @@ export const ImageProvider = {
   blog2,
   footer,
   about,
+  ourservice,
+  service,
+  service1,
+  service2,
+  featuree,
+  accordian,
+  flower,
 };

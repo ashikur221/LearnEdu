@@ -66,8 +66,8 @@ export const animateFromCenter = (element) => {
     },
   });
 };
+
 // framer motion
-// animations/slideAnimations.js
 export const slideInLeft = {
   hidden: { x: -100, opacity: 0 },
   visible: {
@@ -82,7 +82,7 @@ export const slideInRight = {
   visible: {
     x: 0,
     opacity: 1,
-    transition: { duration: 0.6, ease: [0.4, 0, 0.2, 1] },
+    transition: { duration: 0.6, ease: [0.6, 0, 0.4, 1] },
   },
 };
 
@@ -91,7 +91,7 @@ export const slideInBottom = {
   visible: {
     y: 0,
     opacity: 1,
-    transition: { duration: 0.6, ease: [0.4, 0, 0.2, 1] },
+    transition: { duration: 0.6, ease: [0.6, 0, 0.4, 1] },
   },
 };
 
@@ -100,6 +100,35 @@ export const slideInTop = {
   visible: {
     y: 0,
     opacity: 1,
-    transition: { duration: 0.6, ease: [0.4, 0, 0.2, 1] },
+    transition: { duration: 0.6, ease: [0.6, 0, 0.4, 1] },
+  },
+};
+
+export const zoomOut = {
+  hidden: {
+    scale: 1.2,
+    opacity: 0,
+  },
+  visible: {
+    scale: 1,
+    opacity: 1,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
+  },
+};
+export const zoomIn = {
+  hidden: {
+    scale: 0.8,
+    opacity: 0,
+  },
+  visible: {
+    scale: 1,
+    opacity: 1,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
   },
 };

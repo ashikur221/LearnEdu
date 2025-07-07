@@ -3,11 +3,19 @@ import CommonButton from "@/common/CommonButton";
 import Title from "@/common/Title";
 import { ImageProvider } from "@/lib/ImageProvider";
 import React from "react";
+import { motion } from "framer-motion";
+import { slideInLeft, slideInRight } from "@/animation/Animation";
 
 const OurInovation = () => {
   return (
     <div className="section-padding-x py-12 lg:py-24 flex flex-col md:flex-row gap-6 md:gap-12">
-      <div className="w-full md:w-[50%] relative">
+      <motion.div
+        className="w-full md:w-[50%] relative"
+        variants={slideInLeft}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+      >
         <div className="flex flex-col md:flex-row gap-6">
           <div className="h-[520px] w-[390px] rounded-tr-[70px] rounded-bl-[70px] overflow-hidden">
             <img
@@ -36,10 +44,16 @@ const OurInovation = () => {
             <p>+12124610547</p>
           </div>
         </div>
-      </div>
+      </motion.div>
 
-      <div className="w-full md:w-[50%] lg:mt-6">
-        <button className="group flex items-center gap-2 px-3 py-1 text-sm font-medium border border-theme-primary text-theme-secondary hover:bg-theme-secondary hover:text-white hover:border-theme-secondary rounded-full transition-all duration-300 cursor-pointer overflow-hidden">
+      <motion.div
+        className="w-full md:w-[50%] lg:mt-6"
+        variants={slideInRight}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+      >
+        <button className="group flex items-center gap-2 pl-1 pr-3 py-1 text-sm font-medium border border-theme-primary text-theme-secondary hover:bg-theme-secondary hover:text-white hover:border-theme-secondary rounded-full transition-all duration-300 cursor-pointer overflow-hidden">
           <span className="relative flex items-center gap-2">
             <img
               className="w-[30px] transition-all duration-300 group-hover:translate-x-2"
@@ -74,7 +88,7 @@ const OurInovation = () => {
           </div>
         </div>
         <CommonButton className="w-fit mt-8">Read More</CommonButton>
-      </div>
+      </motion.div>
     </div>
   );
 };

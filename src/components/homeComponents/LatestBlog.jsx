@@ -1,12 +1,20 @@
+import { slideInBottom, slideInLeft, slideInTop } from "@/animation/Animation";
 import CommonButton from "@/common/CommonButton";
 import Title from "@/common/Title";
 import { ImageProvider } from "@/lib/ImageProvider";
+import { motion } from "framer-motion";
 import React from "react";
 
 const LatestBlog = () => {
   return (
     <div className="section-padding-x py-12 flex flex-col md:flex-row gap-12 w-full">
-      <div className="w-full md:w-[50%]">
+      <motion.div
+        className="w-full md:w-[50%]"
+        variants={slideInLeft}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+      >
         <Title level="title48" className="!font-medium">
           Latest Blog
         </Title>
@@ -18,9 +26,15 @@ const LatestBlog = () => {
         </p>
         <CommonButton className="mt-4 w-[20%]">Read More</CommonButton>
         <img className="mt-8" src={ImageProvider.blog} alt="image" />
-      </div>
+      </motion.div>
       <div className="w-full md:w-[50%] space-y-6">
-        <div className="flex flex-col md:flex-row gap-6 items-center bg-theme-primary rounded-lg p-6">
+        <motion.div
+          className="flex flex-col md:flex-row gap-6 items-center bg-theme-primary rounded-lg p-6"
+          variants={slideInTop}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           <div className="w-full md:w-[40%]">
             <div className="relative overflow-hidden h-[300px] md:h-[350px] rounded-lg">
               <img
@@ -45,8 +59,14 @@ const LatestBlog = () => {
               Read More
             </CommonButton>
           </div>
-        </div>
-        <div className="flex flex-col md:flex-row gap-6 items-center bg-[#1F2A611A] rounded-lg p-6">
+        </motion.div>
+        <motion.div
+          className="flex flex-col md:flex-row gap-6 items-center bg-[#1F2A611A] rounded-lg p-6"
+          variants={slideInBottom}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           <div className="w-full md:w-[40%]">
             <div className="relative overflow-hidden h-[300px] md:h-[350px] rounded-lg">
               <img
@@ -72,7 +92,7 @@ const LatestBlog = () => {
             </p>
             <CommonButton className="my-4 w-[46%]">Read More</CommonButton>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );
