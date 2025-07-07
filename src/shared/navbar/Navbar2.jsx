@@ -1,6 +1,6 @@
 import { Popover } from "antd";
 import React, { useEffect, useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import SubLinkSection from "./SubLinkSection";
 import { IoMdArrowDropdown } from "react-icons/io";
 import { Language, Love, Man } from "@/assets/icon";
@@ -141,9 +141,12 @@ const Navbar2 = () => {
                 <Love className="w-6 h-6 text-theme-secondary group-hover:text-white" />
               </div>
 
-              <div className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
+              <Link
+                to={"/student-dashboard"}
+                className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer"
+              >
                 <Man className="w-6 h-6 text-theme-secondary group-hover:text-white" />
-              </div>
+              </Link>
 
               <div className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
                 <Language className="w-6 h-6 text-theme-secondary group-hover:text-white" />

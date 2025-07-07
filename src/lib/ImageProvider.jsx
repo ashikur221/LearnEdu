@@ -39,6 +39,9 @@ import service2 from "@/assets/images/service2.png";
 import featuree from "@/assets/images/featuree.png";
 import accordian from "@/assets/images/accordian.png";
 import flower from "@/assets/images/flower.png";
+import cap from "@/assets/images/cap.png";
+import commonnavbar from "@/assets/images/commonnavbar.png";
+import student from "@/assets/images/student.png";
 
 export const ImageProvider = {
   logo: logo,
@@ -82,4 +85,7 @@ export const ImageProvider = {
   featuree,
   accordian,
   flower,
+  cap,
+  commonnavbar,
+  student,
 };
