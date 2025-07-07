@@ -48,7 +48,7 @@ const Navbar2 = () => {
     {
       id: 6,
       name: "Contact",
-      path: "/content",
+      path: "/contact-us",
     },
   ];
   const [scrolled, setScrolled] = useState(false);

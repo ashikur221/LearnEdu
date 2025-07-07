@@ -12,6 +12,7 @@ import Course from "@/pages/Course";
 import Home from "@/pages/home/Home";
 import AllBlogs from "@/pages/student/blogpage/AllBlogs";
 import BlogDetails from "@/pages/student/blogpage/BlogDetails";
+import ContactPage from "@/pages/student/contactPage/ContactPage";
 import CourseDetailsPage from "@/pages/student/course/CourseDetailsPage";
 
 import { createBrowserRouter } from "react-router-dom";
@@ -46,6 +47,10 @@ const router = createBrowserRouter([
         path: "/blog-details",
         element: <BlogDetails />
       },
+      {
+        path: "/contact-us",
+        element: <ContactPage />
+      }
     ],
   },
   // Admin routes
