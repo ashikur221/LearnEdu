@@ -1,6 +1,10 @@
 import { CommonPageWrapper } from '@/components/commonComponents/CommonPageWrapper';
+import LatestBlog from '@/components/homeComponents/LatestBlog';
 import { ImageProvider2 } from '@/lib/ImageProvider2';
-import React from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+import React, { useRef } from 'react';
 import { ScrollRestoration } from 'react-router-dom';
 
 const BlogDetails = () => {
@@ -70,6 +74,54 @@ const BlogDetails = () => {
         }
     };
 
+    const imgRef = useRef(null);
+
+    useGSAP(() => {
+        // Register ScrollTrigger plugin
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Image animation with ScrollTrigger
+        gsap.fromTo(imgRef.current, {
+            opacity: 0,
+            y: 100,
+            scale: 0.8,
+        },
+            {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 1,
+                ease: "power2.inOut",
+                scrollTrigger: {
+                    trigger: imgRef.current,
+                    start: "top 80%",
+                    end: "bottom 20%",
+                    toggleActions: "play none none reverse"
+                }
+            }
+        )
+
+        // Details sections animation with ScrollTrigger
+        gsap.fromTo('.details', {
+            opacity: 0,
+            y: 50,
+        },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: "power2.inOut",
+                stagger: 0.2,
+                scrollTrigger: {
+                    trigger: '.details',
+                    start: "top 90%",
+                    end: "bottom 6%",
+                    toggleActions: "play none none reverse"
+                }
+            }
+        )
+
+    }, [])
 
     return (
         <div>
@@ -80,10 +132,10 @@ const BlogDetails = () => {
                     <p className="md:text-5xl font-merriweather font-semibold">{blogDetails.title}</p>
                     <p className="text-gray text-sm xmd:text-lg">{blogDetails.date} - {blogDetails.time}</p>
                 </div>
-                <img src={blogDetails.image} className='w-full h-full object-cover rounded-2xl' alt="blogDetails" />
+                <img ref={imgRef} src={blogDetails.image} className='w-full h-full object-cover rounded-2xl' alt="blogDetails" />
 
                 <div className="flex flex-col gap-10">
-                    <div className="intro">
+                    <div className="intro details">
                         <p className="font-merriweather font-semibold xmd:text-3xl">{blogDetails.content.intro.heading}</p>
 
                         <ul className='list-disc list-inside text-gray text-sm xmd:text-lg mt-5'>
@@ -95,7 +147,7 @@ const BlogDetails = () => {
                         </ul>
                     </div>
 
-                    <div className="uiDesign">
+                    <div className="uiDesign details">
                         <p className="font-merriweather font-semibold xmd:text-3xl">{blogDetails.content.uiDesign.heading}</p>
 
                         <ul className=' list-inside text-gray text-sm xmd:text-lg mt-5'>
@@ -107,7 +159,7 @@ const BlogDetails = () => {
                         </ul>
                     </div>
 
-                    <div className="uxDesign">
+                    <div className="uxDesign details">
                         <p className="font-merriweather font-semibold xmd:text-3xl">{blogDetails.content.uxDesign.heading}</p>
 
                         <ul className=' list-inside text-gray text-sm xmd:text-lg mt-5'>
@@ -119,7 +171,7 @@ const BlogDetails = () => {
                         </ul>
                     </div>
 
-                    <div className="workingTogether">
+                    <div className="workingTogether details">
                         <p className="font-merriweather font-semibold xmd:text-3xl">{blogDetails.content.workingTogether.heading}</p>
 
                         <ul className=' list-inside text-gray text-sm xmd:text-lg mt-5'>
@@ -130,12 +182,9 @@ const BlogDetails = () => {
                             }
                         </ul>
                     </div>
-
-
-
                 </div>
-
             </CommonPageWrapper>
+            <LatestBlog />
 
         </div>
     );
