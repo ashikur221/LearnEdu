@@ -113,7 +113,7 @@ const courses = [
 
 const CourseCard = () => {
   return (
-    <div className="section-padding-x py-12">
+    <div className="section-padding-x py-12 lg:py-12">
       <div className="relative">
         <img
           className="absolute left-8 -bottom-6 -z-10"

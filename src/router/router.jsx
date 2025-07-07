@@ -1,6 +1,15 @@
 import Dashboard from "@/components/admin/Dashboard";
+import EnrolledCoures from "@/components/studentDashboardComponent/EnrolledCoures";
+import Messages from "@/components/studentDashboardComponent/Messages";
+import MyCertificates from "@/components/studentDashboardComponent/MyCertificates";
+import MyQuizList from "@/components/studentDashboardComponent/MyQuizList";
+import Settinges from "@/components/studentDashboardComponent/Settinges";
+import StudentDashboard from "@/components/studentDashboardComponent/StudentDashboard";
+import StudentProfile from "@/components/studentDashboardComponent/StudentProfile";
+import WishList from "@/components/studentDashboardComponent/WishList";
 import AdminLayout from "@/layout/AdminLayout";
 import Layout from "@/layout/Layout";
+import StudentLayout from "@/layout/StudentLayout";
 import AboutUs from "@/pages/about-us/AboutUs";
 import ForgetPassword from "@/pages/authPages/ForgetPassword";
 import ResetPassword from "@/pages/authPages/ResetPassword";
@@ -8,7 +17,7 @@ import ResetSuccess from "@/pages/authPages/ResetSuccess";
 import Signin from "@/pages/authPages/Signin";
 import Signup from "@/pages/authPages/Signup";
 import VerifyOTP from "@/pages/authPages/VerifyOTP";
-import Course from "@/pages/Course";
+import Course from "@/pages/course/Course";
 import Home from "@/pages/home/Home";
 import FreelancerProfile from "@/pages/service/FreelancerProfile";
 import Service from "@/pages/service/Service";
@@ -21,7 +30,7 @@ import CourseDetailsPage from "@/pages/student/course/CourseDetailsPage";
 import { createBrowserRouter } from "react-router-dom";
 
 const router = createBrowserRouter([
-  // student routes
+  // home routes
   {
     path: "/",
     element: <Layout />,
@@ -68,14 +77,54 @@ const router = createBrowserRouter([
       },
     ],
   },
+  // Student routes
+  {
+    path: "/student-dashboard",
+    element: <StudentLayout />,
+    children: [
+      {
+        index: true,
+        element: <StudentDashboard />,
+      },
+      {
+        path: "profile",
+        element: <StudentProfile />,
+      },
+      {
+        path: "enrolled-courses",
+        element: <EnrolledCoures />,
+      },
+      {
+        path: "certificates",
+        element: <MyCertificates />,
+      },
+      {
+        path: "wishlist",
+        element: <WishList />,
+      },
+      {
+        path: "my-quiz",
+        element: <MyQuizList />,
+      },
+      {
+        path: "messages",
+        element: <Messages />,
+      },
+      {
+        path: "settings",
+        element: <Settinges />,
+      },
+    ],
+  },
+
   // Admin routes
   {
     path: "/dashboard",
     element: <AdminLayout />,
     children: [
       {
-        path: "/dashboard",
-        element: <Dashboard />, // ✅ Fixed typo
+        index: true,
+        element: <Dashboard />,
       },
     ],
   },
