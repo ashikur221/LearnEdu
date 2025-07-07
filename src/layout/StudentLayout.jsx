@@ -12,13 +12,13 @@ const StudentLayout = () => {
     <>
       <Navbar1 />
       <Navbar2 />
-      <div className="relative text-center bg-gradient-to-r from-[#1F2A6166] to-[#FFC10766] py-12">
+      <div className="relative text-center bg-gradient-to-r from-[#b6c0df66] to-[#ecddaf66] py-12">
         <img
           className="absolute left-[42%] transform -translate-x-1/2"
           src={ImageProvider.cap}
           alt=""
         />
-        <p className="text-white font-semibold text-[28px] md:text-[38px] xl:text-[48px]">
+        <p className="text-[#000000] font-semibold text-[28px] md:text-[38px] xl:text-[48px]">
           Dashboard
         </p>
       </div>
