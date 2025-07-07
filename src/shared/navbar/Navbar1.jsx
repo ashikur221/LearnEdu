@@ -2,6 +2,7 @@ import { ImageProvider } from "@/lib/ImageProvider";
 import { MoveUpRight } from "lucide-react";
 import React from "react";
 import { FiSearch } from "react-icons/fi";
+import { Link } from "react-router-dom";
 
 const Navbar1 = () => {
   return (
@@ -29,12 +30,18 @@ const Navbar1 = () => {
         </div>
 
         <div className="flex gap-6 w-fit">
-          <button className="flex items-center  gap-3  px-4 text-sm font-medium text-theme-primary border border-theme-primary rounded-full hover:bg-theme-secondary hover:text-white hover:border-theme-secondary transition cursor-pointer">
+          <Link
+            to="/signin"
+            className="flex items-center  gap-3  px-4 text-sm font-medium text-theme-primary border border-theme-primary rounded-full hover:bg-theme-secondary hover:text-white hover:border-theme-secondary transition cursor-pointer"
+          >
             Sign In <MoveUpRight size={18} />
-          </button>
-          <button className="flex items-center  gap-3 px-4 py-2 md:py-3 text-sm font-medium text-white bg-theme-primary rounded-full hover:bg-theme-secondary transition cursor-pointer">
+          </Link>
+          <Link
+            to="/signup"
+            className="flex items-center  gap-3 px-4 py-2 md:py-3 text-sm font-medium text-white bg-theme-primary rounded-full hover:bg-theme-secondary transition cursor-pointer"
+          >
             Sign Up <MoveUpRight size={18} />
-          </button>
+          </Link>
         </div>
       </div>
       <img src={ImageProvider.nav2} alt="Right Logo" className="h-10 w-auto" />
