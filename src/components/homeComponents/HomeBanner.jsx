@@ -13,7 +13,6 @@ export const HomeBanner = () => {
         variants={slideInLeft}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
       >
         <img src={ImageProvider.light} alt="image" />
         <Title level="title80" className="leading-tight text-theme-primary">
@@ -42,7 +41,6 @@ export const HomeBanner = () => {
         variants={slideInRight}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
       >
         <img
           src={ImageProvider.homebanner}
