@@ -26,18 +26,18 @@ const Navbar2 = () => {
       id: 4,
       name: "Service",
       path: "/service",
-      sublinks: [
-        {
-          id: 1,
-          name: "Fashion",
-          path: "/auction-list",
-        },
-        {
-          id: 2,
-          name: "Video Games",
-          path: "/auction-list",
-        },
-      ],
+      // sublinks: [
+      //   {
+      //     id: 1,
+      //     name: "Fashion",
+      //     path: "/auction-list",
+      //   },
+      //   {
+      //     id: 2,
+      //     name: "Video Games",
+      //     path: "/auction-list",
+      //   },
+      // ],
     },
     {
       id: 5,

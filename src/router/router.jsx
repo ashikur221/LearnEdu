@@ -10,6 +10,9 @@ import Signup from "@/pages/authPages/Signup";
 import VerifyOTP from "@/pages/authPages/VerifyOTP";
 import Course from "@/pages/Course";
 import Home from "@/pages/home/Home";
+import FreelancerProfile from "@/pages/service/FreelancerProfile";
+import Service from "@/pages/service/Service";
+import ServiceDetails from "@/pages/service/ServiceDetails";
 import AllBlogs from "@/pages/student/blogpage/AllBlogs";
 import BlogDetails from "@/pages/student/blogpage/BlogDetails";
 import ContactPage from "@/pages/student/contactPage/ContactPage";
@@ -40,17 +43,29 @@ const router = createBrowserRouter([
         element: <CourseDetailsPage />,
       },
       {
+        path: "/service",
+        element: <Service />,
+      },
+      {
+        path: "/service-details",
+        element: <ServiceDetails />,
+      },
+      {
+        path: "/freelancer-profile",
+        element: <FreelancerProfile />,
+      },
+      {
         path: "/blogs",
-        element: <AllBlogs />
+        element: <AllBlogs />,
       },
       {
         path: "/blog-details",
-        element: <BlogDetails />
+        element: <BlogDetails />,
       },
       {
         path: "/contact-us",
-        element: <ContactPage />
-      }
+        element: <ContactPage />,
+      },
     ],
   },
   // Admin routes
