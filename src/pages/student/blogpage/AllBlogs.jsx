@@ -3,11 +3,12 @@ import { CommonPageWrapper } from '@/components/commonComponents/CommonPageWrapp
 import BlogCard from '@/components/homeComponents/blogComponents/BlogCard'
 import { ImageProvider2 } from '@/lib/ImageProvider2'
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link, ScrollRestoration } from 'react-router-dom'
 
 const AllBlogs = () => {
   return (
     <div>
+      <ScrollRestoration />
       <CommonBanner bannerImg={ImageProvider2.blogBanner} title="All Blogs" />
       <CommonPageWrapper>
         <div className="grid xmd:grid-cols-2 gap-4">

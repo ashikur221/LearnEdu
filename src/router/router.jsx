@@ -1,22 +1,23 @@
 import Dashboard from "@/components/admin/Dashboard";
 import AdminLayout from "@/layout/AdminLayout";
 import Layout from "@/layout/Layout";
+import AboutUs from "@/pages/about-us/AboutUs";
 import ForgetPassword from "@/pages/authPages/ForgetPassword";
 import ResetPassword from "@/pages/authPages/ResetPassword";
 import ResetSuccess from "@/pages/authPages/ResetSuccess";
 import Signin from "@/pages/authPages/Signin";
 import Signup from "@/pages/authPages/Signup";
 import VerifyOTP from "@/pages/authPages/VerifyOTP";
+import Course from "@/pages/Course";
 import Home from "@/pages/home/Home";
 import AllBlogs from "@/pages/student/blogpage/AllBlogs";
 import BlogDetails from "@/pages/student/blogpage/BlogDetails";
 import CourseDetailsPage from "@/pages/student/course/CourseDetailsPage";
 
-
 import { createBrowserRouter } from "react-router-dom";
 
 const router = createBrowserRouter([
-  // student routes 
+  // student routes
   {
     path: "/",
     element: <Layout />,
@@ -26,8 +27,16 @@ const router = createBrowserRouter([
         element: <Home />,
       },
       {
+        path: "/about-us",
+        element: <AboutUs />,
+      },
+      {
+        path: "/course",
+        element: <Course />,
+      },
+      {
         path: "/course-details",
-        element: <CourseDetailsPage />
+        element: <CourseDetailsPage />,
       },
       {
         path: "/blogs",
@@ -36,8 +45,7 @@ const router = createBrowserRouter([
       {
         path: "/blog-details",
         element: <BlogDetails />
-      }
-
+      },
     ],
   },
   // Admin routes
@@ -52,33 +60,31 @@ const router = createBrowserRouter([
     ],
   },
 
-  // auth routes  
+  // auth routes
   {
     path: "/signup",
     element: <Signup />,
   },
   {
     path: "/signin",
-    element: <Signin />
+    element: <Signin />,
   },
   {
     path: "/forget-password",
-    element: <ForgetPassword />
+    element: <ForgetPassword />,
   },
   {
     path: "/verify-otp",
-    element: <VerifyOTP />
+    element: <VerifyOTP />,
   },
   {
     path: "/reset-password",
-    element: <ResetPassword />
+    element: <ResetPassword />,
   },
   {
     path: "/reset-success",
-    element: <ResetSuccess />
-  }
-
-
+    element: <ResetSuccess />,
+  },
 ]);
 
 export default router;

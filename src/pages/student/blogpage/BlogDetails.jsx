@@ -1,6 +1,7 @@
 import { CommonPageWrapper } from '@/components/commonComponents/CommonPageWrapper';
 import { ImageProvider2 } from '@/lib/ImageProvider2';
 import React from 'react';
+import { ScrollRestoration } from 'react-router-dom';
 
 const BlogDetails = () => {
 
@@ -15,6 +16,7 @@ const BlogDetails = () => {
 
     return (
         <div>
+            <ScrollRestoration />
             <CommonPageWrapper>
                 <div className="flex flex-col items-center gap-5">
                     <p className="font-merriweather font-semibold text-theme-primary text-2xl">Blog Page</p>
