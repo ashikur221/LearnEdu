@@ -4,6 +4,9 @@ import blogImage from "@/assets/secondImages/blogImage.png";
 import blogDetailImages from "@/assets/secondImages/blogDetails.png";
 import contactBanner from "@/assets/secondImages/contactBanner.png";
 import serviceImg from "@/assets/secondImages/serviceImg.png";
+import service1 from "@/assets/secondImages/service1.png";
+import service2 from "@/assets/secondImages/serviceBanner.png";
+
 
 export const ImageProvider2 = {
     courseBanner,
@@ -11,5 +14,7 @@ export const ImageProvider2 = {
     blogImage,
     blogDetailImages,
     contactBanner,
-    serviceImg
+    serviceImg,
+    service1,
+    service2
 };
