@@ -1,3 +1,4 @@
+import Accordian from "@/components/aboutusComponent/Accordian";
 import CommonBanner from "@/components/commonComponents/CommonBanner";
 import { CommonPageWrapper } from "@/components/commonComponents/CommonPageWrapper";
 import ServiceDetailsLeft from "@/components/freelancerComponents/serviceDetails/ServiceDetailsLeft";
@@ -58,6 +59,7 @@ Direct Communication
           </div>
         </div>
         <ServiceReviewSection />
+        <Accordian/>
       </CommonPageWrapper>
     </div>
   );
