@@ -4,8 +4,10 @@ import { ImageProvider } from '@/lib/ImageProvider';
 import { ImageProvider2 } from '@/lib/ImageProvider2';
 import { ArrowRight, Book, Clock, LocateIcon } from 'lucide-react';
 import React from 'react';
+import { FaHeart, FaRegHeart } from 'react-icons/fa6';
 import { GrLocation } from "react-icons/gr";
 import { IoRocketOutline } from 'react-icons/io5';
+import { Link } from 'react-router-dom';
 
 const ServiceCard = () => {
 
@@ -30,12 +32,18 @@ const ServiceCard = () => {
                 key={serviceData.id}
                 className="shadow-md rounded-lg p-5 hover:shadow-lg transform transition-all duration-500 ease-in-out cursor-pointer"
             >
-                <div className="overflow-hidden rounded-lg">
+                <div className="overflow-hidden rounded-lg relative">
                     <img
-                        className="w-full hover:scale-105 transition duration-500 ease-in-out"
+                        className="w-full  hover:scale-105 transition duration-500 ease-in-out"
                         src={serviceData.image}
                         alt="serviceData"
                     />
+
+                    <div className="p-2 rounded bg-white absolute top-4 right-4">
+
+                        <FaHeart className=' text-2xl text-red-500' />
+                        {/* <FaRegHeart className=' text-2xl ' /> */}
+                    </div>
                 </div>
 
                 <div className="flex items-center justify-between py-3">
@@ -79,10 +87,11 @@ const ServiceCard = () => {
                         </div>
                     </div>
                 </div>
-                <button className='hover:bg-theme-primary bg-gray-100 hover:text-white transition duration-300 ease-in-out text-black px-4 py-3 rounded-full w-full'>
-                    See Details
-                </button>
-
+                <Link to={"/service-details"}>
+                    <button className='hover:bg-theme-primary cursor-pointer bg-gray-100 hover:text-white transition duration-300 ease-in-out text-black px-4 py-3 rounded-full w-full'>
+                        See Details
+                    </button>
+                </Link>
 
 
 
