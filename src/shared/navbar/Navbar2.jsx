@@ -4,6 +4,9 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import SubLinkSection from "./SubLinkSection";
 import { IoMdArrowDropdown } from "react-icons/io";
 import { Language, Love, Man } from "@/assets/icon";
+import { ImageProvider } from "@/lib/ImageProvider";
+import { FiMenu, FiX } from "react-icons/fi";
+import { MoveUpRight } from "lucide-react";
 
 const Navbar2 = () => {
   const navItems = [
@@ -52,6 +55,7 @@ const Navbar2 = () => {
     },
   ];
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -69,10 +73,31 @@ const Navbar2 = () => {
     .find((item) => item.name === "Auction")
     ?.sublinks.some((link) => location.pathname.startsWith(link.path));
 
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen(!mobileMenuOpen);
+  };
+
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+  };
+
   return (
     <>
+      {/* Desktop Navbar */}
       <div
-        className={`transition-transform duration-300 ease-in-out bg-theme-primary py-3 z-[999] w-full ${
+        className={`hidden md:block transition-transform duration-300 ease-in-out bg-theme-primary py-3 z-[999] w-full ${
           scrolled
             ? "sticky top-0 left-0 shadow-md transition-all ease-in-out duration-200"
             : ""
@@ -80,6 +105,7 @@ const Navbar2 = () => {
       >
         <div className="section-padding-x">
           <div className="hidden md:flex justify-between items-center gap-4">
+            {/* Left: Navigation */}
             <nav className="flex items-center xl:gap-8 gap-4 whitespace-nowrap">
               {navItems.map((item, index) => {
                 const isActive =
@@ -123,7 +149,7 @@ const Navbar2 = () => {
                     key={index}
                     to={item.path}
                     className={({ isActive }) =>
-                      `lg:text-[17px] px-1 border-b-2 ${
+                      `text-[15px] xl:text-[17px] px-1 border-b-2 ${
                         isActive
                           ? "border-theme-secondary text-theme-secondary"
                           : "border-transparent text-[#fcf6f6] hover:border-theme-secondary hover:text-theme-secondary"
@@ -136,23 +162,84 @@ const Navbar2 = () => {
               })}
             </nav>
 
-            <div className="lg:flex items-center gap-4">
+            {/* Right: Icons */}
+            <div className="flex items-center gap-4">
               <div className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
-                <Love className="w-6 h-6 text-theme-secondary group-hover:text-white" />
+                <Love className="w-4 md:w-6 h-4 md:h-6 text-theme-secondary group-hover:text-white" />
               </div>
 
               <Link
                 to={"/student-dashboard"}
                 className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer"
               >
-                <Man className="w-6 h-6 text-theme-secondary group-hover:text-white" />
+                <Man className="w-4 xl:w-6 h-4 xl:h-6 text-theme-secondary group-hover:text-white" />
               </Link>
 
               <div className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
-                <Language className="w-6 h-6 text-theme-secondary group-hover:text-white" />
+                <Language className="w-4 xl:w-6 h-4 xl:h-6 text-theme-secondary group-hover:text-white" />
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Mobile Header */}
+      <div className="flex md:hidden justify-between items-center w-full px-5 py-3 bg-theme-primary sticky top-0 z-[999]">
+        <a href="/">
+          <img
+            src={ImageProvider.navlogo}
+            alt="Nav Logo"
+            className="h-10 object-contain"
+          />
+        </a>
+        <button
+          className="focus:outline-none"
+          onClick={toggleMobileMenu}
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+        >
+          {mobileMenuOpen ? (
+            <FiX className={`w-6 h-6 text-white transition`} />
+          ) : (
+            <FiMenu className={`w-6 h-6 text-white transition`} />
+          )}
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      <div
+        className={`fixed z-[300] top-6 left-0 w-[300px] h-full bg-theme-primary/95 backdrop-blur-sm pt-10 px-5 transform transition-all duration-300 ease-in-out overflow-y-auto text-white ${
+          mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+        } lg:hidden`}
+      >
+        <ul className="flex flex-col space-y-2 mt-2">
+          {navItems.map((link, index) => (
+            <li
+              key={index}
+              className="text-lg font-semibold hover:text-primary transition-colors duration-300"
+            >
+              <Link
+                to={link.path}
+                className="block py-2 text-[15px] sm:text-[17px]"
+                onClick={closeMobileMenu}
+              >
+                {link.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="flex gap-3 w-fit mt-2">
+          <Link
+            to="/signin"
+            className="flex items-center gap-2 px-4 text-[13px] xl:text-sm font-medium text-theme-primary bg-white rounded-full  transition cursor-pointer"
+          >
+            Sign In <MoveUpRight size={18} />
+          </Link>
+          <Link
+            to="/signup"
+            className="flex items-center gap-2 px-4 py-2 md:py-3 text-[13px] xl:text-sm font-medium text-white bg-theme-primary rounded-full hover:bg-theme-secondary transition cursor-pointer"
+          >
+            Sign Up <MoveUpRight size={18} />
+          </Link>
         </div>
       </div>
     </>

@@ -3,6 +3,7 @@ import EnrolledCoures from "@/components/studentDashboardComponent/EnrolledCoure
 import Messages from "@/components/studentDashboardComponent/Messages";
 import MyCertificates from "@/components/studentDashboardComponent/MyCertificates";
 import MyQuizList from "@/components/studentDashboardComponent/MyQuizList";
+import QuizAttemps from "@/components/studentDashboardComponent/QuizAttemps";
 import Settinges from "@/components/studentDashboardComponent/Settinges";
 import StudentDashboard from "@/components/studentDashboardComponent/StudentDashboard";
 import StudentProfile from "@/components/studentDashboardComponent/StudentProfile";
@@ -105,6 +106,10 @@ const router = createBrowserRouter([
       {
         path: "my-quiz",
         element: <MyQuizList />,
+      },
+      {
+        path: "quiz-attemps",
+        element: <QuizAttemps />,
       },
       {
         path: "messages",

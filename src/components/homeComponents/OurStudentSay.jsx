@@ -44,24 +44,24 @@ const OurStudentSay = () => {
     <div className="section-padding-x section-padding-y">
       <div className="relative">
         <img
-          className="absolute left-[45%] bottom-12"
+          className="hidden lg:absolute left-[45%] bottom-12"
           src={ImageProvider.mat}
           alt="image"
         />
         <img
-          className="absolute left-[42%] -top-20"
+          className="hidden lg:absolute left-[42%] -top-20"
           src={ImageProvider.batch}
           alt="image"
         />
         <img
-          className="absolute right-0 bottom-0"
+          className="hidden lg:absolute right-0 bottom-0"
           src={ImageProvider.rocket}
           alt="image"
         />
         <Title level="title48" className="text-center !font-medium">
           What Our Student <br /> Have To Say
         </Title>
-        <p className="text-gray mt-6 w-full md:w-[60%] mx-auto text-center">
+        <p className="text-gray mt-2 lg:mt-6 w-full md:w-[60%] mx-auto text-center">
           Our students are at the core of everything we do. We create simple,
           effective learning that builds skills, boosts confidence, and delivers
           real results. Their success stories inspire us every day.
@@ -74,11 +74,19 @@ const OurStudentSay = () => {
           spaceBetween={24}
           slidesPerView={2}
           grabCursor={true}
+          breakpoints={{
+            0: {
+              slidesPerView: 1,
+            },
+            768: {
+              slidesPerView: 2,
+            },
+          }}
           navigation={{
             nextEl: ".next-btn",
             prevEl: ".prev-btn",
           }}
-          className="mt-12 mx-10"
+          className="mt-6 lg:mt-12 mx-10"
         >
           {testimonials.map((item) => (
             <SwiperSlide key={item.id} className="py-10">

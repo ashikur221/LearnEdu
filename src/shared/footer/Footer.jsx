@@ -16,13 +16,14 @@ import { Link } from "react-router-dom";
 const Footer = () => {
   return (
     <div
-      className="section-padding-x py-8 md:pt-16 bg-no-repeat bg-cover bg-center"
+      className="section-padding-x py-12 md:pt-16 bg-no-repeat bg-cover bg-center"
       style={{ backgroundImage: `url(${ImageProvider.footer})` }}
     >
-      <div className="flex flex-col md:flex-row justify-between gap-12">
-        <div className="w-full md:w-[40%] border-r border-dashed border-[#D2A12366]">
+      <div className="flex flex-col lg:flex-row justify-between gap-12">
+        <div className="w-full lg:w-[40%] border-b lg:border-b-0 lg:border-r border-dashed border-[#D2A12366] pb-6 lg:pb-0">
           <h2 className="text-2xl font-semibold md:text-[40px] leading-12 text-white">
-            <span className="text-theme-secondary"> Let’s</span> Work <br />{" "}
+            <span className="text-theme-secondary"> Let’s</span> Work{" "}
+            <br className="hidden md:block" />
             Together
           </h2>
           <p className="my-5 text-white font-light w-full md:w-[90%]">
@@ -32,32 +33,21 @@ const Footer = () => {
             skills, we’re here to support you every step of the way. Let’s grow
             together one lesson at a time.
           </p>
-          <div className="flex gap-4 mt-4">
-            <div className="p-2 rounded-full border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
-              <Facebook className="w-6 h-6" />
-            </div>
-            <div className="p-2 rounded-full border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
-              <Instagram className="w-6 h-6" />
-            </div>
-
-            <div className="p-2 rounded-full border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
-              <Twitter className="w-6 h-6" />
-            </div>
-
-            <div className="p-2 rounded-full border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
-              <Youtube className="w-6 h-6" />
-            </div>
-
-            <div className="p-2 rounded-full border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
-              <Linkedin className="w-6 h-6" />
-            </div>
-            <div className="p-2 rounded-full border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
-              <Linkedin1 className="w-6 h-6" />
-            </div>
+          <div className="flex flex-wrap gap-4 mt-4">
+            {[Facebook, Instagram, Twitter, Youtube, Linkedin, Linkedin1].map(
+              (Icon, i) => (
+                <div
+                  key={i}
+                  className="p-2 rounded-full border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer"
+                >
+                  <Icon className="w-6 h-6" />
+                </div>
+              )
+            )}
           </div>
         </div>
-        <div className="flex flex-col md:flex-row justify-between gap-8 w-full md:w-[60%]">
-          <div>
+        <div className="flex flex-col md:flex-row lg:flex-row justify-between gap-8 w-full">
+          <div className="w-full md:w-1/3">
             <h2 className="text-2xl md:text-[32px] font-semibold text-white">
               Quick Link
             </h2>
@@ -79,10 +69,12 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div className="border-l pl-12 border-dashed border-[#D2A12366]">
+          {/* Contact Us */}
+          <div className="w-full md:w-1/3 border-t md:border-t-0 md:border-l pl-0 md:pl-6 lg:pl-12 border-dashed border-[#D2A12366] pt-6 md:pt-0">
             <h2 className="text-2xl md:text-[32px] font-semibold text-white">
               Contact Us
             </h2>
+
             <div className="flex gap-4 mt-4">
               <div className="p-4 rounded-full aspect-square border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
                 <Call className="w-6 h-6 hover:scale-110 transform transition-all duration-200 ease-in-out" />
@@ -92,6 +84,7 @@ const Footer = () => {
                 <p className="text-[#FFFFFFCC]">+12124610547</p>
               </div>
             </div>
+
             <div className="flex gap-4 mt-4">
               <div className="p-4 rounded-full aspect-square border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
                 <Mail className="w-6 h-6 hover:scale-110 transform transition-all duration-200 ease-in-out" />
@@ -101,6 +94,7 @@ const Footer = () => {
                 <p className="text-[#FFFFFFCC]">office@omnedu.com</p>
               </div>
             </div>
+
             <div className="flex gap-4 mt-4">
               <div className="p-4 rounded-full aspect-square border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
                 <Location className="w-6 h-6 hover:scale-110 transform transition-all duration-200 ease-in-out" />
@@ -113,7 +107,8 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="border-l pl-12 border-dashed border-[#D2A12366]">
+          {/* Legal */}
+          <div className="w-full md:w-1/3 border-t md:border-t-0 md:border-l pl-0 md:pl-6 lg:pl-12 border-dashed border-[#D2A12366] pt-6 md:pt-0">
             <h2 className="text-2xl md:text-[32px] font-semibold text-white">
               Legal
             </h2>
@@ -130,7 +125,9 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      <hr className="my-8 border-t border-dashed border-[#D2A12366]" />
+
+      {/* Bottom Copyright */}
+      <hr className="lg:my-8 border-t border-dashed border-[#D2A12366]" />
       <p className="text-center text-[#FFFFFFCC]">
         2025 Copyright © Omnedu. All Rights Reserved.
       </p>
