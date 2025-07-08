@@ -7,7 +7,7 @@ import React from "react";
 
 const LatestBlog = () => {
   return (
-    <div className="section-padding-x py-12 flex flex-col md:flex-row gap-12 w-full">
+    <div className="section-padding-x py-6 lg:py-12 flex flex-col md:flex-row gap-12 w-full">
       <motion.div
         className="w-full md:w-[50%]"
         variants={slideInLeft}

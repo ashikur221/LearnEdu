@@ -107,7 +107,7 @@ const instructors = [
 
 const OurInstructor = () => {
   return (
-    <div className="section-padding-x py-6 md:py-12">
+    <div className="section-padding-x py-6 lg:py-12">
       <button className="group flex items-center gap-2 px-3 py-1 text-sm font-medium border border-theme-primary text-theme-secondary hover:bg-theme-secondary hover:text-white hover:border-theme-secondary rounded-full transition-all duration-300 cursor-pointer overflow-hidden">
         <span className="relative flex items-center gap-2">
           <img
@@ -165,8 +165,8 @@ const OurInstructor = () => {
         ))}
       </Swiper>
 
-      <div className="flex items-center justify-center mt-12">
-        <CommonButton className="w-[14%] group flex items-center justify-center gap-2 overflow-hidden">
+      <div className="flex items-center justify-center lg:mt-12">
+        <CommonButton className="w-[30%] lg:w-[14%] group flex items-center justify-center gap-2 overflow-hidden">
           <span className="transform transition-all duration-300 group-hover:-translate-x-2">
             Join Us
           </span>
