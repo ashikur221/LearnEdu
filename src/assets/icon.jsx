@@ -1019,7 +1019,7 @@ export const Robot = (props) => {
     </svg>
   );
 };
-export const Eye = ({ stroke = "#7F7F7F", ...props }) => {
+export const Eye = (props) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -1027,22 +1027,23 @@ export const Eye = ({ stroke = "#7F7F7F", ...props }) => {
       height="24"
       viewBox="0 0 24 24"
       fill="none"
+      className={props.className}
       {...props}
     >
       <path
         d="M21.544 11.045C21.848 11.4713 22 11.6845 22 12C22 12.3155 21.848 12.5287 21.544 12.955C20.1779 14.8706 16.6892 19 12 19C7.31078 19 3.8221 14.8706 2.45604 12.955C2.15201 12.5287 2 12.3155 2 12C2 11.6845 2.15201 11.4713 2.45604 11.045C3.8221 9.12944 7.31078 5 12 5C16.6892 5 20.1779 9.12944 21.544 11.045Z"
-        stroke={stroke}
+        stroke="currentColor"
         stroke-width="1.5"
       />
       <path
         d="M15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12Z"
-        stroke={stroke}
+        stroke="currentColor"
         stroke-width="1.5"
       />
     </svg>
   );
 };
-export const Download = ({ stroke = "#7F7F7F", ...props }) => {
+export const Download = (props) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -1050,20 +1051,39 @@ export const Download = ({ stroke = "#7F7F7F", ...props }) => {
       height="24"
       viewBox="0 0 24 24"
       fill="none"
+      className={props.className}
       {...props}
     >
       <path
         d="M3 14L3.23385 14.6626C4.144 17.2413 4.59908 18.5307 5.63742 19.2654C6.67576 20 8.0431 20 10.7778 20H13.2223C15.9569 20 17.3243 20 18.3626 19.2654C19.4009 18.5307 19.856 17.2413 20.7662 14.6626L21 14"
-        stroke={stroke}
+        stroke="currentColor"
         stroke-width="1.5"
         stroke-linecap="round"
       />
       <path
         d="M12 14V4M12 14C11.2998 14 9.99153 12.0057 9.5 11.5M12 14C12.7002 14 14.0085 12.0057 14.5 11.5"
-        stroke={stroke}
+        stroke="currentColor"
         stroke-width="1.5"
         stroke-linecap="round"
         stroke-linejoin="round"
+      />
+    </svg>
+  );
+};
+export const Emoji = (props) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="385"
+      height="385"
+      viewBox="0 0 385 385"
+      fill="none"
+      className={props.className}
+      {...props}
+    >
+      <path
+        d="M192.5 385C298.815 385 385 298.815 385 192.5C385 86.1852 298.815 0 192.5 0C86.1852 0 0 86.1852 0 192.5C0 298.815 86.1852 385 192.5 385Z"
+        fill="#FFD664"
       />
     </svg>
   );
