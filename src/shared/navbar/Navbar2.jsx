@@ -164,19 +164,21 @@ const Navbar2 = () => {
 
             {/* Right: Icons */}
             <div className="flex items-center gap-4">
-              <div className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
-                <Love className="w-4 md:w-6 h-4 md:h-6 text-theme-secondary group-hover:text-white" />
-              </div>
+              <Link to={"/instructor-dashboard"}>
+                <div className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
+                  <Love className="w-6 h-6 text-theme-secondary group-hover:text-white" />
+                </div>
+              </Link>
 
               <Link
                 to={"/student-dashboard"}
                 className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer"
               >
-                <Man className="w-4 xl:w-6 h-4 xl:h-6 text-theme-secondary group-hover:text-white" />
+                <Man className="w-6 h-6 text-theme-secondary group-hover:text-white" />
               </Link>
 
               <div className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
-                <Language className="w-4 xl:w-6 h-4 xl:h-6 text-theme-secondary group-hover:text-white" />
+                <Language className="w-6 h-6 text-theme-secondary group-hover:text-white" />
               </div>
             </div>
           </div>

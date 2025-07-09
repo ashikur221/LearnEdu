@@ -40,7 +40,7 @@ const Accordian = () => {
   return (
     <div className="relative section-padding-x py-8 md:py-12 flex flex-col-reverse md:flex-row items-center gap-12">
       <img
-        className="absolute -top-50 right-24"
+        className="hidden lg:block absolute -top-50 right-24"
         src={ImageProvider.flower}
         alt="image"
       />

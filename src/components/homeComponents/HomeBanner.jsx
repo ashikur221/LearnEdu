@@ -18,7 +18,7 @@ export const HomeBanner = () => {
         <img
           src={ImageProvider.light}
           alt="image"
-          className="w-[60px] lg:w-[80px] h-auto lg:mb-4"
+          className="w-[60px] lg:w-[100px] h-auto lg:mb-4"
         />
 
         <Title level="title80" className="leading-tight text-theme-primary">
@@ -46,7 +46,7 @@ export const HomeBanner = () => {
 
       {/* Right Image */}
       <motion.div
-        className="w-full lg:w-[50%] mt-6 lg:mt-0"
+        className="w-full lg:w-[50%] mt-6"
         variants={slideInRight}
         initial="hidden"
         whileInView="visible"
@@ -54,7 +54,7 @@ export const HomeBanner = () => {
         <img
           src={ImageProvider.homebanner}
           alt="image"
-          className="w-full max-w-[500px] lg:w-[80%] mx-auto 2xl:w-auto h-[350px] lg:h-auto object-cover rounded-xl"
+          className="w-full  object-cover rounded-xl"
         />
       </motion.div>
     </div>
