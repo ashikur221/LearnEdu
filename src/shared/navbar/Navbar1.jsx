@@ -6,19 +6,21 @@ import { Link } from "react-router-dom";
 
 const Navbar1 = () => {
   return (
-    <div className="w-full flex items-center justify-between bg-white py-4 px-6 sm:px-10">
-      <img src={ImageProvider.nav1} alt="Left Logo" className="h-10 w-auto" />
-
-      <div className="flex items-center justify-between gap-6 flex-grow px-10">
+    <div className="w-full hidden md:flex items-center justify-between bg-white py-4 px-4 lg:px-10">
+      <img
+        src={ImageProvider.nav1}
+        alt="Left Logo"
+        className="h-6 xl:h-10 w-auto hidden md:block"
+      />
+      <div className="hidden md:flex items-center justify-between gap-3 lg:gap-6 flex-grow px-4 lg:px-6 xl:px-10">
         <div className="cursor-pointer">
           <img
             src={ImageProvider.navlogo}
             alt="Center Logo"
-            className="h-16 w-auto object-contain"
+            className="h-10 xl:h-16 w-auto object-contain"
           />
         </div>
-
-        <div className="w-[60%] mx-auto relative">
+        <div className="w-[38%] lg:w-[40%] xl:w-[60%] mx-auto relative">
           <input
             type="text"
             placeholder="Search here"
@@ -28,23 +30,28 @@ const Navbar1 = () => {
             <FiSearch size={18} />
           </button>
         </div>
-
-        <div className="flex gap-6 w-fit">
+        <div className="flex gap-4 w-fit">
           <Link
             to="/signin"
-            className="flex items-center  gap-3  px-4 text-sm font-medium text-theme-primary border border-theme-primary rounded-full hover:bg-theme-secondary hover:text-white hover:border-theme-secondary transition cursor-pointer"
+            className="flex items-center gap-2 px-4 text-[13px] xl:text-sm font-medium text-theme-primary border border-theme-primary rounded-full hover:bg-theme-secondary hover:text-white hover:border-theme-secondary transition cursor-pointer"
           >
             Sign In <MoveUpRight size={18} />
           </Link>
           <Link
             to="/signup"
-            className="flex items-center  gap-3 px-4 py-2 md:py-3 text-sm font-medium text-white bg-theme-primary rounded-full hover:bg-theme-secondary transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 md:py-3 text-[13px] xl:text-sm font-medium text-white bg-theme-primary rounded-full hover:bg-theme-secondary transition cursor-pointer"
           >
             Sign Up <MoveUpRight size={18} />
           </Link>
         </div>
       </div>
-      <img src={ImageProvider.nav2} alt="Right Logo" className="h-10 w-auto" />
+
+      {/* Right Logo - always visible */}
+      <img
+        src={ImageProvider.nav2}
+        alt="Right Logo"
+        className="h-6 xl :h-10 w-auto hidden md:block"
+      />
     </div>
   );
 };

@@ -8,9 +8,9 @@ import { slideInLeft, slideInRight } from "@/animation/Animation";
 
 const OurInovation = () => {
   return (
-    <div className="section-padding-x py-12 lg:py-24 flex flex-col md:flex-row gap-6 md:gap-12">
+    <div className="section-padding-x py-12 lg:py-24 flex flex-col lg:flex-row gap-6 md:gap-12">
       <motion.div
-        className="w-full md:w-[50%] relative"
+        className="w-full lg:w-[50%] mx-auto relative"
         variants={slideInLeft}
         initial="hidden"
         whileInView="visible"
@@ -47,7 +47,7 @@ const OurInovation = () => {
       </motion.div>
 
       <motion.div
-        className="w-full md:w-[50%] lg:mt-6"
+        className="w-full lg:w-[50%] lg:mt-6"
         variants={slideInRight}
         initial="hidden"
         whileInView="visible"

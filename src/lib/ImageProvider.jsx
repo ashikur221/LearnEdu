@@ -42,6 +42,11 @@ import flower from "@/assets/images/flower.png";
 import cap from "@/assets/images/cap.png";
 import commonnavbar from "@/assets/images/commonnavbar.png";
 import student from "@/assets/images/student.png";
+import oldbook from "@/assets/images/oldbook.png";
+import robo from "@/assets/images/robo.png";
+import certificate from "@/assets/images/certificate.png";
+import quiz from "@/assets/images/quiz.png";
+import emoji from "@/assets/images/emoji.png";
 
 export const ImageProvider = {
   logo: logo,
@@ -88,4 +93,9 @@ export const ImageProvider = {
   cap,
   commonnavbar,
   student,
+  oldbook,
+  robo,
+  certificate,
+  quiz,
+  emoji,
 };

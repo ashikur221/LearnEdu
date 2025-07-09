@@ -5,6 +5,7 @@ import ServiceProfileCard from "@/components/freelancerComponents/serviceDetails
 import ProfileCard from "@/components/freelancerProfile/ProfileCard";
 import { ImageProvider2 } from "@/lib/ImageProvider2";
 import React from "react";
+import { ScrollRestoration } from "react-router-dom";
 
 const skillData = [
   {
@@ -36,6 +37,7 @@ const skillData = [
 const FreelancerProfile = () => {
   return (
     <div>
+      <ScrollRestoration/>
       <CommonBanner bannerImg={ImageProvider2.freelancerProfileBanner} title="Freelancer Profile" />
       <CommonPageWrapper>
         <div className="flex flex-col lg:flex-row gap-10">

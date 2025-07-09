@@ -5,11 +5,12 @@ import Footer from "@/shared/footer/Footer";
 import Navbar1 from "@/shared/navbar/Navbar1";
 import Navbar2 from "@/shared/navbar/Navbar2";
 import React from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, ScrollRestoration } from "react-router-dom";
 
 const StudentLayout = () => {
   return (
     <>
+      <ScrollRestoration />
       <Navbar1 />
       <Navbar2 />
       <div className="relative text-center bg-gradient-to-r from-[#b6c0df66] to-[#ecddaf66] py-12">

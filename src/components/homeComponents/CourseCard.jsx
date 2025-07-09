@@ -113,15 +113,15 @@ const courses = [
 
 const CourseCard = () => {
   return (
-    <div className="section-padding-x py-12 lg:py-12">
+    <div className="section-padding-x py-6 lg:py-12">
       <div className="relative">
         <img
-          className="absolute left-8 -bottom-6 -z-10"
+          className="hidden lg:absolute left-8 -bottom-6 -z-10"
           src={ImageProvider.featuer}
           alt="image"
         />
         <img
-          className="absolute right-[29%] bottom-12 -z-10"
+          className="hidden lg:absolute right-[29%] bottom-12 -z-10"
           src={ImageProvider.feature1}
           alt="image"
         />
@@ -129,7 +129,7 @@ const CourseCard = () => {
           Find Your From The <br className="hidden md:block" /> Feature Courses
         </Title>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6 mt-12">
         {courses.map((course, index) => (
           <Link
             to={`/course-details`}
