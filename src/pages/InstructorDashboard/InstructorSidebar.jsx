@@ -65,7 +65,7 @@ const InstructorSidebar = () => {
           <span> Quiz Create</span>
         </NavLink>
         <NavLink
-          to="/student-dashboard/certificates"
+          to="/instructor-dashboard/all-certificates"
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
               isActive
@@ -125,7 +125,7 @@ const InstructorSidebar = () => {
       </h2>
       <div className="p-5 space-y-4 font-medium text-gray-700">
         <NavLink
-          to="/student-dashboard/settings"
+          to="/instructor-dashboard/settings"
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
               isActive

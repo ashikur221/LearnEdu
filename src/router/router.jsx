@@ -1,3 +1,5 @@
+import AllCertificates from "@/components/InstructorDasboardComponent/AllCertificates";
+import EditProfile from "@/components/InstructorDasboardComponent/EditProfile";
 import InstructorDasboard from "@/components/InstructorDasboardComponent/InstructorDasboard";
 import InstructorProfile from "@/components/InstructorDasboardComponent/InstructorProfile";
 import SendEmail from "@/components/InstructorDasboardComponent/SendEmail";
@@ -138,8 +140,12 @@ const router = createBrowserRouter([
         element: <InstructorProfile />,
       },
       {
-        path: "forget-password",
-        element: <SendEmail />,
+        path: "settings",
+        element: <EditProfile />,
+      },
+      {
+        path: "all-certificates",
+        element: <AllCertificates />,
       },
     ],
   },

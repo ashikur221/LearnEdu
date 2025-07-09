@@ -72,11 +72,11 @@ const StudentEditPassword = () => {
           </p>
         )}
       </div>
-      <div className="flex justify-end">
+      {/* <div className="flex justify-end">
         <p className="text-sm text-theme-secondary hover:underline cursor-pointer">
           Forget Password
         </p>
-      </div>
+      </div> */}
 
       <div className="">
         <button
