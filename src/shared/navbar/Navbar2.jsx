@@ -177,9 +177,9 @@ const Navbar2 = () => {
                 <Man className="w-6 h-6 text-theme-secondary group-hover:text-white" />
               </Link>
 
-              <div className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
+              <Link to={"/freelancer-dashboard"} className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
                 <Language className="w-6 h-6 text-theme-secondary group-hover:text-white" />
-              </div>
+              </Link>
             </div>
           </div>
         </div>

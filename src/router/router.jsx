@@ -12,6 +12,7 @@ import Settinges from "@/components/studentDashboardComponent/Settinges";
 import StudentDashboard from "@/components/studentDashboardComponent/StudentDashboard";
 import StudentProfile from "@/components/studentDashboardComponent/StudentProfile";
 import WishList from "@/components/studentDashboardComponent/WishList";
+import FreelancerLayout from "@/layout/FreelancerLayout";
 import InstructorLayout from "@/layout/InstructorLayout";
 import Layout from "@/layout/Layout";
 import StudentLayout from "@/layout/StudentLayout";
@@ -149,6 +150,15 @@ const router = createBrowserRouter([
       },
     ],
   },
+
+  // Freelancer routes 
+  {
+    path: "/freelancer-dashboard",
+    element: <FreelancerLayout />
+
+  },
+
+
   // auth routes
   {
     path: "/signup",
