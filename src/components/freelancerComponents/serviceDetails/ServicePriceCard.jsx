@@ -8,15 +8,14 @@ import { SiSalesforce } from "react-icons/si";
 const ServicePriceCard = () => {
 
     const tabs = [
-        { label: "Starter" },
-        { label: "Mid" },
-        { label: "Premium" },
+        { label: "Package" },
+        
     ];
 
-    const [activeTab, setActiveTab] = useState("Starter");
+    const [activeTab, setActiveTab] = useState("Package");
 
     const tabData = {
-        Starter: {
+        Package: {
             deliveryTime: "1 day",
             totalSales: "10",
             totalView: "100",
@@ -58,12 +57,12 @@ const ServicePriceCard = () => {
     return (
         <div className='flex flex-col gap-5 border rounded-2xl p-5'>
             {/* tab section created  */}
-            <div className="grid grid-cols-3 gap-5">
+            <div className="">
                 {tabs.map((tab) => (
                     <button
                         key={tab}
                         onClick={() => setActiveTab(tab.label)}
-                        className={` py-1 xlg:px-5 xlg:py-2 rounded text-sm md:text-lg font-medium whitespace-nowrap transition ${activeTab === tab.label
+                        className={` py-1 xlg:px-5 xlg:py-2 w-full rounded text-sm md:text-lg font-medium whitespace-nowrap transition ${activeTab === tab.label
                             ? "bg-theme-secondary text-white"
                             : "text-gray-700 hover:bg-gray-100"
                             }`}

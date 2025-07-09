@@ -6,6 +6,7 @@ import contactBanner from "@/assets/secondImages/contactBanner.png";
 import serviceImg from "@/assets/secondImages/serviceImg.png";
 import service1 from "@/assets/secondImages/service1.png";
 import service2 from "@/assets/secondImages/serviceBanner.png";
+import freelancerProfileBanner from "@/assets/secondImages/freelancerProfileBanner.png";
 
 
 export const ImageProvider2 = {
@@ -16,5 +17,6 @@ export const ImageProvider2 = {
     contactBanner,
     serviceImg,
     service1,
-    service2
+    service2,
+    freelancerProfileBanner
 };

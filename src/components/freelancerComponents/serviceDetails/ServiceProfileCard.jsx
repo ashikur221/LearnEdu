@@ -3,20 +3,21 @@ import { ImageProvider } from '@/lib/ImageProvider';
 import { ImageProvider2 } from '@/lib/ImageProvider2';
 import React from 'react';
 import { VscVerifiedFilled } from "react-icons/vsc";
+import { Link } from 'react-router-dom';
 
 const profileData = {
-  name: "John Doe",
-  rating: 5.0,
-  country: "Bangladesh",
-  memberSince: "25/06/2025",
-  speaks: "Bangla,English,Urdu",
-  lastDelivery: "11/11/2025",
-  about: `Hi there! I’m Adrian — a dedicated UI/UX designer and front-end developer with hands-on experience creating engaging digital experiences.`,
-  online: true,
-  image: ImageProvider.instructor, // or whatever image you want
+    name: "John Doe",
+    rating: 5.0,
+    country: "Bangladesh",
+    memberSince: "25/06/2025",
+    speaks: "Bangla,English,Urdu",
+    lastDelivery: "11/11/2025",
+    about: `Hi there! I’m Adrian — a dedicated UI/UX designer and front-end developer with hands-on experience creating engaging digital experiences.`,
+    online: true,
+    image: ImageProvider.instructor, // or whatever image you want
 };
 
-const ServiceProfileCard = () => {
+const ServiceProfileCard = ({ isFreelancerProfile = false }) => {
     return (
         <div className='flex flex-col gap-5 border rounded-2xl p-5'>
             <div className="flex items-center gap-2">
@@ -59,8 +60,14 @@ const ServiceProfileCard = () => {
 
                 <button className="text-theme-secondary underline font-bold w-fit">Read More</button>
             </div>
+            {
+                !isFreelancerProfile && (
+                    <Link to={"/freelancer-profile"}>
+                        <button className="bg-theme-secondary text-white px-5 py-2 cursor-pointer hover:bg-theme-secondary/80 rounded-full ">View Profile</button>
+                    </Link>
+                )
+            }
 
-            <button className="bg-theme-secondary text-white px-5 py-2 cursor-pointer hover:bg-theme-secondary/80 rounded-full ">View Profile</button>
         </div>
     );
 };
