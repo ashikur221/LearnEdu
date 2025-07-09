@@ -15,20 +15,16 @@ const StudentEditPassword = () => {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="grid grid-cols-1 sm:grid-cols-2 gap-6"
-    >
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div>
-        <label className="block text-sm font-medium mb-1">
-          Current Password
-        </label>
+        <label className="block font-medium mb-2">Current Password</label>
         <input
           type="password"
+          placeholder="enter your current password"
           {...register("currentPassword", {
             required: "Current password is required",
           })}
-          className="w-full border rounded px-3 py-2"
+          className="w-full border text-gray rounded-lg px-3 py-2"
         />
         {errors.currentPassword && (
           <p className="text-red-500 text-sm mt-1">
@@ -38,9 +34,10 @@ const StudentEditPassword = () => {
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-1">New Password</label>
+        <label className="block font-medium mb-2">New Password</label>
         <input
           type="password"
+          placeholder="enter your new password"
           {...register("newPassword", {
             required: "New password is required",
             minLength: {
@@ -48,7 +45,7 @@ const StudentEditPassword = () => {
               message: "Password must be at least 6 characters",
             },
           })}
-          className="w-full border rounded px-3 py-2"
+          className="w-full border text-gray rounded-lg px-3 py-2"
         />
         {errors.newPassword && (
           <p className="text-red-500 text-sm mt-1">
@@ -58,17 +55,16 @@ const StudentEditPassword = () => {
       </div>
 
       <div className="sm:col-span-2">
-        <label className="block text-sm font-medium mb-1">
-          Confirm New Password
-        </label>
+        <label className="block font-medium mb-2">Re-enter Password</label>
         <input
           type="password"
+          placeholder="enter your re-enter password"
           {...register("confirmPassword", {
             required: "Please confirm your password",
             validate: (value, formValues) =>
               value === formValues.newPassword || "Passwords do not match",
           })}
-          className="w-full border rounded px-3 py-2"
+          className="w-full border text-gray     rounded-lg px-3 py-2"
         />
         {errors.confirmPassword && (
           <p className="text-red-500 text-sm mt-1">
@@ -76,20 +72,18 @@ const StudentEditPassword = () => {
           </p>
         )}
       </div>
+      <div className="flex justify-end">
+        <p className="text-sm text-theme-secondary hover:underline cursor-pointer">
+          Forget Password
+        </p>
+      </div>
 
-      <div className="sm:col-span-2 flex justify-center gap-4">
-        <button
-          type="button"
-          onClick={() => reset()}
-          className="border border-theme-primary text-theme-primary hover:bg-theme-primary hover:text-white px-6 py-2 rounded cursor-pointer"
-        >
-          Cancel
-        </button>
+      <div className="">
         <button
           type="submit"
-          className="bg-theme-primary hover:bg-theme-secondary  text-white px-6 py-2 rounded cursor-pointer"
+          className="bg-theme-secondary hover:bg-theme-primary  text-white px-6 py-2 rounded-lg cursor-pointer"
         >
-          Update
+          reset your password
         </button>
       </div>
     </form>

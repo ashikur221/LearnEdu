@@ -1,4 +1,6 @@
 import InstructorDasboard from "@/components/InstructorDasboardComponent/InstructorDasboard";
+import InstructorProfile from "@/components/InstructorDasboardComponent/InstructorProfile";
+import SendEmail from "@/components/InstructorDasboardComponent/SendEmail";
 import EnrolledCoures from "@/components/studentDashboardComponent/EnrolledCoures";
 import Messages from "@/components/studentDashboardComponent/Messages";
 import MyCertificates from "@/components/studentDashboardComponent/MyCertificates";
@@ -130,6 +132,14 @@ const router = createBrowserRouter([
       {
         index: true,
         element: <InstructorDasboard />,
+      },
+      {
+        path: "instructor-profile",
+        element: <InstructorProfile />,
+      },
+      {
+        path: "forget-password",
+        element: <SendEmail />,
       },
     ],
   },

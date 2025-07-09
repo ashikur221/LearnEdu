@@ -25,7 +25,7 @@ const InstructorSidebar = () => {
       <hr className="border border-dashed" />
       <div className="p-5 space-y-5 font-medium text-gray-700">
         <NavLink
-          to="/student-dashboard"
+          to="/instructor-dashboard"
           end
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
@@ -39,7 +39,7 @@ const InstructorSidebar = () => {
           <span>Dashboard</span>
         </NavLink>
         <NavLink
-          to="/student-dashboard/profile"
+          to="/instructor-dashboard/instructor-profile"
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
               isActive
