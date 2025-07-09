@@ -1,4 +1,4 @@
-import Dashboard from "@/components/admin/Dashboard";
+import InstructorDasboard from "@/components/InstructorDasboardComponent/InstructorDasboard";
 import EnrolledCoures from "@/components/studentDashboardComponent/EnrolledCoures";
 import Messages from "@/components/studentDashboardComponent/Messages";
 import MyCertificates from "@/components/studentDashboardComponent/MyCertificates";
@@ -8,7 +8,7 @@ import Settinges from "@/components/studentDashboardComponent/Settinges";
 import StudentDashboard from "@/components/studentDashboardComponent/StudentDashboard";
 import StudentProfile from "@/components/studentDashboardComponent/StudentProfile";
 import WishList from "@/components/studentDashboardComponent/WishList";
-import AdminLayout from "@/layout/AdminLayout";
+import InstructorLayout from "@/layout/InstructorLayout";
 import Layout from "@/layout/Layout";
 import StudentLayout from "@/layout/StudentLayout";
 import AboutUs from "@/pages/about-us/AboutUs";
@@ -122,18 +122,17 @@ const router = createBrowserRouter([
     ],
   },
 
-  // Admin routes
+  // Instructor routes
   {
-    path: "/dashboard",
-    element: <AdminLayout />,
+    path: "/instructor-dashboard",
+    element: <InstructorLayout />,
     children: [
       {
         index: true,
-        element: <Dashboard />,
+        element: <InstructorDasboard />,
       },
     ],
   },
-
   // auth routes
   {
     path: "/signup",

@@ -35,9 +35,9 @@ const OurFeature = () => {
         for everyone.
       </p>
 
-      <div className="mt-12">
+      <div className="mt-12 px-4">
         <motion.img
-          className="min-w-[1200px] mx-auto"
+          className="w-full max-w-[1200px] mx-auto h-auto object-contain"
           src={ImageProvider.featuree}
           alt="image"
           variants={zoomIn}

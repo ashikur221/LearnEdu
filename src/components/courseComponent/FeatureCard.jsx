@@ -101,15 +101,15 @@ const FeatureCard = () => {
   ];
 
   return (
-    <div className="section-padding-x py-12 lg:py-12">
+    <div className="section-padding-x py-6 lg:py-12">
       <div className="relative">
         <img
-          className="absolute left-8 top-0 -z-10"
+          className="hidden lg:absolute left-8 top-0 -z-10"
           src={ImageProvider.featuer}
           alt="image"
         />
         <img
-          className="absolute right-[29%] -top-10 -z-10"
+          className="hidden lg:absolute right-[29%] -top-10 -z-10"
           src={ImageProvider.feature1}
           alt="image"
         />
@@ -124,9 +124,9 @@ const FeatureCard = () => {
           />
           <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5 pointer-events-none" />
         </div>
-        <div className="flex justify-between gap-8">
+        <div className="flex flex-col md:flex-row justify-between gap-8">
           <motion.div
-            className="w-full md:w-[16%] mt-12 bg-white py-5 px-6 shadow-md rounded-lg border"
+            className="w-full  md:w-[30%] lg:w-[26%] xl:w-[16%] mt-12 bg-white py-5 px-6 shadow-md rounded-lg border"
             variants={slideInLeft}
             initial="hidden"
             whileInView="visible"
@@ -151,7 +151,7 @@ const FeatureCard = () => {
           </motion.div>
 
           <motion.div
-            className="w-full md:flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12"
+            className="w-full md:flex-1 grid grid-cols-1 lg:grid-cols-2  xl:grid-cols-3 gap-6 mt-12"
             variants={slideInRight}
             initial="hidden"
             whileInView="visible"

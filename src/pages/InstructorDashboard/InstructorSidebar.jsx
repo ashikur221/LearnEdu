@@ -1,0 +1,158 @@
+import {
+  Certificate,
+  Course,
+  Dashboard,
+  Earn,
+  Logout,
+  Message,
+  Profile,
+  Quiz,
+  Review,
+  Settings,
+  Wishlist,
+  Withdrow,
+} from "@/assets/icon";
+import React from "react";
+import { NavLink } from "react-router-dom";
+
+const InstructorSidebar = () => {
+  return (
+    <div className="border rounded-lg bg-white shadow-sm my-4">
+      {/* Section: Header */}
+      <h2 className="text-2xl font-semibold p-5 text-theme-primary">
+        Main Menu
+      </h2>
+      <hr className="border border-dashed" />
+      <div className="p-5 space-y-5 font-medium text-gray-700">
+        <NavLink
+          to="/student-dashboard"
+          end
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Dashboard className="w-6 h-6" />
+          <span>Dashboard</span>
+        </NavLink>
+        <NavLink
+          to="/student-dashboard/profile"
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Profile className="w-6 h-6" />
+          <span>Profile</span>
+        </NavLink>
+        <NavLink
+          to="/student-dashboard/my-quiz"
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Quiz className="w-6 h-6" />
+          <span> Quiz Create</span>
+        </NavLink>
+        <NavLink
+          to="/student-dashboard/certificates"
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Certificate className="w-6 h-6" />
+          <span>Certificates</span>
+        </NavLink>
+        <NavLink
+          to="/student-dashboard/my-quiz"
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Review className="w-6 h-6" />
+          <span>Review</span>
+        </NavLink>
+        <NavLink
+          to="/student-dashboard/my-quiz"
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Earn className="w-6 h-6" />
+          <span>Earning</span>
+        </NavLink>
+        <NavLink
+          to="/student-dashboard/my-quiz"
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Withdrow className="w-6 h-6" />
+          <span>Withdrawals</span>
+        </NavLink>
+      </div>
+
+      <hr className="border border-dashed mt-4" />
+
+      <h2 className="text-2xl font-semibold p-5 text-theme-primary">
+        Account Settings
+      </h2>
+      <div className="p-5 space-y-4 font-medium text-gray-700">
+        <NavLink
+          to="/student-dashboard/settings"
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Settings className="w-6 h-6" />
+          <span>Settings</span>
+        </NavLink>
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Logout className="w-6 h-6" />
+          <span>Logout</span>
+        </NavLink>
+      </div>
+    </div>
+  );
+};
+
+export default InstructorSidebar;
