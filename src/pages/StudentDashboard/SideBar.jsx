@@ -12,11 +12,11 @@ import {
 import React from "react";
 import { NavLink } from "react-router-dom";
 
-const SideBar = () => {
+const SideBar = ({ onNavigate }) => {
   return (
-    <div className="border rounded-lg bg-white shadow-sm my-4">
+    <div className="lg:border rounded-lg bg-white shadow-sm lg:my-4">
       {/* Section: Header */}
-      <h2 className="text-2xl font-semibold p-5 text-theme-primary">
+      <h2 className="text-lg lg:text-xl xl:text-2xl  font-semibold p-5 text-theme-primary">
         Main Menu
       </h2>
       <hr className="border border-dashed" />
@@ -24,6 +24,7 @@ const SideBar = () => {
         <NavLink
           to="/student-dashboard"
           end
+          onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
               isActive
@@ -37,6 +38,7 @@ const SideBar = () => {
         </NavLink>
         <NavLink
           to="/student-dashboard/profile"
+          onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
               isActive
@@ -63,6 +65,7 @@ const SideBar = () => {
         </NavLink>
         <NavLink
           to="/student-dashboard/certificates"
+          onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
               isActive
@@ -76,6 +79,7 @@ const SideBar = () => {
         </NavLink>
         <NavLink
           to="/student-dashboard/wishlist"
+          onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
               isActive
@@ -89,6 +93,7 @@ const SideBar = () => {
         </NavLink>
         <NavLink
           to="/student-dashboard/my-quiz"
+          onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
               isActive
@@ -102,6 +107,7 @@ const SideBar = () => {
         </NavLink>
         <NavLink
           to="/student-dashboard/messages"
+          onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
               isActive
@@ -117,12 +123,13 @@ const SideBar = () => {
 
       <hr className="border border-dashed mt-4" />
 
-      <h2 className="text-2xl font-semibold p-5 text-theme-primary">
+      <h2 className="text-lg lg:text-xl xl:text-2xl font-semibold p-5 text-theme-primary">
         Account Settings
       </h2>
       <div className="p-5 space-y-4 font-medium text-gray-700">
         <NavLink
           to="/student-dashboard/settings"
+          onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
               isActive

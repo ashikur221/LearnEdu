@@ -48,12 +48,12 @@ const StudentDashboard = () => {
   return (
     <div className="p-5">
       <div className="bg-gradient-to-r from-[#d3d5db66] to-[#ecddaf66] rounded-lg px-5 py-8">
-        <div className="flex justify-between items-center">
+        <div className="flex flex-col md:flex-row justify-between md:items-center gap-2">
           <div>
             <h2 className="md:text-[20px] text-theme-primary">
               Quiz: Learn more that you want to to learn.
             </h2>
-            <p className="text-gray mt-2">Answered:30\50</p>
+            <p className="text-gray mt-1 lg:mt-2">Answered:30\50</p>
           </div>
           <div>
             <CommonButton>Continue Quiz</CommonButton>
