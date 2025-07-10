@@ -62,7 +62,7 @@ const FreelancerSidebar = () => {
                     <span> Messages</span>
                 </NavLink>
                 <NavLink
-                    to="/instructor-dashboard/all-certificates"
+                    to="/freelancer-dashboard/freelancer-service-list"
                     className={({ isActive }) =>
                         `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${isActive
                             ? "text-theme-secondary"
