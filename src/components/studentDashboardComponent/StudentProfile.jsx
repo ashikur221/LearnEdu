@@ -43,7 +43,7 @@ const StudentProfile = () => {
           ) : (
             <div className="relative bg-[#F9F9F9] p-5 rounded-lg space-y-6">
               <img
-                className="absolute top-0 right-0 w-26 md:w-aut0"
+                className="absolute top-0 right-0 w-26 md:w-auto"
                 src={ImageProvider.oldbook}
                 alt="image"
               />

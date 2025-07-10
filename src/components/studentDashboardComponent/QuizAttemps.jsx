@@ -98,15 +98,15 @@ const QuizAttemps = () => {
       <Title level="title32" className="text-theme-primary !font-bold">
         My Quiz Attemps
       </Title>
-      <div className="bg-[#F1F1F1] p-5 rounded-xl mt-6 flex justify-between items-center">
+      <div className="bg-[#F1F1F1] p-5 rounded-xl mt-6 flex flex-col md:flex-row justify-between md:items-center gap-2">
         <div className="flex items-center gap-4">
           <img src={ImageProvider.quiz} alt="image" />
-          <p className="text-theme-primary text-xl font-semibold">
+          <p className="text-theme-primary  text-[17px] lg:text-xl font-semibold">
             About UX/UI Design
           </p>
         </div>
         <div className="">
-          <p className="text-theme-primary text-[20px] font-semibold">
+          <p className="text-theme-primary text-[17px] lg:text-[20px] font-semibold">
             Total Time
           </p>
           <p className="text-gray flex items-center gap-2">
@@ -131,7 +131,7 @@ const QuizAttemps = () => {
           />
         </div>
         <div>
-          <h2 className="text-theme-primary text-2xl font-semibold mb-4">
+          <h2 className="text-theme-primary text-lg md:text-2xl font-semibold mb-4">
             {questions[currentQuestionIndex].question}
           </h2>
           <ul className="space-y-3">

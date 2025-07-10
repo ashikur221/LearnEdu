@@ -97,17 +97,17 @@ const MyCertificates = () => {
           <div
             key={item.id}
             onClick={() => setSelectedId(item.id)}
-            className={` px-6 py-4 rounded-xl flex justify-between items-center border transition-all duration-300
+            className={`px-2 lg:px-6 py-4 rounded-xl flex justify-between items-center border transition-all duration-300
            hover:bg-theme-primary hover:text-white
               bg-[#FAFAFA] text-gray
             `}
           >
             <p>{index + 1 < 10 ? `0${index + 1}` : index + 1}</p>
-            <p>{item.title}</p>
-            <p>{item.date}</p>
-            <div className="flex gap-4 items-center">
+            <p className="px-3 lg:px-0 text-sm md:text-base">{item.title}</p>
+            <p className="pr-3 md:pr-0 text-sm md:text-base">{item.date}</p>
+            <div className="flex gap-2 lg:gap-4 items-center text-sm md:text-base">
               <Eye
-                className="cursor-pointer hover:scale-115 transition-all duration-300"
+                className="cursor-pointer hover:scale-115 transition-all duration-300 w-4 md:w-6"
                 onClick={(e) => {
                   e.stopPropagation();
                   handleView(item.image);
@@ -115,7 +115,7 @@ const MyCertificates = () => {
               />
 
               <Download
-                className="cursor-pointer  hover:scale-115 transition-all duration-300"
+                className="cursor-pointer  hover:scale-115 transition-all duration-300 w-4 md:w-6"
                 onClick={(e) => {
                   e.stopPropagation();
                   handleDownload(item.image);
@@ -139,7 +139,7 @@ const MyCertificates = () => {
         `}
           style={{ transformOrigin: "center" }}
         >
-          <div className="relative bg-white p-7 rounded-md w-[90%] max-w-3xl text-center">
+          <div className="relative bg-white px-7 pt-7 pb-3 lg:pb-7 rounded-md w-[90%] max-w-3xl text-center">
             <button
               onClick={() => setShowModal(false)}
               className="absolute top-1 right-2 text-black hover:scale-110 text-xl font-bold cursor-pointer"
@@ -157,7 +157,7 @@ const MyCertificates = () => {
             {/* Download Button */}
             <button
               onClick={() => handleDownload(modalImage)}
-              className="mt-6 px-5 py-2 bg-theme-secondary text-white rounded-full cursor-pointer hover:scale-105 transition-all duration-300"
+              className=" mt-3 lg:mt-6 px-5 py-2 bg-theme-secondary text-white rounded-full cursor-pointer hover:scale-105 transition-all duration-300"
             >
               Download
             </button>

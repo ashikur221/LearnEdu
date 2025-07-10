@@ -17,7 +17,7 @@ const Modal = ({ isModalOpen, setIsModalOpen }) => {
         <img
           src={ImageProvider.emoji}
           alt="emoji"
-          className="mx-auto object-contain"
+          className="w-[100px] lg:w-[250px] mx-auto object-contain"
         />
 
         <Title level="title48" className="text-theme-primary !font-bold mt-4">

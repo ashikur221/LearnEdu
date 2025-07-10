@@ -35,7 +35,7 @@ const Messages = () => {
             </p>
           </div>
           <div className="flex items-center mt-2 ml-7 gap-2">
-            <div className="bg-theme-primary text-white text-sm rounded-lg px-4 py-2 w-[30%]">
+            <div className="bg-theme-primary text-white text-sm rounded-lg px-4 py-2 w-fit">
               Hey man how are you?
             </div>
             <div className="bg-[#F2F2F2] p-2 rounded-full cursor-pointer">

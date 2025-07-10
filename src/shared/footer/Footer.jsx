@@ -16,17 +16,17 @@ import { Link } from "react-router-dom";
 const Footer = () => {
   return (
     <div
-      className="section-padding-x py-12 md:pt-16 bg-no-repeat bg-cover bg-center"
+      className="section-padding-x py-8 lg:py-12 md:pt-16 bg-no-repeat bg-cover bg-center"
       style={{ backgroundImage: `url(${ImageProvider.footer})` }}
     >
-      <div className="flex flex-col lg:flex-row justify-between gap-12">
+      <div className="flex flex-col lg:flex-row justify-between gap-6 lg:gap-12">
         <div className="w-full lg:w-[40%] border-b lg:border-b-0 lg:border-r border-dashed border-[#D2A12366] pb-6 lg:pb-0">
           <h2 className="text-2xl font-semibold md:text-[40px] leading-12 text-white">
             <span className="text-theme-secondary"> Let’s</span> Work{" "}
-            <br className="hidden md:block" />
+            <br className="hidden lg:block" />
             Together
           </h2>
-          <p className="my-5 text-white font-light w-full md:w-[90%]">
+          <p className=" my-3lg:my-5 text-white font-light w-full md:w-[90%]">
             Join us on your learning journey from the comfort of your home. Our
             online classes are designed to be interactive, flexible, and
             student-friendly. Whether you're starting fresh or levelling up your

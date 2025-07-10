@@ -18,13 +18,13 @@ const DeleteStudentAccount = ({ isModalOpen, setIsModalOpen }) => {
 
         <div className="mt-8 flex justify-center gap-6">
           <CommonButton
-            className="w-[18%] text-lg"
+            className="w-[32%] lg:w-[18%] text-lg"
             onClick={() => setIsModalOpen(false)}
           >
             Yes
           </CommonButton>
           <CommonButton
-            className="w-[18%] text-lg"
+            className="w-[32%] lg:w-[18%] text-lg"
             onClick={() => setIsModalOpen(false)}
           >
             No

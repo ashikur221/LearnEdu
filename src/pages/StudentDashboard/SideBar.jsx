@@ -16,7 +16,7 @@ const SideBar = ({ onNavigate }) => {
   return (
     <div className="lg:border rounded-lg bg-white shadow-sm lg:my-4">
       {/* Section: Header */}
-      <h2 className="text-lg lg:text-xl xl:text-2xl  font-semibold p-5 text-theme-primary">
+      <h2 className="text-lg lg:text-xl xl:text-2xl font-semibold p-5 text-theme-primary">
         Main Menu
       </h2>
       <hr className="border border-dashed" />
@@ -52,6 +52,7 @@ const SideBar = ({ onNavigate }) => {
         </NavLink>
         <NavLink
           to="/student-dashboard/enrolled-courses"
+          onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
               isActive

@@ -1,114 +1,124 @@
 import {
-    Certificate,
-    Course,
-    Dashboard,
-    Earn,
-    Logout,
-    Message,
-    Profile,
-    Quiz,
-    Review,
-    Settings,
-    Wishlist,
-    Withdrow,
+  Certificate,
+  Course,
+  Dashboard,
+  Earn,
+  Logout,
+  Message,
+  Profile,
+  Quiz,
+  Review,
+  Settings,
+  Wishlist,
+  Withdrow,
 } from "@/assets/icon";
 import React from "react";
 import { NavLink } from "react-router-dom";
 
-const FreelancerSidebar = () => {
-    return (
-        <div className="border rounded-lg bg-white shadow-sm my-4">
-            {/* Section: Header */}
-            <h2 className="text-2xl font-semibold p-5 text-theme-primary">
-                Main Menu
-            </h2>
-            <hr className="border border-dashed" />
-            <div className="p-5 space-y-5 font-medium text-gray-700">
-                <NavLink
-                    to="/instructor-dashboard"
-                    end
-                    className={({ isActive }) =>
-                        `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${isActive
-                            ? "text-theme-secondary"
-                            : "text-theme-primary hover:text-theme-secondary"
-                        }`
-                    }
-                >
-                    <Dashboard className="w-6 h-6" />
-                    <span>Dashboard</span>
-                </NavLink>
-                <NavLink
-                    to="/instructor-dashboard/instructor-profile"
-                    className={({ isActive }) =>
-                        `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${isActive
-                            ? "text-theme-secondary"
-                            : "text-theme-primary hover:text-theme-secondary"
-                        }`
-                    }
-                >
-                    <Profile className="w-6 h-6" />
-                    <span>Profile</span>
-                </NavLink>
-                <NavLink
-                    to="/student-dashboard/my-quiz"
-                    className={({ isActive }) =>
-                        `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${isActive
-                            ? "text-theme-secondary"
-                            : "text-theme-primary hover:text-theme-secondary"
-                        }`
-                    }
-                >
-                    <Quiz className="w-6 h-6" />
-                    <span> Messages</span>
-                </NavLink>
-                <NavLink
-                    to="/instructor-dashboard/all-certificates"
-                    className={({ isActive }) =>
-                        `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${isActive
-                            ? "text-theme-secondary"
-                            : "text-theme-primary hover:text-theme-secondary"
-                        }`
-                    }
-                >
-                    <Certificate className="w-6 h-6" />
-                    <span>Services</span>
-                </NavLink>
+const FreelancerSidebar = ({ onNavigate }) => {
+  return (
+    <div className="lg:border rounded-lg bg-white shadow-sm lg:my-4">
+      {/* Section: Header */}
+      <h2 className="text-lg lg:text-xl xl:text-2xl font-semibold p-5 text-theme-primary">
+        Main Menu
+      </h2>
+      <hr className="border border-dashed" />
+      <div className="p-5 space-y-5 font-medium text-gray-700">
+        <NavLink
+          to="/instructor-dashboard"
+          end
+          onClick={onNavigate}
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Dashboard className="w-6 h-6" />
+          <span>Dashboard</span>
+        </NavLink>
+        <NavLink
+          to="/instructor-dashboard/instructor-profile"
+          onClick={onNavigate}
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Profile className="w-6 h-6" />
+          <span>Profile</span>
+        </NavLink>
+        <NavLink
+          to="/student-dashboard/my-quiz"
+          onClick={onNavigate}
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Quiz className="w-6 h-6" />
+          <span> Messages</span>
+        </NavLink>
+        <NavLink
+          to="/freelancer-dashboard/freelancer-service-list"
+          onClick={onNavigate}
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Certificate className="w-6 h-6" />
+          <span>Services</span>
+        </NavLink>
+      </div>
 
-            </div>
+      <hr className="border border-dashed mt-4" />
 
-            <hr className="border border-dashed mt-4" />
-
-            <h2 className="text-2xl font-semibold p-5 text-theme-primary">
-                Account Settings
-            </h2>
-            <div className="p-5 space-y-4 font-medium text-gray-700">
-                <NavLink
-                    to="/instructor-dashboard/settings"
-                    className={({ isActive }) =>
-                        `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${isActive
-                            ? "text-theme-secondary"
-                            : "text-theme-primary hover:text-theme-secondary"
-                        }`
-                    }
-                >
-                    <Settings className="w-6 h-6" />
-                    <span>Settings</span>
-                </NavLink>
-                <NavLink
-                    to="/"
-                    className={({ isActive }) =>
-                        `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${isActive
-                            ? "text-theme-secondary"
-                            : "text-theme-primary hover:text-theme-secondary"
-                        }`
-                    }
-                >
-                    <Logout className="w-6 h-6" />
-                    <span>Logout</span>
-                </NavLink>
-            </div>
-        </div>
-    );
+      <h2 className="text-lg lg:text-xl xl:text-2xl font-semibold p-5 text-theme-primary">
+        Account Settings
+      </h2>
+      <div className="p-5 space-y-4 font-medium text-gray-700">
+        <NavLink
+          to="/instructor-dashboard/settings"
+          onClick={onNavigate}
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Settings className="w-6 h-6" />
+          <span>Settings</span>
+        </NavLink>
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Logout className="w-6 h-6" />
+          <span>Logout</span>
+        </NavLink>
+      </div>
+    </div>
+  );
 };
 
 export default FreelancerSidebar;

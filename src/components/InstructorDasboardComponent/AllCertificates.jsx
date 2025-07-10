@@ -28,27 +28,27 @@ const AllCertificates = () => {
       </Title>
 
       {/* Grid containing all cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 place-items-center">
-        {/* Uploaded Images First */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8 place-items-center">
+        {/* Uploaded Images */}
         {images.map((img, index) => (
           <div
             key={index}
-            className="w-[600px] h-[400px] rounded-xl overflow-hidden border border-[#7F7F7F66] shadow-md"
+            className="w-full sm:max-w-[500px] md:max-w-[600px] aspect-video rounded-xl overflow-hidden p-5 border border-[#7F7F7F66] shadow-md"
           >
             <img
               src={img}
               alt={`certificate-${index}`}
-              className="w-full h-full object-cover hover:scale-105 transition duration-500 ease-in-out"
+              className="w-full h-full object-contain hover:scale-105 transition duration-500 ease-in-out"
             />
           </div>
         ))}
 
-        {/* Add Card Last */}
+        {/* Add Card */}
         <div
           onClick={triggerUpload}
-          className="cursor-pointer flex flex-col justify-center items-center border border-[#7F7F7F66] rounded-xl w-[600px] h-[400px] transition"
+          className="cursor-pointer flex flex-col justify-center items-center w-full sm:max-w-[500px] md:max-w-[600px] aspect-video border border-[#7F7F7F66] rounded-xl transition"
         >
-          <p className="text-theme-primary text-2xl lg:text-4xl font-medium w-[120px] h-[120px] flex items-center justify-center border rounded-full shadow-lg">
+          <p className="text-theme-primary text-xl sm:text-2xl lg:text-4xl font-medium w-[80px] sm:w-[100px] lg:w-[120px] h-[80px] sm:h-[100px] lg:h-[120px] flex items-center justify-center border rounded-full shadow-lg">
             Add
           </p>
         </div>

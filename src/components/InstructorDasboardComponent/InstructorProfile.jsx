@@ -36,7 +36,7 @@ const InstructorProfile = () => {
           <nav className="flex space-x-4" aria-label="Tabs">
             <button
               onClick={() => setActiveTab("profile")}
-              className={`py-2 text-xl font-medium border-b-2 cursor-pointer ${
+              className={`py-2 text-lg lg:text-xl font-medium border-b-2 cursor-pointer ${
                 activeTab === "profile"
                   ? "border-theme-secondary text-theme-secondary"
                   : "border-transparent text-gray-500"
@@ -46,7 +46,7 @@ const InstructorProfile = () => {
             </button>
             <button
               onClick={() => setActiveTab("security")}
-              className={`px-4 py-2 text-xl font-medium border-b-2 cursor-pointer ${
+              className={`px-4 py-2 text-lg lg:text-xl font-medium border-b-2 cursor-pointer ${
                 activeTab === "security"
                   ? "border-theme-secondary text-theme-secondary"
                   : "border-transparent text-gray-500"
