@@ -24,6 +24,7 @@ import Signin from "@/pages/authPages/Signin";
 import Signup from "@/pages/authPages/Signup";
 import VerifyOTP from "@/pages/authPages/VerifyOTP";
 import Course from "@/pages/course/Course";
+import FreelancerServiceList from "@/pages/freelancerDashboard/FreelancerServiceList";
 import Home from "@/pages/home/Home";
 import FreelancerProfile from "@/pages/service/FreelancerProfile";
 import Service from "@/pages/service/Service";
@@ -154,8 +155,13 @@ const router = createBrowserRouter([
   // Freelancer routes 
   {
     path: "/freelancer-dashboard",
-    element: <FreelancerLayout />
-
+    element: <FreelancerLayout />,
+    children: [
+      {
+        path: "freelancer-service-list",
+        element: <FreelancerServiceList />
+      },
+    ],
   },
 
 
