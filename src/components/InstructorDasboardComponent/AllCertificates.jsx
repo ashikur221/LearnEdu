@@ -24,7 +24,7 @@ const AllCertificates = () => {
         level="title48"
         className="!font-bold text-theme-primary border-b pb-2"
       >
-        All Earning
+        All Certificates
       </Title>
 
       {/* Grid containing all cards */}

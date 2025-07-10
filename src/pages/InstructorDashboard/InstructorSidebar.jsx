@@ -82,21 +82,7 @@ const InstructorSidebar = ({ onNavigate }) => {
           <span>Certificates</span>
         </NavLink>
         <NavLink
-          to="/student-dashboard/my-quiz"
-          onClick={onNavigate}
-          className={({ isActive }) =>
-            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
-              isActive
-                ? "text-theme-secondary"
-                : "text-theme-primary hover:text-theme-secondary"
-            }`
-          }
-        >
-          <Review className="w-6 h-6" />
-          <span>Review</span>
-        </NavLink>
-        <NavLink
-          to="/student-dashboard/my-quiz"
+          to="/instructor-dashboard/all-earnings"
           onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${

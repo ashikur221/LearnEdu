@@ -1,4 +1,5 @@
 import AllCertificates from "@/components/InstructorDasboardComponent/AllCertificates";
+import AllEarning from "@/components/InstructorDasboardComponent/AllEarning";
 import EditProfile from "@/components/InstructorDasboardComponent/EditProfile";
 import InstructorDasboard from "@/components/InstructorDasboardComponent/InstructorDasboard";
 import InstructorProfile from "@/components/InstructorDasboardComponent/InstructorProfile";
@@ -149,21 +150,24 @@ const router = createBrowserRouter([
         path: "all-certificates",
         element: <AllCertificates />,
       },
+      {
+        path: "all-earnings",
+        element: <AllEarning />,
+      },
     ],
   },
 
-  // Freelancer routes 
+  // Freelancer routes
   {
     path: "/freelancer-dashboard",
     element: <FreelancerLayout />,
     children: [
       {
         path: "freelancer-service-list",
-        element: <FreelancerServiceList />
+        element: <FreelancerServiceList />,
       },
     ],
   },
-
 
   // auth routes
   {
