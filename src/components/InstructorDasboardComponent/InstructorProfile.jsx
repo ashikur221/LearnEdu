@@ -28,7 +28,10 @@ const InstructorProfile = () => {
   const [activeTab, setActiveTab] = useState("profile");
   return (
     <div className="p-5">
-      <Title level="title32" className="text-theme-primary !font-bold">
+      <Title
+        level="title48"
+        className="text-theme-primary !font-bold border-b pb-2"
+      >
         My Profile
       </Title>
       <div className="bg-white my-5 rounded-lg mx-auto">

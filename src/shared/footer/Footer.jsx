@@ -16,7 +16,7 @@ import { Link } from "react-router-dom";
 const Footer = () => {
   return (
     <div
-      className="section-padding-x py-8 lg:py-12 md:pt-16 bg-no-repeat bg-cover bg-center"
+      className="section-padding-x py-8 xl:py-12 md:pt-16 bg-no-repeat bg-cover bg-center bg-theme-primary"
       style={{ backgroundImage: `url(${ImageProvider.footer})` }}
     >
       <div className="flex flex-col lg:flex-row justify-between gap-6 lg:gap-12">
@@ -26,7 +26,7 @@ const Footer = () => {
             <br className="hidden lg:block" />
             Together
           </h2>
-          <p className=" my-3lg:my-5 text-white font-light w-full md:w-[90%]">
+          <p className=" my-3 lg:my-5 text-white font-light w-full md:w-[90%]">
             Join us on your learning journey from the comfort of your home. Our
             online classes are designed to be interactive, flexible, and
             student-friendly. Whether you're starting fresh or levelling up your
@@ -46,8 +46,8 @@ const Footer = () => {
             )}
           </div>
         </div>
-        <div className="flex flex-col md:flex-row lg:flex-row justify-between gap-8 w-full">
-          <div className="w-full md:w-1/3">
+        <div className="flex flex-col md:flex-row lg:flex-row justify-between gap-3 xl:gap-8 w-full">
+          <div className="w-full md:w-[20%] xl:w-1/3">
             <h2 className="text-2xl md:text-[32px] font-semibold text-white">
               Quick Link
             </h2>
@@ -70,36 +70,39 @@ const Footer = () => {
           </div>
 
           {/* Contact Us */}
-          <div className="w-full md:w-1/3 border-t md:border-t-0 md:border-l pl-0 md:pl-6 lg:pl-12 border-dashed border-[#D2A12366] pt-6 md:pt-0">
+          <div className="w-full md:w-[38%]  xl:w-1/3 border-t md:border-t-0 md:border-l md:pl-4 xl:pl-6 2xl:pl-12 border-dashed border-[#D2A12366] pt-6 md:pt-0">
             <h2 className="text-2xl md:text-[32px] font-semibold text-white">
               Contact Us
             </h2>
 
-            <div className="flex gap-4 mt-4">
-              <div className="p-4 rounded-full aspect-square border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
-                <Call className="w-6 h-6 hover:scale-110 transform transition-all duration-200 ease-in-out" />
+            {/* PHONE */}
+            <div className="flex items-start gap-2 xl:gap-4 mt-4">
+              <div className="w-12 h-12 min-w-10 flex items-center justify-center rounded-full border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
+                <Call className="w-6 hover:scale-110 transform transition-all duration-200 ease-in-out" />
               </div>
-              <div className="flex flex-col gap-2 text-[17px]">
+              <div className="flex flex-col gap-2 xl:text-[17px]">
                 <p className="text-[#FFFFFFCC]">+12124610547</p>
                 <p className="text-[#FFFFFFCC]">+12124610547</p>
               </div>
             </div>
 
-            <div className="flex gap-4 mt-4">
-              <div className="p-4 rounded-full aspect-square border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
+            {/* EMAIL */}
+            <div className="flex items-start gap-2 xl:gap-4 mt-4">
+              <div className="w-12 h-12 min-w-12 flex items-center justify-center rounded-full border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
                 <Mail className="w-6 h-6 hover:scale-110 transform transition-all duration-200 ease-in-out" />
               </div>
-              <div className="flex flex-col gap-2 text-[17px]">
-                <p className="text-[#FFFFFFCC]">admissions@omnedu.com</p>
+              <div className="flex flex-col gap-2 md:text-[17px] text-wrap">
+                <p className="text-[#FFFFFFCC]">admissions@gmail.com</p>
                 <p className="text-[#FFFFFFCC]">office@omnedu.com</p>
               </div>
             </div>
 
-            <div className="flex gap-4 mt-4">
-              <div className="p-4 rounded-full aspect-square border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
+            {/* LOCATION */}
+            <div className="flex items-start gap-2 xl:gap-4 mt-4">
+              <div className="w-12 h-12 min-w-12 flex items-center justify-center rounded-full border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
                 <Location className="w-6 h-6 hover:scale-110 transform transition-all duration-200 ease-in-out" />
               </div>
-              <div className="flex flex-col gap-2 text-[17px]">
+              <div className="flex flex-col gap-2 md:text-[17px]">
                 <p className="text-[#FFFFFFCC]">
                   131 Continental Dr Suite 305 <br /> Newark, DE, 19713 US
                 </p>
@@ -108,7 +111,7 @@ const Footer = () => {
           </div>
 
           {/* Legal */}
-          <div className="w-full md:w-1/3 border-t md:border-t-0 md:border-l pl-0 md:pl-6 lg:pl-12 border-dashed border-[#D2A12366] pt-6 md:pt-0">
+          <div className="w-full md:w-1/3 border-t md:border-t-0 md:border-l pl-0 md:pl-6 lg:pl-10 border-dashed border-[#D2A12366] pt-6 md:pt-0">
             <h2 className="text-2xl md:text-[32px] font-semibold text-white">
               Legal
             </h2>
@@ -127,7 +130,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Copyright */}
-      <hr className="lg:my-8 border-t border-dashed border-[#D2A12366]" />
+      <hr className="my-4 lg:my-8 border-t border-dashed border-[#D2A12366]" />
       <p className="text-center text-[#FFFFFFCC]">
         2025 Copyright © Omnedu. All Rights Reserved.
       </p>

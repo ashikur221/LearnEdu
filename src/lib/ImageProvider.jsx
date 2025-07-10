@@ -47,6 +47,10 @@ import robo from "@/assets/images/robo.png";
 import certificate from "@/assets/images/certificate.png";
 import quiz from "@/assets/images/quiz.png";
 import emoji from "@/assets/images/emoji.png";
+import phone from "@/assets/images/phone.png";
+import email from "@/assets/images/mail.png";
+import location from "@/assets/images/location.png";
+import quiz1 from "@/assets/images/quiz1.png";
 
 export const ImageProvider = {
   logo: logo,
@@ -98,4 +102,8 @@ export const ImageProvider = {
   certificate,
   quiz,
   emoji,
+  phone,
+  email,
+  location,
+  quiz1,
 };

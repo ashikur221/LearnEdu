@@ -1,8 +1,14 @@
+import AddCourse from "@/components/InstructorDasboardComponent/AddCourse";
+import AddCourse2 from "@/components/InstructorDasboardComponent/AddCourse2";
+import AddCourse3 from "@/components/InstructorDasboardComponent/AddCourse3";
 import AllCertificates from "@/components/InstructorDasboardComponent/AllCertificates";
+import AllEarning from "@/components/InstructorDasboardComponent/AllEarning";
+import CreateQuiz from "@/components/InstructorDasboardComponent/CreateQuiz";
 import EditProfile from "@/components/InstructorDasboardComponent/EditProfile";
 import InstructorDasboard from "@/components/InstructorDasboardComponent/InstructorDasboard";
 import InstructorProfile from "@/components/InstructorDasboardComponent/InstructorProfile";
 import SendEmail from "@/components/InstructorDasboardComponent/SendEmail";
+import Withdrawls from "@/components/InstructorDasboardComponent/Withdrawls";
 import EnrolledCoures from "@/components/studentDashboardComponent/EnrolledCoures";
 import Messages from "@/components/studentDashboardComponent/Messages";
 import MyCertificates from "@/components/studentDashboardComponent/MyCertificates";
@@ -142,6 +148,24 @@ const router = createBrowserRouter([
         element: <InstructorProfile />,
       },
       {
+        path: "add-course",
+        element: <AddCourse />,
+      },
+      {
+        path: "add-chapter",
+        element: <AddCourse2 />,
+      },
+      {
+        path: "add-chapter1",
+        element: <AddCourse3 />,
+      },
+
+      {
+        path: "create-quiz",
+        element: <CreateQuiz />,
+      },
+
+      {
         path: "settings",
         element: <EditProfile />,
       },
@@ -149,21 +173,28 @@ const router = createBrowserRouter([
         path: "all-certificates",
         element: <AllCertificates />,
       },
+      {
+        path: "all-earnings",
+        element: <AllEarning />,
+      },
+      {
+        path: "my-withdrawal",
+        element: <Withdrawls />,
+      },
     ],
   },
 
-  // Freelancer routes 
+  // Freelancer routes
   {
     path: "/freelancer-dashboard",
     element: <FreelancerLayout />,
     children: [
       {
         path: "freelancer-service-list",
-        element: <FreelancerServiceList />
+        element: <FreelancerServiceList />,
       },
     ],
   },
-
 
   // auth routes
   {
