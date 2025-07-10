@@ -1,5 +1,5 @@
 import Title from "@/common/Title";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useState } from "react";
 import AreaChartWithStats from "./AreaChartWithStats ";
 import DonutChartWithLegend from "./DonutChartWithLegend";
 
@@ -64,7 +64,7 @@ const AllEarning = () => {
         level="title48"
         className="!font-bold text-theme-primary border-b pb-2"
       >
-        All Certificates
+        All Earning
       </Title>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
         <div className="bg-[#E9FFD766] p-4 rounded-lg">
@@ -72,7 +72,7 @@ const AllEarning = () => {
             <h2 className="md:text-[18px] text-theme-primary">
               Last Month Payout
             </h2>
-            <button className="bg-theme-secondary text-white py-1 px-3 rounded-full">
+            <button className="bg-theme-secondary text-white py-1 px-2 text-sm rounded-full">
               Paid
             </button>
           </div>
@@ -92,7 +92,7 @@ const AllEarning = () => {
         <div className="bg-[#1F2A610F] p-4 rounded-lg">
           <div className="flex justify-between">
             <h2 className="md:text-[18px] text-theme-primary">Balance</h2>
-            <button className="bg-theme-secondary text-white py-1 px-3 rounded-full">
+            <button className="bg-theme-secondary text-white py-1 px-2 text-sm rounded-full">
               Withdraw
             </button>
           </div>
@@ -104,41 +104,46 @@ const AllEarning = () => {
       </div>
       {/* table */}
       <div className="w-full overflow-x-auto rounded-lg bg-white my-6">
-        <table className="w-full text-sm text-left border border-gray-200">
-          <thead className="bg-gray-100 text-gray-700 font-medium text-lg">
-            <tr>
-              <th className="p-4">Payouts</th>
-              <th className="p-4">Amount</th>
-              <th className="p-4">Status</th>
-              <th className="p-4">Date</th>
-              <th className="p-4">For</th>
-            </tr>
-          </thead>
-          <tbody>
-            {paginatedData.map((item, i) => (
-              <tr
-                key={i}
-                className="border-t border-gray-200 hover:bg-gray-50 transition-all text-sm"
-              >
-                <td className="py-4 px-4 text-[#252525]">{item.payout}</td>
-                <td className="py-4 px-4">{item.amount}</td>
-                <td className="py-4 px-4">
-                  <span
-                    className={`font-medium ${
-                      item.status === "Paid"
-                        ? "text-[#1C54C5]"
-                        : "text-[#F9A826]"
-                    }`}
-                  >
-                    {item.status}
-                  </span>
-                </td>
-                <td className="py-4 px-4">{item.date}</td>
-                <td className="py-4 px-4">{item.for}</td>
+        <Title level="title32" className="!font-bold text-theme-primary mb-4">
+          Playouts
+        </Title>
+        <div className="overflow-hidden rounded-xl border border-gray-200">
+          <table className="w-full text-sm text-left border-collapse">
+            <thead className="bg-gray-100 text-gray-700 font-medium text-lg">
+              <tr>
+                <th className="p-4">Payouts</th>
+                <th className="p-4">Amount</th>
+                <th className="p-4">Status</th>
+                <th className="p-4">Date</th>
+                <th className="p-4">For</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {paginatedData.map((item, i) => (
+                <tr
+                  key={i}
+                  className="border-t border-gray-200 hover:bg-gray-50 transition-all text-sm"
+                >
+                  <td className="py-4 px-4 text-[#252525]">{item.payout}</td>
+                  <td className="py-4 px-4">{item.amount}</td>
+                  <td className="py-4 px-4">
+                    <span
+                      className={`font-medium ${
+                        item.status === "Paid"
+                          ? "text-[#1C54C5]"
+                          : "text-[#F9A826]"
+                      }`}
+                    >
+                      {item.status}
+                    </span>
+                  </td>
+                  <td className="py-4 px-4">{item.date}</td>
+                  <td className="py-4 px-4">{item.for}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         {/* Pagination */}
         <div className="flex justify-end items-center gap-2 px-4 py-4">
