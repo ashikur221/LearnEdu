@@ -4,18 +4,30 @@ import InstructorSidebar from "@/pages/InstructorDashboard/InstructorSidebar";
 import Footer from "@/shared/footer/Footer";
 import Navbar1 from "@/shared/navbar/Navbar1";
 import Navbar2 from "@/shared/navbar/Navbar2";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Outlet, ScrollRestoration } from "react-router-dom";
 
 const InstructorLayout = () => {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  useEffect(() => {
+    if (isSidebarOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isSidebarOpen]);
   return (
     <>
       <ScrollRestoration />
       <Navbar1 />
       <Navbar2 />
-      <div className="relative text-center bg-gradient-to-r from-[#b6c0df66] to-[#ecddaf66] py-12">
+      <div className="relative text-center bg-gradient-to-r from-[#b6c0df66] to-[#ecddaf66] py-4  md:py-8 lg:py-12">
         <img
-          className="absolute left-[42%] transform -translate-x-1/2"
+          className="hidden lg:block absolute left-[42%] transform -translate-x-1/2"
           src={ImageProvider.cap}
           alt=""
         />
@@ -24,13 +36,31 @@ const InstructorLayout = () => {
         </p>
       </div>
 
-      <div className="section-padding-x">
-        <InstructorNavbar />
-        <div className="flex gap-6 w-full">
-          <div className="w-[20%]">
+      <div className="lg:px-4 xl:px-[120px]">
+        <InstructorNavbar
+          isSidebarOpen={isSidebarOpen}
+          setIsSidebarOpen={setIsSidebarOpen}
+        />
+        <div className="flex w-full">
+          <div className="hidden lg:block w-[20%]">
             <InstructorSidebar />
           </div>
-          <div className="w-[80%]">
+          {isSidebarOpen && (
+            <div
+              className="fixed inset-0 bg-black/20 z-[9] lg:hidden"
+              onClick={() => setIsSidebarOpen(false)}
+            />
+          )}
+
+          <div
+            className={`fixed z-10 top-[230px] left-0 h-full w-[80%] max-w-xs bg-white shadow-lg transform transition-transform duration-300 overflow-y-auto ${
+              isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+            } lg:hidden`}
+          >
+            <InstructorSidebar onNavigate={() => setIsSidebarOpen(false)} />
+          </div>
+
+          <div className="w-full lg:w-[80%]">
             <Outlet />
           </div>
         </div>
