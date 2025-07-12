@@ -17,7 +17,7 @@ const ServiceTabOrders = () => {
       : orders.filter((order) => order.status === activeTab);
 
   return (
-    <div className="p-4">
+    <div className="p-5">
       {/* Tabs */}
       <div className="grid lg:grid-cols-4 grid-cols-2 gap-2 mb-6">
         {tabs.map((tab) => (
