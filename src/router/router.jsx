@@ -2,9 +2,9 @@ import CreateService from "@/components/freelancerDashboard/CreateService";
 import FreelancerMainDashboard from "@/components/freelancerDashboard/FreelancerMainDashboard";
 import FreelancerMessage from "@/components/freelancerDashboard/FreelancerMessage";
 import FreelancerProfile from "@/components/freelancerDashboard/FreelancerProfile";
+import FreelancerProfileEdit from "@/components/freelancerDashboard/FreelancerProfileEdit";
 import AddCourse from "@/components/InstructorDasboardComponent/AddCourse";
 import AddCourse2 from "@/components/InstructorDasboardComponent/AddCourse2";
-import AddCourse3 from "@/components/InstructorDasboardComponent/AddCourse3";
 import AllCertificates from "@/components/InstructorDasboardComponent/AllCertificates";
 import AllEarning from "@/components/InstructorDasboardComponent/AllEarning";
 import CreateQuiz from "@/components/InstructorDasboardComponent/CreateQuiz";
@@ -158,10 +158,6 @@ const router = createBrowserRouter([
         path: "add-chapter",
         element: <AddCourse2 />,
       },
-      {
-        path: "add-chapter1",
-        element: <AddCourse3 />,
-      },
 
       {
         path: "create-quiz",
@@ -211,6 +207,10 @@ const router = createBrowserRouter([
       {
         path: "create-service",
         element: <CreateService />,
+      },
+      {
+        path: "freelancer-profile-edit",
+        element: <FreelancerProfileEdit />,
       },
     ],
   },

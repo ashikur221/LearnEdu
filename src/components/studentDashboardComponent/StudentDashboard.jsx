@@ -5,6 +5,7 @@ import { ImageProvider } from "@/lib/ImageProvider";
 import { ImageProvider2 } from "@/lib/ImageProvider2";
 import React from "react";
 import CourseCard from "./CourseCard";
+import { Link } from "react-router-dom";
 const serviceData = [
   {
     id: 1,
@@ -55,9 +56,9 @@ const StudentDashboard = () => {
             </h2>
             <p className="text-gray mt-1 lg:mt-2">Answered:30\50</p>
           </div>
-          <div>
+          <Link to="/student-dashboard/my-quiz">
             <CommonButton>Continue Quiz</CommonButton>
-          </div>
+          </Link>
         </div>
       </div>
       <div className="mt-4 flex flex-col md:flex-row gap-4 w-full">

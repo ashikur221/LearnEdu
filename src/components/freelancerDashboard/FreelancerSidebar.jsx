@@ -105,7 +105,7 @@ const FreelancerSidebar = ({ onNavigate }) => {
       </h2>
       <div className="p-5 space-y-4 font-medium text-gray-700">
         <NavLink
-          to="/instructor-dashboard/settings"
+          to="/freelancer-dashboard/freelancer-profile-edit"
           onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
