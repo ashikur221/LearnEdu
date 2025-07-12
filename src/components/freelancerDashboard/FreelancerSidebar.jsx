@@ -8,6 +8,7 @@ import {
   Profile,
   Quiz,
   Review,
+  Service,
   Settings,
   Wishlist,
   Withdrow,
@@ -25,7 +26,7 @@ const FreelancerSidebar = ({ onNavigate }) => {
       <hr className="border border-dashed" />
       <div className="p-5 space-y-5 font-medium text-gray-700">
         <NavLink
-          to="/instructor-dashboard"
+          to="/freelancer-dashboard"
           end
           onClick={onNavigate}
           className={({ isActive }) =>
@@ -40,7 +41,7 @@ const FreelancerSidebar = ({ onNavigate }) => {
           <span>Dashboard</span>
         </NavLink>
         <NavLink
-          to="/instructor-dashboard/instructor-profile"
+          to="/freelancer-dashboard/freelancer-profile"
           onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
@@ -54,7 +55,7 @@ const FreelancerSidebar = ({ onNavigate }) => {
           <span>Profile</span>
         </NavLink>
         <NavLink
-          to="/student-dashboard/my-quiz"
+          to="/freelancer-dashboard/freelancer-message"
           onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
@@ -81,6 +82,20 @@ const FreelancerSidebar = ({ onNavigate }) => {
           <Certificate className="w-6 h-6" />
           <span>Services</span>
         </NavLink>
+        <NavLink
+          to="/freelancer-dashboard/create-service"
+          onClick={onNavigate}
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Service className="w-6 h-6" />
+          <span>Create Service</span>
+        </NavLink>
       </div>
 
       <hr className="border border-dashed mt-4" />
@@ -90,7 +105,7 @@ const FreelancerSidebar = ({ onNavigate }) => {
       </h2>
       <div className="p-5 space-y-4 font-medium text-gray-700">
         <NavLink
-          to="/instructor-dashboard/settings"
+          to="/freelancer-dashboard/freelancer-profile-edit"
           onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${

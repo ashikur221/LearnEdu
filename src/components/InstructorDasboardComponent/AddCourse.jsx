@@ -54,81 +54,119 @@ const AddCourse = () => {
             className="w-full border border-gray-300 rounded-xl py-3 px-4 text-gray-700 focus:outline-none focus:ring-2 focus:ring-theme-primary resize-none"
           ></textarea>
         </div>
-        {/* Category Dropdown */}
-        <div className="w-full">
-          <label className="block text-theme-primary font-semibold mb-2">
-            Select Your Category
-          </label>
-          <div className="relative dropdown w-full">
-            <button
-              className="bg-[#fff] dark:bg-transparent dark:border-slate-600 dark:text-[#abc2d3] border border-[#d1d1d1] rounded-xl w-full justify-between px-4 py-3 flex items-center gap-8 cursor-pointer"
-              onClick={() => setIsActive(!isActive)}
-            >
-              {content}
-              <IoChevronDown
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Category Dropdown */}
+          <div className="w-full">
+            <label className="block text-theme-primary font-semibold mb-2">
+              Select Your Category
+            </label>
+            <div className="relative dropdown w-full">
+              <button
+                className="bg-[#fff] dark:bg-transparent dark:border-slate-600 dark:text-[#abc2d3] border border-[#d1d1d1] rounded-xl w-full justify-between px-4 py-3 flex items-center gap-8 cursor-pointer"
+                onClick={() => setIsActive(!isActive)}
+              >
+                {content}
+                <IoChevronDown
+                  className={`${
+                    isActive ? "rotate-180" : "rotate-0"
+                  } transition-all duration-300 text-[1.2rem]`}
+                />
+              </button>
+              <div
                 className={`${
-                  isActive ? "rotate-180" : "rotate-0"
-                } transition-all duration-300 text-[1.2rem]`}
-              />
-            </button>
-            <div
-              className={`${
-                isActive
-                  ? "z-[1] opacity-100 scale-100"
-                  : "z-[-1] opacity-0 scale-95"
-              } w-full absolute top-14 left-0 right-0 z-40 dark:bg-slate-800 bg-[#fff] rounded-xl flex flex-col overflow-hidden transition-all duration-300 ease-in-out`}
-              style={{
-                boxShadow: "0 15px 60px -15px rgba(0, 0, 0, 0.3)",
-              }}
-            >
-              {options?.map((option, index) => (
-                <p
-                  className="py-2 px-4 dark:hover:bg-slate-900/40 hover:bg-[#ececec] transition-all duration-200"
-                  key={index}
-                  onClick={(e) => setContent(e.target.textContent)}
-                >
-                  {option}
-                </p>
-              ))}
+                  isActive
+                    ? "z-[1] opacity-100 scale-100"
+                    : "z-[-1] opacity-0 scale-95"
+                } w-full absolute top-14 left-0 right-0 z-40 dark:bg-slate-800 bg-[#fff] rounded-xl flex flex-col overflow-hidden transition-all duration-300 ease-in-out`}
+                style={{
+                  boxShadow: "0 15px 60px -15px rgba(0, 0, 0, 0.3)",
+                }}
+              >
+                {options?.map((option, index) => (
+                  <p
+                    className="py-2 px-4 dark:hover:bg-slate-900/40 hover:bg-[#ececec] transition-all duration-200"
+                    key={index}
+                    onClick={(e) => {
+                      setContent(e.target.textContent);
+                      setIsActive(false);
+                    }}
+                  >
+                    {option}
+                  </p>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-
-        {/* Thumbnail Upload */}
-        <div>
-          <label className="block text-theme-primary font-semibold mb-2">
-            Upload Thumbnail
-          </label>
-          <div className="flex items-center gap-4">
-            <input
-              type="file"
-              id="thumbnail"
-              className="hidden"
-              accept="image/*"
-              onChange={(e) => {
-                const file = e.target.files[0];
-                if (file) {
-                  const imageUrl = URL.createObjectURL(file);
-                  setThumbnail(imageUrl);
-                }
-              }}
-            />
-            <label
-              htmlFor="thumbnail"
-              className="cursor-pointer inline-block px-6 py-2 bg-theme-secondary hover:bg-theme-primary text-white rounded-xl shadow-md hover:bg-opacity-90 transition"
-            >
-              Upload Image
+          {/* price */}
+          <div>
+            <label className="block text-theme-primary  font-semibold mb-2">
+              Inter Your Price
             </label>
+            <input
+              type="text"
+              placeholder="Enter your text"
+              className="w-full border border-gray-300 rounded-xl py-3 px-4 text-gray-700 focus:outline-none focus:ring-2 focus:ring-theme-primary"
+            />
+          </div>
+          {/* offer */}
+          <div>
+            <label className="block text-theme-primary  font-semibold mb-2">
+              Offer
+            </label>
+            <input
+              type="text"
+              placeholder="Enter your text"
+              className="w-full border border-gray-300 rounded-xl py-3 px-4 text-gray-700 focus:outline-none focus:ring-2 focus:ring-theme-primary"
+            />
+          </div>
+          {/* last amount */}
+          <div>
+            <label className="block text-theme-primary  font-semibold mb-2">
+              Last amount
+            </label>
+            <input
+              type="text"
+              placeholder="Enter your text"
+              className="w-full border border-gray-300 rounded-xl py-3 px-4 text-gray-700 focus:outline-none focus:ring-2 focus:ring-theme-primary"
+            />
+          </div>
 
-            {thumbnail ? (
-              <img
-                src={thumbnail}
-                alt="Thumbnail Preview"
-                className="w-[120px] h-[80px] object-cover rounded-lg border"
+          {/* Thumbnail Upload */}
+          <div>
+            <label className="block text-theme-primary font-semibold mb-2">
+              Upload Thumbnail
+            </label>
+            <div className="flex items-center gap-4">
+              <input
+                type="file"
+                id="thumbnail"
+                className="hidden"
+                accept="image/*"
+                onChange={(e) => {
+                  const file = e.target.files[0];
+                  if (file) {
+                    const imageUrl = URL.createObjectURL(file);
+                    setThumbnail(imageUrl);
+                  }
+                }}
               />
-            ) : (
-              <p className="text-gray-500 text-sm">Max 2MB | JPG or PNG</p>
-            )}
+              <label
+                htmlFor="thumbnail"
+                className="cursor-pointer inline-block px-6 py-2 bg-theme-secondary hover:bg-theme-primary text-white rounded-xl shadow-md hover:bg-opacity-90 transition"
+              >
+                Upload Image
+              </label>
+
+              {thumbnail ? (
+                <img
+                  src={thumbnail}
+                  alt="Thumbnail Preview"
+                  className="w-[120px] h-[80px] object-cover rounded-lg border"
+                />
+              ) : (
+                <p className="text-gray-500 text-sm">Max 2MB | JPG or PNG</p>
+              )}
+            </div>
           </div>
         </div>
 
