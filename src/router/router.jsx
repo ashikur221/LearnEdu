@@ -1,3 +1,7 @@
+import BuyerEditProfile from "@/components/buyerComponents/BuyerEditProfile";
+import BuyerMainDashboard from "@/components/buyerComponents/BuyerMainDashboard";
+import BuyerMessages from "@/components/buyerComponents/BuyerMessages";
+import BuyerProfile from "@/components/buyerComponents/BuyerProfile";
 import ChatLayout from "@/components/freelancerDashboard/ChatLayout";
 import CreateService from "@/components/freelancerDashboard/CreateService";
 import FreelancerMainDashboard from "@/components/freelancerDashboard/FreelancerMainDashboard";
@@ -24,6 +28,7 @@ import Settinges from "@/components/studentDashboardComponent/Settinges";
 import StudentDashboard from "@/components/studentDashboardComponent/StudentDashboard";
 import StudentProfile from "@/components/studentDashboardComponent/StudentProfile";
 import WishList from "@/components/studentDashboardComponent/WishList";
+import BuyerLayout from "@/layout/BuyerLayout";
 import FreelancerLayout from "@/layout/FreelancerLayout";
 import InstructorLayout from "@/layout/InstructorLayout";
 import Layout from "@/layout/Layout";
@@ -217,6 +222,29 @@ const router = createBrowserRouter([
       {
         path: "freelancer-profile-edit",
         element: <FreelancerProfileEdit />,
+      },
+    ],
+  },
+  // Buyer routes
+  {
+    path: "/buyer-dashboard",
+    element: <BuyerLayout />,
+    children: [
+      {
+        index: true,
+        element: <BuyerMainDashboard />,
+      },
+      {
+        path: "buyer-profile",
+        element: <BuyerProfile />,
+      },
+      {
+        path: "buyer-message",
+        element: <BuyerMessages />,
+      },
+      {
+        path: "buyer-profile-edit",
+        element: <BuyerEditProfile />,
       },
     ],
   },
