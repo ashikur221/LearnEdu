@@ -1,6 +1,10 @@
+import CreateService from "@/components/freelancerDashboard/CreateService";
+import FreelancerMainDashboard from "@/components/freelancerDashboard/FreelancerMainDashboard";
+import FreelancerMessage from "@/components/freelancerDashboard/FreelancerMessage";
+import FreelancerProfile from "@/components/freelancerDashboard/FreelancerProfile";
+import FreelancerProfileEdit from "@/components/freelancerDashboard/FreelancerProfileEdit";
 import AddCourse from "@/components/InstructorDasboardComponent/AddCourse";
 import AddCourse2 from "@/components/InstructorDasboardComponent/AddCourse2";
-import AddCourse3 from "@/components/InstructorDasboardComponent/AddCourse3";
 import AllCertificates from "@/components/InstructorDasboardComponent/AllCertificates";
 import AllEarning from "@/components/InstructorDasboardComponent/AllEarning";
 import CreateQuiz from "@/components/InstructorDasboardComponent/CreateQuiz";
@@ -32,7 +36,6 @@ import VerifyOTP from "@/pages/authPages/VerifyOTP";
 import Course from "@/pages/course/Course";
 import FreelancerServiceList from "@/pages/freelancerDashboard/FreelancerServiceList";
 import Home from "@/pages/home/Home";
-import FreelancerProfile from "@/pages/service/FreelancerProfile";
 import Service from "@/pages/service/Service";
 import ServiceDetails from "@/pages/service/ServiceDetails";
 import AllBlogs from "@/pages/student/blogpage/AllBlogs";
@@ -155,10 +158,6 @@ const router = createBrowserRouter([
         path: "add-chapter",
         element: <AddCourse2 />,
       },
-      {
-        path: "add-chapter1",
-        element: <AddCourse3 />,
-      },
 
       {
         path: "create-quiz",
@@ -190,8 +189,28 @@ const router = createBrowserRouter([
     element: <FreelancerLayout />,
     children: [
       {
+        index: true,
+        element: <FreelancerMainDashboard />,
+      },
+      {
+        path: "freelancer-profile",
+        element: <FreelancerProfile />,
+      },
+      {
+        path: "freelancer-message",
+        element: <FreelancerMessage />,
+      },
+      {
         path: "freelancer-service-list",
         element: <FreelancerServiceList />,
+      },
+      {
+        path: "create-service",
+        element: <CreateService />,
+      },
+      {
+        path: "freelancer-profile-edit",
+        element: <FreelancerProfileEdit />,
       },
     ],
   },

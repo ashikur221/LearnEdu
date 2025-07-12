@@ -54,12 +54,12 @@ const EnrolledCoures = () => {
           <p className="text-white font-semibold">Enrolled course:03</p>
         </div>
         <div className="bg-[#D2A1231A] p-4 rounded-xl text-center">
-          <p className="text-theme-secondary font-semibold">
-            Enrolled course:03
-          </p>
+          <p className="text-theme-secondary font-semibold">Active course:03</p>
         </div>
         <div className="bg-[#1F2A611A] p-4 rounded-xl text-center">
-          <p className="text-theme-primary font-semibold">Enrolled course:03</p>
+          <p className="text-theme-primary font-semibold">
+            completed course:03
+          </p>
         </div>
       </div>
       <div>
