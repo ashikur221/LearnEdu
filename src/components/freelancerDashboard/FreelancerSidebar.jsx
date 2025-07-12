@@ -25,7 +25,7 @@ const FreelancerSidebar = ({ onNavigate }) => {
       <hr className="border border-dashed" />
       <div className="p-5 space-y-5 font-medium text-gray-700">
         <NavLink
-          to="/instructor-dashboard"
+          to="/freelancer-dashboard"
           end
           onClick={onNavigate}
           className={({ isActive }) =>

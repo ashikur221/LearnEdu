@@ -1,3 +1,4 @@
+import FreelancerMainDashboard from "@/components/freelancerDashboard/FreelancerMainDashboard";
 import AddCourse from "@/components/InstructorDasboardComponent/AddCourse";
 import AddCourse2 from "@/components/InstructorDasboardComponent/AddCourse2";
 import AddCourse3 from "@/components/InstructorDasboardComponent/AddCourse3";
@@ -189,6 +190,10 @@ const router = createBrowserRouter([
     path: "/freelancer-dashboard",
     element: <FreelancerLayout />,
     children: [
+      {
+        index: true,
+        element: <FreelancerMainDashboard />,
+      },
       {
         path: "freelancer-service-list",
         element: <FreelancerServiceList />,
