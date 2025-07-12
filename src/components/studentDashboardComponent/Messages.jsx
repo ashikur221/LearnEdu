@@ -67,14 +67,6 @@ const Messages = () => {
   const inputRef = useRef(null);
   const fileInputRef = useRef(null);
 
-  // const scrollToBottom = () => {
-  //   messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  // };
-
-  // useEffect(() => {
-  //   scrollToBottom();
-  // }, [messages]);
-
   const handleSendMessage = () => {
     if (newMessage.trim() === "" && attachments.length === 0) return;
 
