@@ -82,7 +82,7 @@ const InstructorSidebar = ({ onNavigate }) => {
           <Quiz className="w-6 h-6" />
           <span> Quiz Create</span>
         </NavLink>
-        <NavLink
+        {/* <NavLink
           to="/instructor-dashboard/all-certificates"
           onClick={onNavigate}
           className={({ isActive }) =>
@@ -95,7 +95,7 @@ const InstructorSidebar = ({ onNavigate }) => {
         >
           <Certificate className="w-6 h-6" />
           <span>Certificates</span>
-        </NavLink>
+        </NavLink> */}
         <NavLink
           to="/instructor-dashboard/all-earnings"
           onClick={onNavigate}
