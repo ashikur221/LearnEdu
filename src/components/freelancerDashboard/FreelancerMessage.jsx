@@ -201,7 +201,7 @@ const FreelancerMessage = () => {
     else return (bytes / 1048576).toFixed(1) + " MB";
   };
   return (
-    <div className="m-5 border rounded-lg p-5">
+    <div className="border rounded-lg p-5">
       {/* Header */}
       <div className="flex justify-between items-center border-b pb-3 mb-4">
         <div className="flex items-center gap-2">
@@ -379,7 +379,7 @@ const FreelancerMessage = () => {
         </div>
 
         {/* Message Input */}
-        <div className="bg-white dark:bg-slate-900 dark:border-slate-700 p-4 pb-3 border border-border rounded-lg">
+        <div className="bg-white dark:bg-slate-900 dark:border-slate-700 py-2 px-4 pb-3 border border-border rounded-lg">
           {/* Attachments preview */}
           {(attachments.length || isUploading) && (
             <div className="mb-2 flex flex-wrap gap-2">
@@ -469,7 +469,7 @@ const FreelancerMessage = () => {
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={handleSendMessage}
-              className="bg-[#0FABCA]/80 text-white min-w-[30px] p-2.5 rounded-full hover:bg-[#0FABCA] flex items-center justify-center focus:outline-none"
+              className="bg-[#0FABCA]/80 text-white min-w-[30px] p-2 rounded-full hover:bg-[#0FABCA] flex items-center justify-center focus:outline-none"
             >
               <LuSend size={18} />
             </motion.button>

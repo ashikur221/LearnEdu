@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import DeleteStudentAccount from "../studentDashboardComponent/DeleteStudentAccount";
+import CustomGenderSelect from "@/common/CustomGenderSelect";
 
 const EditProfile = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm();
 
@@ -77,17 +79,8 @@ const EditProfile = () => {
           </div>
 
           {/* Gender */}
-          <div>
-            <label className="block mb-1 font-medium">Gender</label>
-            <select
-              {...register("gender")}
-              className="w-full border rounded-md px-3 py-2"
-            >
-              <option value="">Select Gender</option>
-              <option value="Man">Man</option>
-              <option value="Woman">Woman</option>
-              <option value="Other">Other</option>
-            </select>
+          <div className="">
+            <CustomGenderSelect register={register} setValue={setValue} />
           </div>
 
           {/* Registration Date */}
@@ -96,7 +89,7 @@ const EditProfile = () => {
             <input
               type="date"
               {...register("registrationDate")}
-              className="w-full border rounded-md px-3 py-2"
+              className="w-full border rounded-md px-3 py-2 text-gray"
             />
           </div>
         </div>

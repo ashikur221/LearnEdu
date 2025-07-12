@@ -55,7 +55,7 @@ const FreelancerLayout = () => {
           )}
 
           <div
-            className={`fixed z-10 top-[230px] left-0 h-full w-[80%] max-w-xs bg-white shadow-lg transform transition-transform duration-300 overflow-y-auto ${
+            className={`fixed z-10 top-[60px] left-0 h-full w-[80%] max-w-xs bg-white shadow-lg transform transition-transform duration-300 overflow-y-auto ${
               isSidebarOpen ? "translate-x-0" : "-translate-x-full"
             } lg:hidden`}
           >

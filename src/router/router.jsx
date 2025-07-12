@@ -1,3 +1,4 @@
+import ChatLayout from "@/components/freelancerDashboard/ChatLayout";
 import CreateService from "@/components/freelancerDashboard/CreateService";
 import FreelancerMainDashboard from "@/components/freelancerDashboard/FreelancerMainDashboard";
 import FreelancerMessage from "@/components/freelancerDashboard/FreelancerMessage";
@@ -8,6 +9,7 @@ import AddCourse2 from "@/components/InstructorDasboardComponent/AddCourse2";
 import AllCertificates from "@/components/InstructorDasboardComponent/AllCertificates";
 import AllEarning from "@/components/InstructorDasboardComponent/AllEarning";
 import CreateQuiz from "@/components/InstructorDasboardComponent/CreateQuiz";
+import CreateQuizList from "@/components/InstructorDasboardComponent/CreateQuizList";
 import EditProfile from "@/components/InstructorDasboardComponent/EditProfile";
 import InstructorDasboard from "@/components/InstructorDasboardComponent/InstructorDasboard";
 import InstructorProfile from "@/components/InstructorDasboardComponent/InstructorProfile";
@@ -160,6 +162,10 @@ const router = createBrowserRouter([
       },
 
       {
+        path: "my-quiz-list",
+        element: <CreateQuizList />,
+      },
+      {
         path: "create-quiz",
         element: <CreateQuiz />,
       },
@@ -198,7 +204,7 @@ const router = createBrowserRouter([
       },
       {
         path: "freelancer-message",
-        element: <FreelancerMessage />,
+        element: <ChatLayout />,
       },
       {
         path: "freelancer-service-list",

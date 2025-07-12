@@ -1,6 +1,7 @@
 import CommonButton from "@/common/CommonButton";
 import Title from "@/common/Title";
 import React from "react";
+import { Link } from "react-router-dom";
 
 const CreateQuizModal = ({ isModalOpen, setIsModalOpen }) => {
   return (
@@ -11,7 +12,7 @@ const CreateQuizModal = ({ isModalOpen, setIsModalOpen }) => {
           : "scale-[0] opacity-0 pointer-events-none"
       } w-full h-screen fixed top-0 left-0 z-[200000000] dark:bg-black/40 bg-[#0000002a] flex items-center justify-center transition-all duration-300`}
     >
-      <div className="w-[90%] md:w-[40%] mx-auto  dark:bg-slate-800 bg-secondary rounded-lg px-6 py-2">
+      <div className="w-[90%] md:w-[40%] mx-auto bg-white rounded-lg px-6 py-2">
         <Title level="title32" className="text-theme-primary !font-bold my-4">
           Create Quiz
         </Title>
@@ -72,14 +73,17 @@ const CreateQuizModal = ({ isModalOpen, setIsModalOpen }) => {
           </div>
         </div>
 
-        <div className="mt-6 flex justify-end gap-6">
+        <Link
+          to={"/instructor-dashboard/my-quiz-list"}
+          className="my-6 flex justify-end gap-6"
+        >
           <CommonButton
             className="px-10 text-lg"
             onClick={() => setIsModalOpen(false)}
           >
             Done
           </CommonButton>
-        </div>
+        </Link>
       </div>
     </div>
   );
