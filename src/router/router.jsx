@@ -8,9 +8,13 @@ import FreelancerMainDashboard from "@/components/freelancerDashboard/Freelancer
 import FreelancerMessage from "@/components/freelancerDashboard/FreelancerMessage";
 import FreelancerProfile from "@/components/freelancerDashboard/FreelancerProfile";
 import FreelancerProfileEdit from "@/components/freelancerDashboard/FreelancerProfileEdit";
+import InstitutionAddCourse from "@/components/institutionDashboardComponents/InstitutionAddCourse";
+import InstitutionAddCourse1 from "@/components/institutionDashboardComponents/InstitutionAddCourse1";
+import InstitutionAllTeacher from "@/components/institutionDashboardComponents/InstitutionAllTeacher";
+import InstitutionMainDashboard from "@/components/institutionDashboardComponents/InstitutionMainDashboard";
 import AddCourse from "@/components/InstructorDasboardComponent/AddCourse";
 import AddCourse2 from "@/components/InstructorDasboardComponent/AddCourse2";
-import AllCertificates from "@/components/InstructorDasboardComponent/AllCertificates";
+import AllCertificates from "@/components/institutionDashboardComponents/AllCertificates";
 import AllEarning from "@/components/InstructorDasboardComponent/AllEarning";
 import CreateQuiz from "@/components/InstructorDasboardComponent/CreateQuiz";
 import CreateQuizList from "@/components/InstructorDasboardComponent/CreateQuizList";
@@ -30,6 +34,7 @@ import StudentProfile from "@/components/studentDashboardComponent/StudentProfil
 import WishList from "@/components/studentDashboardComponent/WishList";
 import BuyerLayout from "@/layout/BuyerLayout";
 import FreelancerLayout from "@/layout/FreelancerLayout";
+import InstitutionLayout from "@/layout/InstitutionLayout";
 import InstructorLayout from "@/layout/InstructorLayout";
 import Layout from "@/layout/Layout";
 import StudentLayout from "@/layout/StudentLayout";
@@ -195,10 +200,6 @@ const router = createBrowserRouter([
         element: <EditProfile />,
       },
       {
-        path: "all-certificates",
-        element: <AllCertificates />,
-      },
-      {
         path: "all-earnings",
         element: <AllEarning />,
       },
@@ -260,6 +261,33 @@ const router = createBrowserRouter([
       {
         path: "buyer-profile-edit",
         element: <BuyerEditProfile />,
+      },
+    ],
+  },
+  // institution routes
+  {
+    path: "/institution-dashboard",
+    element: <InstitutionLayout />,
+    children: [
+      {
+        index: true,
+        element: <InstitutionMainDashboard />,
+      },
+      {
+        path: "all-teacher",
+        element: <InstitutionAllTeacher />,
+      },
+      {
+        path: "add-course",
+        element: <InstitutionAddCourse />,
+      },
+      {
+        path: "add-chapter",
+        element: <InstitutionAddCourse1 />,
+      },
+      {
+        path: "all-certificates",
+        element: <AllCertificates />,
       },
     ],
   },
