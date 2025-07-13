@@ -45,6 +45,7 @@ import FreelancerServiceList from "@/pages/freelancerDashboard/FreelancerService
 import Home from "@/pages/home/Home";
 import Institution from "@/pages/institution/Institution";
 import InstitutionDetails from "@/pages/institution/InstitutionDetails";
+import InstructorDetails from "@/pages/institution/InstructorDetails";
 import Service from "@/pages/service/Service";
 import ServiceDetails from "@/pages/service/ServiceDetails";
 import AllBlogs from "@/pages/student/blogpage/AllBlogs";
@@ -91,6 +92,10 @@ const router = createBrowserRouter([
       {
         path: "/institution-details",
         element: <InstitutionDetails />,
+      },
+      {
+        path: "/instructor-details",
+        element: <InstructorDetails />,
       },
       {
         path: "/freelancer-profile",

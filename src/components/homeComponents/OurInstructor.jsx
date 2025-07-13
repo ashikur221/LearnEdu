@@ -5,6 +5,7 @@ import { ChevronRight } from "lucide-react";
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
+import { Link } from "react-router-dom";
 
 const instructors = [
   {
@@ -144,11 +145,14 @@ const OurInstructor = () => {
         {instructors.map((instructor) => (
           <SwiperSlide key={instructor.id}>
             <div className="w-full h-full lg:h-[550px] relative overflow-hidden group cursor-pointer rounded-lg border">
-              <img
-                src={instructor.image}
-                className="w-full h-full object-cover group-hover:scale-[1.1] transition-all duration-700"
-                alt={instructor.name}
-              />
+              <Link to="/instructor-details">
+                <img
+                  src={instructor.image}
+                  className="w-full h-full object-cover group-hover:scale-[1.1] transition-all duration-700"
+                  alt={instructor.name}
+                />
+              </Link>
+
               <div className="absolute top-[84%] transform group-hover:translate-y-[-15%] transition-all duration-500 w-full h-full left-0 z-20 right-0 text-center pt-3 bg-[#FAFDFF]">
                 <h1 className="text-[1.5rem] font-semibold text-center capitalize">
                   {instructor.name}
