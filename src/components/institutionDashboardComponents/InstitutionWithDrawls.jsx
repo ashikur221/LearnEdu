@@ -58,7 +58,7 @@ const InstitutionWithDrawls = () => {
   return (
     <div className="p-5">
       <Title
-        level="title48"
+        level="title32"
         className="!font-bold text-theme-primary border-b pb-2"
       >
         My Withdrawls

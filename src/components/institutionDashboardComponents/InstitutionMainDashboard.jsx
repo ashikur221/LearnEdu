@@ -82,7 +82,7 @@ const serviceData = [
 const InstitutionMainDashboard = () => {
   return (
     <div className="p-5">
-      <Title level="title48" className="!font-bold text-theme-primary">
+      <Title level="title32" className="!font-bold text-theme-primary">
         Course
       </Title>
       <div className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
