@@ -44,17 +44,17 @@ const OurStudentSay = () => {
     <div className="section-padding-x section-padding-y">
       <div className="relative">
         <img
-          className="hidden lg:absolute left-[45%] bottom-12"
+          className="hidden lg:block absolute left-[45%] bottom-12"
           src={ImageProvider.mat}
           alt="image"
         />
         <img
-          className="hidden lg:absolute left-[42%] -top-20"
+          className="hidden lg:block absolute left-[42%] -top-20"
           src={ImageProvider.batch}
           alt="image"
         />
         <img
-          className="hidden lg:absolute right-0 bottom-0"
+          className="hidden lg:block absolute right-0 bottom-0"
           src={ImageProvider.rocket}
           alt="image"
         />

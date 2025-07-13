@@ -28,19 +28,10 @@ const Navbar2 = () => {
     {
       id: 4,
       name: "Service",
-      path: "/service",
-      // sublinks: [
-      //   {
-      //     id: 1,
-      //     name: "Fashion",
-      //     path: "/auction-list",
-      //   },
-      //   {
-      //     id: 2,
-      //     name: "Video Games",
-      //     path: "/auction-list",
-      //   },
-      // ],
+      sublinks: [
+        { id: 1, name: "Freelancer", path: "/service" },
+        { id: 2, name: "Institution", path: "/institution" },
+      ],
     },
     {
       id: 5,
@@ -177,7 +168,10 @@ const Navbar2 = () => {
                 <Man className="w-6 h-6 text-theme-secondary group-hover:text-white" />
               </Link>
 
-              <Link to={"/freelancer-dashboard"} className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
+              <Link
+                to={"/freelancer-dashboard"}
+                className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer"
+              >
                 <Language className="w-6 h-6 text-theme-secondary group-hover:text-white" />
               </Link>
             </div>

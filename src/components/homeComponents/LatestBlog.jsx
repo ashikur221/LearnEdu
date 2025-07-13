@@ -7,9 +7,9 @@ import React from "react";
 
 const LatestBlog = () => {
   return (
-    <div className="section-padding-x py-6 lg:py-12 flex flex-col md:flex-row gap-12 w-full">
+    <div className="section-padding-x py-6 lg:py-12 flex flex-col lg:flex-row gap-12 w-full">
       <motion.div
-        className="w-full md:w-[50%]"
+        className="w-full lg:w-[50%]"
         variants={slideInLeft}
         initial="hidden"
         whileInView="visible"
@@ -24,20 +24,20 @@ const LatestBlog = () => {
           anywhere, students can now balance education with their personal
           lives.
         </p>
-        <CommonButton className="mt-4 w-[40%] lg:w-[20%]">
+        <CommonButton className="mt-4 w-[40%] xl:w-[20%]">
           Read More
         </CommonButton>
         <img className="mt-8" src={ImageProvider.blog} alt="image" />
       </motion.div>
-      <div className="w-full md:w-[50%] space-y-6">
+      <div className="w-full lg:w-[50%] space-y-6">
         <motion.div
-          className="flex flex-col lg:flex-row gap-6 items-center bg-theme-primary rounded-lg p-6"
+          className="flex flex-col xl:flex-row gap-6 items-center bg-theme-primary rounded-lg p-6"
           variants={slideInTop}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
         >
-          <div className="w-full lg:w-[40%]">
+          <div className="w-full xl:w-[40%]">
             <div className="relative overflow-hidden h-[300px] md:h-[350px] rounded-lg">
               <img
                 className="w-full h-full object-cover scale-100 hover:scale-105 transition-transform duration-500 ease-in-out"
@@ -47,7 +47,7 @@ const LatestBlog = () => {
             </div>
           </div>
 
-          <div className="w-full lg :w-[60%]">
+          <div className="w-full xl:w-[60%]">
             <p className="text-theme-secondary">Aug 27, 2024</p>
             <Title level="title32" className="!font-medium mt-1 text-white">
               Why Household Management Matter
@@ -63,13 +63,13 @@ const LatestBlog = () => {
           </div>
         </motion.div>
         <motion.div
-          className="flex flex-col lg:flex-row gap-6 items-center bg-[#1F2A611A] rounded-lg p-6"
+          className="flex flex-col xl:flex-row gap-6 items-center bg-[#1F2A611A] rounded-lg p-6"
           variants={slideInBottom}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
         >
-          <div className="w-full lg:w-[40%]">
+          <div className="w-full xl:w-[40%]">
             <div className="relative overflow-hidden h-[300px] md:h-[350px] rounded-lg">
               <img
                 className="w-full h-full object-cover scale-100 hover:scale-105 transition-transform duration-500 ease-in-out"
@@ -79,7 +79,7 @@ const LatestBlog = () => {
             </div>
           </div>
 
-          <div className="w-full lg:w-[60%]">
+          <div className="w-full xl:w-[60%]">
             <p className="text-[#7F7F7F]">Aug 17, 2023</p>
             <Title
               level="title32"

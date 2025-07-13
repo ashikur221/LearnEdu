@@ -43,6 +43,8 @@ import VerifyOTP from "@/pages/authPages/VerifyOTP";
 import Course from "@/pages/course/Course";
 import FreelancerServiceList from "@/pages/freelancerDashboard/FreelancerServiceList";
 import Home from "@/pages/home/Home";
+import Institution from "@/pages/institution/Institution";
+import InstitutionDetails from "@/pages/institution/InstitutionDetails";
 import Service from "@/pages/service/Service";
 import ServiceDetails from "@/pages/service/ServiceDetails";
 import AllBlogs from "@/pages/student/blogpage/AllBlogs";
@@ -81,6 +83,14 @@ const router = createBrowserRouter([
       {
         path: "/service-details",
         element: <ServiceDetails />,
+      },
+      {
+        path: "/institution",
+        element: <Institution />,
+      },
+      {
+        path: "/institution-details",
+        element: <InstitutionDetails />,
       },
       {
         path: "/freelancer-profile",
