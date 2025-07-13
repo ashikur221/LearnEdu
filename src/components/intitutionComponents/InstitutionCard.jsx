@@ -127,9 +127,9 @@ const InstitutionCard = () => {
           />
           <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5 pointer-events-none" />
         </div>
-        <div className="flex flex-col md:flex-row justify-between gap-8">
+        <div className="flex flex-col md:flex-row justify-between gap-4 lg:gap-8">
           <motion.div
-            className="w-full  md:w-[30%] lg:w-[26%] xl:w-[16%] mt-12 bg-white py-5 px-6 shadow-md rounded-lg border"
+            className="w-full  md:w-[30%] lg:w-[26%] xl:w-[16%] mt-6   lg:mt-12 bg-white py-5 px-6 shadow-md rounded-lg border"
             variants={slideInLeft}
             initial="hidden"
             whileInView="visible"
@@ -154,7 +154,7 @@ const InstitutionCard = () => {
           </motion.div>
 
           <motion.div
-            className="w-full md:flex-1 grid grid-cols-1 lg:grid-cols-2  xl:grid-cols-3 gap-6 mt-12"
+            className="w-full md:flex-1 grid grid-cols-1 lg:grid-cols-2  xl:grid-cols-3 gap-6 mt-6 lg:mt-12"
             variants={slideInRight}
             initial="hidden"
             whileInView="visible"

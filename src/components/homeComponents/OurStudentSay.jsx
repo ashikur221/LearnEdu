@@ -90,7 +90,7 @@ const OurStudentSay = () => {
         >
           {testimonials.map((item) => (
             <SwiperSlide key={item.id} className="py-10">
-              <div className="bg-white p-8 rounded-lg shadow border h-[280px] flex flex-col justify-between">
+              <div className="bg-white p-8 rounded-lg shadow border min-h-[280px] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-1 py-3">
                     <Star />

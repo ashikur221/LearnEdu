@@ -10,21 +10,21 @@ const OurInovation = () => {
   return (
     <div className="section-padding-x py-12 lg:py-24 flex flex-col lg:flex-row gap-6 md:gap-12">
       <motion.div
-        className="w-full lg:w-[50%] mx-auto relative"
+        className="w-full lg:w-[50%] mx-auto text-center relative"
         variants={slideInLeft}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
       >
-        <div className="flex flex-col md:flex-row gap-6">
-          <div className="h-[520px] w-[390px] rounded-tr-[70px] rounded-bl-[70px] overflow-hidden">
+        <div className="flex gap-2 lg:gap-6">
+          <div className="h-[520px] w-[460px] lg:w-[390px] rounded-tr-[70px] rounded-bl-[70px] overflow-hidden">
             <img
               src={ImageProvider.inovation1}
               alt=""
               className="w-full h-full object-cover hover:scale-105 transition duration-500 ease-in-out"
             />
           </div>
-          <div className="h-[500px] w-[390px] rounded-br-[70px] rounded-tl-[70px] overflow-hidden mt-12 md:mt-[140px]">
+          <div className="h-[500px] w-[460px] lg:w-[390px] rounded-br-[70px] rounded-tl-[70px] overflow-hidden mt-12 md:mt-[140px]">
             <img
               src={ImageProvider.inovation2}
               alt=""
@@ -33,7 +33,7 @@ const OurInovation = () => {
           </div>
         </div>
 
-        <div className="absolute -bottom-1 left-1/2 md:left-0 md:translate-x-0 -translate-x-1/2 md:w-[390px] w-[90%] bg-theme-primary h-[110px] rounded-tr-[70px] rounded-bl-[70px] flex items-center justify-center gap-4 px-4">
+        <div className="absolute -bottom-1 left-1/2 md:left-0 md:translate-x-0 -translate-x-1/2 w-[90%] lg:w-[390px] bg-theme-primary h-[80px] lg:h-[110px] rounded-tr-[70px] rounded-bl-[70px] flex items-center justify-center gap-4 px-4">
           <div className="bg-white h-[60px] w-[60px] text-theme-secondary  rounded-full flex items-center justify-center">
             <Call className="w-6 h-6" />
           </div>

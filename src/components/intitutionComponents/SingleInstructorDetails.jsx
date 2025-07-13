@@ -123,7 +123,7 @@ const SingleInstructorDetails = () => {
       <Title ref={titleRef} level="title48" className="text-theme-primary">
         Instructor Details
       </Title>
-      <p ref={descRef} className="text-gray mt-4 w-full md:w-1/2">
+      <p ref={descRef} className="text-gray mt-4 w-full lg:w-1/2">
         Our platform offers a wide range of courses across various fields,
         including technology, business, healthcare, arts, and more. Each course
         is crafted by experienced educators and industry experts to ensure
@@ -139,16 +139,16 @@ const SingleInstructorDetails = () => {
 
       <div
         ref={profileCardRef}
-        className="w-full flex flex-col md:flex-row gap-6 mt-6 border border-[#e8e4e4] p-5 rounded-lg"
+        className="w-full flex flex-col lg:flex-row gap-6 mt-6 border border-[#e8e4e4] p-5 rounded-lg"
       >
-        <div className="w-full md:w-[35%] overflow-hidden rounded-lg">
+        <div className="w-full lg:w-[35%] overflow-hidden rounded-lg">
           <img
-            className="w-full h-full hover:scale-105 transition duration-500 ease-in-out rounded-lg"
+            className="w-full h-full p-4 md:p-16 lg:p-0 hover:scale-105 transition duration-500 ease-in-out rounded-lg"
             src={ImageProvider.instruc}
             alt="image"
           />
         </div>
-        <div className="w-full md:w-[65%] p-5 space-y-6">
+        <div className="w-full lg:w-[65%] p-5 space-y-6">
           <div className="flex flex-col md:flex-row md:items-start md:gap-x-10 gap-y-6">
             <div className="w-full md:w-[20%]">
               <h2 className="text-lg md:text-xl">First Name</h2>
