@@ -104,12 +104,12 @@ const FeatureCard = () => {
     <div className="section-padding-x py-6 lg:py-12">
       <div className="relative">
         <img
-          className="hidden lg:absolute left-8 top-0 -z-10"
+          className="hidden lg:block absolute left-8 top-0 -z-10"
           src={ImageProvider.featuer}
           alt="image"
         />
         <img
-          className="hidden lg:absolute right-[29%] -top-10 -z-10"
+          className="hidden lg:block absolute right-[29%] -top-10 -z-10"
           src={ImageProvider.feature1}
           alt="image"
         />

@@ -5,6 +5,7 @@ import { ChevronRight } from "lucide-react";
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
+import { Link } from "react-router-dom";
 
 const instructors = [
   {
@@ -131,6 +132,9 @@ const OurInstructor = () => {
           0: {
             slidesPerView: 1,
           },
+          640: {
+            slidesPerView: 2,
+          },
           768: {
             slidesPerView: 3,
           },
@@ -143,17 +147,22 @@ const OurInstructor = () => {
       >
         {instructors.map((instructor) => (
           <SwiperSlide key={instructor.id}>
-            <div className="w-full h-full lg:h-[550px] relative overflow-hidden group cursor-pointer rounded-lg border">
-              <img
-                src={instructor.image}
-                className="w-full h-full object-cover group-hover:scale-[1.1] transition-all duration-700"
-                alt={instructor.name}
-              />
-              <div className="absolute top-[84%] transform group-hover:translate-y-[-15%] transition-all duration-500 w-full h-full left-0 z-20 right-0 text-center pt-3 bg-[#FAFDFF]">
-                <h1 className="text-[1.5rem] font-semibold text-center capitalize">
+            <div className="w-full h-[450px] lg:h-[550px] relative overflow-hidden group cursor-pointer rounded-lg border">
+              <Link to="/instructor-details">
+                <img
+                  src={instructor.image}
+                  className="w-full h-full object-cover group-hover:scale-[1.1] transition-all duration-700"
+                  alt={instructor.name}
+                />
+              </Link>
+
+              <div className="absolute top-[84%] transform group-hover:translate-y-[-15%] transition-all duration-500 w-full h-full left-0 z-20 right-0 text-center pt-1.5 lg:pt-3 bg-[#FAFDFF]">
+                <h1 className="text-[1.2rem] lg:text-[1.5rem] font-semibold text-center capitalize">
                   {instructor.name}
                 </h1>
-                <p className="text-[#C6BDBD] pt-2">{instructor.title}</p>
+                <p className="text-[#C6BDBD] text-sm lg:text-base pt-1 lg:pt-2">
+                  {instructor.title}
+                </p>
                 <div className="flex items-center justify-center gap-4 pt-5">
                   {instructor.social.map((icon, index) => (
                     <img key={index} src={icon} alt="social-icon" />
@@ -165,8 +174,8 @@ const OurInstructor = () => {
         ))}
       </Swiper>
 
-      <div className="flex items-center justify-center lg:mt-12">
-        <CommonButton className="w-[30%] lg:w-[14%] group flex items-center justify-center gap-2 overflow-hidden">
+      <div className="flex items-center justify-center mt-6 lg:mt-12">
+        <CommonButton className="w-[40%] md:w-[30%] lg:w-[14%] group flex items-center justify-center gap-2 overflow-hidden">
           <span className="transform transition-all duration-300 group-hover:-translate-x-2">
             Join Us
           </span>

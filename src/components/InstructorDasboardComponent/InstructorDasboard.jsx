@@ -82,7 +82,7 @@ const serviceData = [
 const InstructorDasboard = () => {
   return (
     <div className="p-5">
-      <Title level="title48" className="!font-bold text-theme-primary">
+      <Title level="title32" className="!font-bold text-theme-primary">
         Course
       </Title>
       <div className="mt-4 flex flex-col md:flex-row gap-4 max-w-4xl">

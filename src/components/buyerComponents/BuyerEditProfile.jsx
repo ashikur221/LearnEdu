@@ -80,7 +80,7 @@ const BuyerEditProfile = () => {
           </div>
 
           {/* Gender */}
-          <div className="mt-4">
+          <div className="">
             <CustomGenderSelect register={register} setValue={setValue} />
           </div>
 

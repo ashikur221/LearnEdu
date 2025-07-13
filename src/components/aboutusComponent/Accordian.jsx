@@ -38,14 +38,14 @@ const Accordian = () => {
   const handleClick = (index) =>
     setIsAccordingOpen((prevIndex) => (prevIndex === index ? null : index));
   return (
-    <div className="relative section-padding-x py-8 md:py-12 flex flex-col-reverse md:flex-row items-center gap-12">
+    <div className="relative section-padding-x py-8 md:py-12 flex flex-col-reverse lg:flex-row items-center gap-12">
       <img
-        className="hidden lg:block absolute -top-50 right-24"
+        className="hidden xl:block absolute -top-50 right-24"
         src={ImageProvider.flower}
         alt="image"
       />
       <motion.div
-        className="w-full md:w-[50%]"
+        className="w-full lg:w-[50%]"
         variants={slideInLeft}
         initial="hidden"
         whileInView="visible"
@@ -54,7 +54,7 @@ const Accordian = () => {
         <img src={ImageProvider.accordian} alt="image" />
       </motion.div>
       <motion.div
-        className="w-full md:w-[50%]"
+        className="w-full lg:w-[50%]"
         variants={slideInRight}
         initial="hidden"
         whileInView="visible"

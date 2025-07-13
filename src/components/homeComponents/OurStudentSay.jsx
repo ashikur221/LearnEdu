@@ -44,17 +44,17 @@ const OurStudentSay = () => {
     <div className="section-padding-x section-padding-y">
       <div className="relative">
         <img
-          className="hidden lg:absolute left-[45%] bottom-12"
+          className="hidden lg:block absolute left-[45%] bottom-12"
           src={ImageProvider.mat}
           alt="image"
         />
         <img
-          className="hidden lg:absolute left-[42%] -top-20"
+          className="hidden lg:block absolute left-[42%] -top-20"
           src={ImageProvider.batch}
           alt="image"
         />
         <img
-          className="hidden lg:absolute right-0 bottom-0"
+          className="hidden lg:block absolute right-0 bottom-0"
           src={ImageProvider.rocket}
           alt="image"
         />
@@ -90,7 +90,7 @@ const OurStudentSay = () => {
         >
           {testimonials.map((item) => (
             <SwiperSlide key={item.id} className="py-10">
-              <div className="bg-white p-8 rounded-lg shadow border h-[280px] flex flex-col justify-between">
+              <div className="bg-white p-8 rounded-lg shadow border min-h-[280px] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-1 py-3">
                     <Star />

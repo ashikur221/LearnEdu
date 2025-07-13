@@ -28,19 +28,10 @@ const Navbar2 = () => {
     {
       id: 4,
       name: "Service",
-      path: "/service",
-      // sublinks: [
-      //   {
-      //     id: 1,
-      //     name: "Fashion",
-      //     path: "/auction-list",
-      //   },
-      //   {
-      //     id: 2,
-      //     name: "Video Games",
-      //     path: "/auction-list",
-      //   },
-      // ],
+      sublinks: [
+        { id: 1, name: "Freelancer", path: "/service" },
+        { id: 2, name: "Institution", path: "/institution" },
+      ],
     },
     {
       id: 5,
@@ -177,7 +168,10 @@ const Navbar2 = () => {
                 <Man className="w-6 h-6 text-theme-secondary group-hover:text-white" />
               </Link>
 
-              <Link to={"/freelancer-dashboard"} className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
+              <Link
+                to={"/freelancer-dashboard"}
+                className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer"
+              >
                 <Language className="w-6 h-6 text-theme-secondary group-hover:text-white" />
               </Link>
             </div>
@@ -217,15 +211,36 @@ const Navbar2 = () => {
           {navItems.map((link, index) => (
             <li
               key={index}
-              className="text-lg font-semibold hover:text-primary transition-colors duration-300"
+              className="text-lg font-semibold transition-colors duration-300"
             >
-              <Link
-                to={link.path}
-                className="block py-2 text-[15px] sm:text-[17px]"
-                onClick={closeMobileMenu}
-              >
-                {link.name}
-              </Link>
+              {link?.sublinks ? (
+                <div className="group">
+                  <div className="flex justify-between items-center py-2 cursor-pointer text-[15px] sm:text-[17px]">
+                    <span>{link.name}</span>
+                  </div>
+                  <ul className="pl-4 mt-1 space-y-1">
+                    {link.sublinks.map((sublink) => (
+                      <li key={sublink.id}>
+                        <Link
+                          to={sublink.path}
+                          className="block text-sm text-white hover:text-theme-secondary py-1"
+                          onClick={closeMobileMenu}
+                        >
+                          {sublink.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                <Link
+                  to={link.path}
+                  className="block py-2 text-[15px] sm:text-[17px] hover:text-theme-secondary"
+                  onClick={closeMobileMenu}
+                >
+                  {link.name}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
@@ -238,7 +253,7 @@ const Navbar2 = () => {
           </Link>
           <Link
             to="/signup"
-            className="flex items-center gap-2 px-4 py-2 md:py-3 text-[13px] xl:text-sm font-medium text-white bg-theme-primary rounded-full hover:bg-theme-secondary transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 md:py-3 text-[13px] xl:text-sm font-medium border text-white bg-theme-primary rounded-full hover:bg-theme-secondary transition cursor-pointer"
           >
             Sign Up <MoveUpRight size={18} />
           </Link>

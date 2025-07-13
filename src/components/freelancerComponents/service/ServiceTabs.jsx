@@ -79,14 +79,14 @@ const ServiceTabs = () => {
   return (
     <div className="relative w-full">
       <button
-        className="absolute -left-12 top-1/2 -translate-y-1/2 z-10 bg-white shadow rounded-full p-1"
+        className="hidden lg:block absolute -left-12 top-1/2 -translate-y-1/2 z-10 bg-white shadow rounded-full p-1 cursor-pointer"
         onClick={() => scroll("left")}
         style={{ display: "block" }}
       >
         <ArrowLeft />
       </button>
       <button
-        className="absolute -right-12 top-1/2 -translate-y-1/2 z-10 bg-white shadow rounded-full p-1"
+        className="hidden lg:block absolute -right-12 top-1/2 -translate-y-1/2 z-10 bg-white shadow rounded-full p-1 cursor-pointer"
         onClick={() => scroll("right")}
         style={{ display: "block" }}
       >
@@ -104,7 +104,7 @@ const ServiceTabs = () => {
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
       >
-        <div className="flex flex-nowrap min-w-fit gap-3">
+        <div className="flex flex-nowrap min-w-fit gap-4">
           {tabs.map((tab, index) => (
             <button
               key={`${tab.label}-${index}`}

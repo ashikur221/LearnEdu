@@ -51,6 +51,7 @@ import phone from "@/assets/images/phone.png";
 import email from "@/assets/images/mail.png";
 import location from "@/assets/images/location.png";
 import quiz1 from "@/assets/images/quiz1.png";
+import instruc from "@/assets/images/instruc.png";
 
 export const ImageProvider = {
   logo: logo,
@@ -106,4 +107,5 @@ export const ImageProvider = {
   email,
   location,
   quiz1,
+  instruc,
 };

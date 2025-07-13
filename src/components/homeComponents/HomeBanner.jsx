@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 
 export const HomeBanner = () => {
   return (
-    <div className="flex flex-col lg:flex-row items-center gap-5 min-h-[auto] lg:max-h-[690px] section-padding-x py-4 lg:py-8 xl:py-12">
+    <div className="flex flex-col lg:flex-row items-center gap-5 section-padding-x py-4 lg:py-8 xl:py-12">
       {/* Left Content */}
       <motion.div
         className="w-full lg:w-[50%] flex flex-col items-center lg:items-start text-center lg:text-left"
@@ -18,7 +18,7 @@ export const HomeBanner = () => {
         <img
           src={ImageProvider.light}
           alt="image"
-          className="w-[60px] lg:w-[100px] h-auto lg:mb-4"
+          className="w-[60px] lg:w-[100px]"
         />
 
         <Title level="title80" className="leading-tight text-theme-primary">
@@ -46,7 +46,7 @@ export const HomeBanner = () => {
 
       {/* Right Image */}
       <motion.div
-        className="w-full lg:w-[50%] mt-6"
+        className="w-full lg:w-[50%] lg:mt-6"
         variants={slideInRight}
         initial="hidden"
         whileInView="visible"
@@ -54,7 +54,7 @@ export const HomeBanner = () => {
         <img
           src={ImageProvider.homebanner}
           alt="image"
-          className="w-full  object-cover rounded-xl"
+          className="w-[600px] mx-auto lg:w-full object-cover rounded-xl"
         />
       </motion.div>
     </div>

@@ -51,7 +51,7 @@ const CreateQuizList = () => {
   return (
     <div className="p-5">
       <Title
-        level="title48"
+        level="title32"
         className="!font-bold text-theme-primary border-b pb-2"
       >
         My Create Quiz Lists
@@ -123,7 +123,10 @@ const CreateQuizList = () => {
                     </label>
                   ))}
                   <div className="flex gap-4">
-                    <button className="mt-2 px-4 py-1 bg-theme-secondary hover:bg-theme-primary text-white rounded-lg cursor-pointer">
+                    <button
+                      onClick={() => setIsModalOpen(true)}
+                      className="mt-2 px-4 py-1 bg-theme-secondary hover:bg-theme-primary text-white rounded-lg cursor-pointer"
+                    >
                       Edit
                     </button>
                     <button

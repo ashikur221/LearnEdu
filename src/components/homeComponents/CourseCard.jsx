@@ -116,12 +116,12 @@ const CourseCard = () => {
     <div className="section-padding-x py-6 lg:py-12">
       <div className="relative">
         <img
-          className="hidden lg:absolute left-8 -bottom-6 -z-10"
+          className="hidden lg:block absolute left-8 -bottom-6 -z-10"
           src={ImageProvider.featuer}
           alt="image"
         />
         <img
-          className="hidden lg:absolute right-[29%] bottom-12 -z-10"
+          className="hidden lg:block absolute right-[29%] bottom-12 -z-10"
           src={ImageProvider.feature1}
           alt="image"
         />

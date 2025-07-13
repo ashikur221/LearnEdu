@@ -8,9 +8,13 @@ import FreelancerMainDashboard from "@/components/freelancerDashboard/Freelancer
 import FreelancerMessage from "@/components/freelancerDashboard/FreelancerMessage";
 import FreelancerProfile from "@/components/freelancerDashboard/FreelancerProfile";
 import FreelancerProfileEdit from "@/components/freelancerDashboard/FreelancerProfileEdit";
+import InstitutionAddCourse from "@/components/institutionDashboardComponents/InstitutionAddCourse";
+import InstitutionAddCourse1 from "@/components/institutionDashboardComponents/InstitutionAddCourse1";
+import InstitutionAllTeacher from "@/components/institutionDashboardComponents/InstitutionAllTeacher";
+import InstitutionMainDashboard from "@/components/institutionDashboardComponents/InstitutionMainDashboard";
 import AddCourse from "@/components/InstructorDasboardComponent/AddCourse";
 import AddCourse2 from "@/components/InstructorDasboardComponent/AddCourse2";
-import AllCertificates from "@/components/InstructorDasboardComponent/AllCertificates";
+import AllCertificates from "@/components/institutionDashboardComponents/AllCertificates";
 import AllEarning from "@/components/InstructorDasboardComponent/AllEarning";
 import CreateQuiz from "@/components/InstructorDasboardComponent/CreateQuiz";
 import CreateQuizList from "@/components/InstructorDasboardComponent/CreateQuizList";
@@ -30,6 +34,7 @@ import StudentProfile from "@/components/studentDashboardComponent/StudentProfil
 import WishList from "@/components/studentDashboardComponent/WishList";
 import BuyerLayout from "@/layout/BuyerLayout";
 import FreelancerLayout from "@/layout/FreelancerLayout";
+import InstitutionLayout from "@/layout/InstitutionLayout";
 import InstructorLayout from "@/layout/InstructorLayout";
 import Layout from "@/layout/Layout";
 import StudentLayout from "@/layout/StudentLayout";
@@ -43,6 +48,9 @@ import VerifyOTP from "@/pages/authPages/VerifyOTP";
 import Course from "@/pages/course/Course";
 import FreelancerServiceList from "@/pages/freelancerDashboard/FreelancerServiceList";
 import Home from "@/pages/home/Home";
+import Institution from "@/pages/institution/Institution";
+import InstitutionDetails from "@/pages/institution/InstitutionDetails";
+import InstructorDetails from "@/pages/institution/InstructorDetails";
 import Service from "@/pages/service/Service";
 import ServiceDetails from "@/pages/service/ServiceDetails";
 import AllBlogs from "@/pages/student/blogpage/AllBlogs";
@@ -51,6 +59,9 @@ import ContactPage from "@/pages/student/contactPage/ContactPage";
 import CourseDetailsPage from "@/pages/student/course/CourseDetailsPage";
 
 import { createBrowserRouter } from "react-router-dom";
+import InstitutionEarning from "@/components/institutionDashboardComponents/InstitutionEarning";
+import InstitutionWithDrawls from "@/components/institutionDashboardComponents/InstitutionWithDrawls";
+import InstitutionEditProfile from "@/components/institutionDashboardComponents/InstitutionEditProfile";
 
 const router = createBrowserRouter([
   // home routes
@@ -81,6 +92,18 @@ const router = createBrowserRouter([
       {
         path: "/service-details",
         element: <ServiceDetails />,
+      },
+      {
+        path: "/institution",
+        element: <Institution />,
+      },
+      {
+        path: "/institution-details",
+        element: <InstitutionDetails />,
+      },
+      {
+        path: "/instructor-details",
+        element: <InstructorDetails />,
       },
       {
         path: "/freelancer-profile",
@@ -180,10 +203,6 @@ const router = createBrowserRouter([
         element: <EditProfile />,
       },
       {
-        path: "all-certificates",
-        element: <AllCertificates />,
-      },
-      {
         path: "all-earnings",
         element: <AllEarning />,
       },
@@ -245,6 +264,45 @@ const router = createBrowserRouter([
       {
         path: "buyer-profile-edit",
         element: <BuyerEditProfile />,
+      },
+    ],
+  },
+  // institution routes
+  {
+    path: "/institution-dashboard",
+    element: <InstitutionLayout />,
+    children: [
+      {
+        index: true,
+        element: <InstitutionMainDashboard />,
+      },
+      {
+        path: "all-teacher",
+        element: <InstitutionAllTeacher />,
+      },
+      {
+        path: "add-course",
+        element: <InstitutionAddCourse />,
+      },
+      {
+        path: "add-chapter",
+        element: <InstitutionAddCourse1 />,
+      },
+      {
+        path: "all-certificates",
+        element: <AllCertificates />,
+      },
+      {
+        path: "all-earnings",
+        element: <InstitutionEarning />,
+      },
+      {
+        path: "my-withdrawal",
+        element: <InstitutionWithDrawls />,
+      },
+      {
+        path: "settings",
+        element: <InstitutionEditProfile />,
       },
     ],
   },

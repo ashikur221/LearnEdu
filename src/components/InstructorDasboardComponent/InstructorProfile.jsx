@@ -29,7 +29,7 @@ const InstructorProfile = () => {
   return (
     <div className="p-5">
       <Title
-        level="title48"
+        level="title32"
         className="text-theme-primary !font-bold border-b pb-2"
       >
         My Profile
