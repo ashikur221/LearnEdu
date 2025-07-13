@@ -93,7 +93,7 @@ const InstitutionSidebar = ({ onNavigate }) => {
           <span>Certificates</span>
         </NavLink>
         <NavLink
-          to="/instructor-dashboard/all-earnings"
+          to="/institution-dashboard/all-earnings"
           onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
@@ -107,7 +107,7 @@ const InstitutionSidebar = ({ onNavigate }) => {
           <span>Earning</span>
         </NavLink>
         <NavLink
-          to="/instructor-dashboard/my-withdrawal"
+          to="/institution-dashboard/my-withdrawal"
           onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
@@ -129,7 +129,7 @@ const InstitutionSidebar = ({ onNavigate }) => {
       </h2>
       <div className="p-5 space-y-4 font-medium text-gray-700">
         <NavLink
-          to="/instructor-dashboard/settings"
+          to="/institution-dashboard/settings"
           onClick={onNavigate}
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${

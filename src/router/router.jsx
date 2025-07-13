@@ -59,6 +59,9 @@ import ContactPage from "@/pages/student/contactPage/ContactPage";
 import CourseDetailsPage from "@/pages/student/course/CourseDetailsPage";
 
 import { createBrowserRouter } from "react-router-dom";
+import InstitutionEarning from "@/components/institutionDashboardComponents/InstitutionEarning";
+import InstitutionWithDrawls from "@/components/institutionDashboardComponents/InstitutionWithDrawls";
+import InstitutionEditProfile from "@/components/institutionDashboardComponents/InstitutionEditProfile";
 
 const router = createBrowserRouter([
   // home routes
@@ -288,6 +291,18 @@ const router = createBrowserRouter([
       {
         path: "all-certificates",
         element: <AllCertificates />,
+      },
+      {
+        path: "all-earnings",
+        element: <InstitutionEarning />,
+      },
+      {
+        path: "my-withdrawal",
+        element: <InstitutionWithDrawls />,
+      },
+      {
+        path: "settings",
+        element: <InstitutionEditProfile />,
       },
     ],
   },
