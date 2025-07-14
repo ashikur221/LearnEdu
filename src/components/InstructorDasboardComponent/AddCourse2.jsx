@@ -29,7 +29,7 @@ const AddCourse2 = () => {
         level="title32"
         className="!font-bold text-theme-primary border-b pb-2"
       >
-        Chapter
+        Add Chapter
       </Title>
 
       {/* Form */}

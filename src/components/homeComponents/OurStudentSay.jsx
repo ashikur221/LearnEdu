@@ -58,7 +58,7 @@ const OurStudentSay = () => {
           src={ImageProvider.rocket}
           alt="image"
         />
-        <Title level="title48" className="text-center !font-medium">
+        <Title level="title48" className="text-center !font-medium py-4">
           What Our Student <br /> Have To Say
         </Title>
         <p className="text-gray mt-2 lg:mt-6 w-full md:w-[60%] mx-auto text-center">

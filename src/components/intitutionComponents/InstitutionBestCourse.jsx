@@ -51,14 +51,14 @@ const InstitutionBestCourse = () => {
     // Card animations - staggered
     cardRefs.current.forEach((card, index) => {
       gsap.from(card, {
-        y: 50,
+        y: 80,
         opacity: 0,
-        duration: 0.4,
-        ease: "back.out(1.4)",
-        delay: index * 0.2,
+        duration: 0.8,
+        ease: "power4.out",
+        delay: index * 0.15,
         scrollTrigger: {
           trigger: card,
-          start: "top 90%",
+          start: "top 95%",
           toggleActions: "play none none none",
         },
       });

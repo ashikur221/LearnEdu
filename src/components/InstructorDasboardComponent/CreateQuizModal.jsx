@@ -74,7 +74,7 @@ const CreateQuizModal = ({ isModalOpen, setIsModalOpen }) => {
         </div>
 
         <Link
-          to={"/instructor-dashboard/my-quiz-list"}
+          to="/instructor-dashboard/create-quiz/my-quiz-list"
           className="my-6 flex justify-end gap-6"
         >
           <CommonButton
