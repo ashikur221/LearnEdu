@@ -62,7 +62,6 @@ import { createBrowserRouter } from "react-router-dom";
 import InstitutionEarning from "@/components/institutionDashboardComponents/InstitutionEarning";
 import InstitutionWithDrawls from "@/components/institutionDashboardComponents/InstitutionWithDrawls";
 import InstitutionEditProfile from "@/components/institutionDashboardComponents/InstitutionEditProfile";
-import path from "path";
 
 const router = createBrowserRouter([
   // home routes
