@@ -171,7 +171,7 @@ const AddCourse = () => {
         </div>
 
         {/* Next Button */}
-        <Link to={"/instructor-dashboard/add-chapter"}>
+        <Link to={"add-chapter"}>
           <button className="w-full bg-theme-secondary text-white hover:bg-theme-primary py-2.5 mt-2 rounded-xl text-lg font-medium hover:bg-opacity-90 transition cursor-pointer">
             Next
           </button>

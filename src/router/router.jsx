@@ -150,11 +150,16 @@ const router = createBrowserRouter([
       },
       {
         path: "my-quiz",
-        element: <MyQuizList />,
-      },
-      {
-        path: "quiz-attemps",
-        element: <QuizAttemps />,
+        children: [
+          {
+            index: true,
+            element: <MyQuizList />,
+          },
+          {
+            path: "quiz-attemps",
+            element: <QuizAttemps />,
+          },
+        ],
       },
       {
         path: "messages",
@@ -182,20 +187,29 @@ const router = createBrowserRouter([
       },
       {
         path: "add-course",
-        element: <AddCourse />,
-      },
-      {
-        path: "add-chapter",
-        element: <AddCourse2 />,
-      },
-
-      {
-        path: "my-quiz-list",
-        element: <CreateQuizList />,
+        children: [
+          {
+            index: true,
+            element: <AddCourse />,
+          },
+          {
+            path: "add-chapter",
+            element: <AddCourse2 />,
+          },
+        ],
       },
       {
         path: "create-quiz",
-        element: <CreateQuiz />,
+        children: [
+          {
+            index: true,
+            element: <CreateQuiz />,
+          },
+          {
+            path: "my-quiz-list",
+            element: <CreateQuizList />,
+          },
+        ],
       },
 
       {
@@ -282,11 +296,16 @@ const router = createBrowserRouter([
       },
       {
         path: "add-course",
-        element: <InstitutionAddCourse />,
-      },
-      {
-        path: "add-chapter",
-        element: <InstitutionAddCourse1 />,
+        children: [
+          {
+            index: true,
+            element: <InstitutionAddCourse />,
+          },
+          {
+            path: "add-chapter",
+            element: <InstitutionAddCourse1 />,
+          },
+        ],
       },
       {
         path: "all-certificates",

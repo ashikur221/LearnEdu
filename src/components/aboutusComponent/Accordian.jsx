@@ -1,9 +1,11 @@
+/* eslint-disable no-unused-vars */
 import { slideInLeft, slideInRight } from "@/animation/Animation";
 import Title from "@/common/Title";
 import { ImageProvider } from "@/lib/ImageProvider";
 import React, { useState } from "react";
 import { FaChevronDown } from "react-icons/fa6";
 import { motion } from "framer-motion";
+import { useLocation } from "react-router-dom";
 export const accordingData = [
   {
     title: "What services does Omnedu offer?",
@@ -33,17 +35,21 @@ export const accordingData = [
 ];
 
 const Accordian = () => {
+  const location = useLocation();
+  const currentPath = location.pathname;
   const [isAccordingOpen, setIsAccordingOpen] = useState(0);
 
   const handleClick = (index) =>
     setIsAccordingOpen((prevIndex) => (prevIndex === index ? null : index));
   return (
     <div className="relative section-padding-x py-8 md:py-12 flex flex-col-reverse lg:flex-row items-center gap-12">
-      <img
-        className="hidden xl:block absolute -top-50 right-24"
-        src={ImageProvider.flower}
-        alt="image"
-      />
+      {currentPath !== "/service-details" && (
+        <img
+          className="hidden xl:block absolute -top-50 right-24"
+          src={ImageProvider.flower}
+          alt="image"
+        />
+      )}
       <motion.div
         className="w-full lg:w-[50%]"
         variants={slideInLeft}

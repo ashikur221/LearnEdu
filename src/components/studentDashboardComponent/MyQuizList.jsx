@@ -35,7 +35,7 @@ const MyQuizList = () => {
             </div>
 
             <div className="bg-theme-secondary w-8 md:w-12 h-8 md:h-12 rounded-full flex items-center justify-center cursor-pointer hover:scale-110 transition-all duration-300 ease-in-out">
-              <Link to="/student-dashboard/quiz-attemps">
+              <Link to="quiz-attemps">
                 <ChevronRight className="text-white" />
               </Link>
             </div>
