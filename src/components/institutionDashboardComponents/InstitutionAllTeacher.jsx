@@ -86,9 +86,9 @@ const InstitutionAllTeacher = () => {
         <Title level="title32" className="!font-bold text-theme-primary">
           Our Teachers
         </Title>
-        <div>
+        <Link to="add-teacher">
           <CommonButton>Add Teacher</CommonButton>
-        </div>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 my-8">

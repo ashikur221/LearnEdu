@@ -5,12 +5,7 @@ import CustomGenderSelect from "@/common/CustomGenderSelect";
 
 const EditProfile = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    formState: { errors },
-  } = useForm();
+  const { register, handleSubmit, setValue } = useForm();
 
   const onSubmit = (data) => {
     console.log("Profile form submitted:", data);
