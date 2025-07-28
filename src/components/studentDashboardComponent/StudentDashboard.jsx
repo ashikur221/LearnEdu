@@ -6,6 +6,7 @@ import { ImageProvider2 } from "@/lib/ImageProvider2";
 import React from "react";
 import CourseCard from "./CourseCard";
 import { Link } from "react-router-dom";
+import EnrolledCourseCard from "./EnrolledCourseCard";
 const serviceData = [
   {
     id: 1,
@@ -89,7 +90,7 @@ const StudentDashboard = () => {
         </Title>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mt-4">
           {serviceData.map((service) => (
-            <CourseCard key={service.id} service={service} />
+            <EnrolledCourseCard key={service.id} service={service} />
           ))}
         </div>
       </div>
