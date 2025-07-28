@@ -63,6 +63,7 @@ import InstitutionEarning from "@/components/institutionDashboardComponents/Inst
 import InstitutionWithDrawls from "@/components/institutionDashboardComponents/InstitutionWithDrawls";
 import InstitutionEditProfile from "@/components/institutionDashboardComponents/InstitutionEditProfile";
 import AddTeacher from "@/components/institutionDashboardComponents/AddTeacher";
+import OpenCourseDetails from "@/pages/StudentDashboard/openCourseDetails/OpenCourseDetails";
 
 const router = createBrowserRouter([
   // home routes
@@ -144,6 +145,10 @@ const router = createBrowserRouter([
       {
         path: "enrolled-courses",
         element: <EnrolledCoures />,
+      },
+      {
+        path: "open-course-details/:id",
+        element: <OpenCourseDetails/>
       },
       {
         path: "certificates",
