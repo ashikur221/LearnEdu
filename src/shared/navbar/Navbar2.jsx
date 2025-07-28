@@ -31,6 +31,7 @@ const Navbar2 = () => {
       sublinks: [
         { id: 1, name: "Freelancer", path: "/service" },
         { id: 2, name: "Institution", path: "/institution" },
+        { id: 2, name: "Instructor", path: "/instructor" },
       ],
     },
     {

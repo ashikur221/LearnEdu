@@ -62,6 +62,7 @@ import { createBrowserRouter } from "react-router-dom";
 import InstitutionEarning from "@/components/institutionDashboardComponents/InstitutionEarning";
 import InstitutionWithDrawls from "@/components/institutionDashboardComponents/InstitutionWithDrawls";
 import InstitutionEditProfile from "@/components/institutionDashboardComponents/InstitutionEditProfile";
+import AddTeacher from "@/components/institutionDashboardComponents/AddTeacher";
 
 const router = createBrowserRouter([
   // home routes
@@ -106,8 +107,12 @@ const router = createBrowserRouter([
         element: <InstructorDetails />,
       },
       {
-        path: "/freelancer-profile",
-        element: <FreelancerProfile />,
+        path: "/institution",
+        element: <Institution />,
+      },
+      {
+        path: "/instructor",
+        element: <Course />,
       },
       {
         path: "/blogs",
@@ -292,7 +297,17 @@ const router = createBrowserRouter([
       },
       {
         path: "all-teacher",
-        element: <InstitutionAllTeacher />,
+
+        children: [
+          {
+            index: true,
+            element: <InstitutionAllTeacher />,
+          },
+          {
+            path: "add-teacher",
+            element: <AddTeacher />,
+          },
+        ],
       },
       {
         path: "add-course",
