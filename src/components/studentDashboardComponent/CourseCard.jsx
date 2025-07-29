@@ -1,5 +1,6 @@
 import React from "react";
 import { Bag, Loact, Love, Plain, Star } from "@/assets/icon";
+import { Link } from "react-router-dom";
 
 const CourseCard = ({ service }) => {
   return (
@@ -67,9 +68,11 @@ const CourseCard = ({ service }) => {
       </div>
 
       {/* Button always at bottom */}
-      <button className="w-full mt-5 border border-gray-300 text-gray-700 py-2 rounded-full text-sm bg-[#F2F3F6] hover:bg-theme-secondary hover:text-white transition cursor-pointer">
-        See Details
-      </button>
+      <Link to={"/student-dashboard/open-course-details/3454334"}>
+        <button className="w-full mt-5 border border-gray-300 text-gray-700 py-2 rounded-full text-sm bg-[#F2F3F6] hover:bg-theme-secondary hover:text-white transition cursor-pointer">
+          Open
+        </button>
+      </Link>
     </div>
   );
 };
