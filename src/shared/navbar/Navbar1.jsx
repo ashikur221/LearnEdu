@@ -38,7 +38,7 @@ const Navbar1 = () => {
             Sign In <MoveUpRight size={18} />
           </Link>
           <Link
-            to="/signup"
+            to="/select-role"
             className="flex items-center gap-2 px-4 py-2 md:py-3 text-[13px] xl:text-sm font-medium text-white bg-theme-primary rounded-full hover:bg-theme-secondary transition cursor-pointer"
           >
             Sign Up <MoveUpRight size={18} />

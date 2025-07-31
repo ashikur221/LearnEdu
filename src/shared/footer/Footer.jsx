@@ -76,23 +76,21 @@ const Footer = () => {
             </h2>
 
             {/* PHONE */}
-            <div className="flex items-start gap-2 xl:gap-4 mt-4">
+            <div className="flex items-center gap-2 xl:gap-4 mt-4">
               <div className="w-12 h-12 min-w-10 flex items-center justify-center rounded-full border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
                 <Call className="w-6 hover:scale-110 transform transition-all duration-200 ease-in-out" />
               </div>
               <div className="flex flex-col gap-2 xl:text-[17px]">
                 <p className="text-[#FFFFFFCC]">+12124610547</p>
-                <p className="text-[#FFFFFFCC]">+12124610547</p>
               </div>
             </div>
 
             {/* EMAIL */}
-            <div className="flex items-start gap-2 xl:gap-4 mt-4">
+            <div className="flex items-center gap-2 xl:gap-4 mt-4">
               <div className="w-12 h-12 min-w-12 flex items-center justify-center rounded-full border border-theme-secondary text-theme-secondary hover:bg-theme-secondary hover:text-white transition cursor-pointer">
                 <Mail className="w-6 h-6 hover:scale-110 transform transition-all duration-200 ease-in-out" />
               </div>
               <div className="flex flex-col gap-2 md:text-[17px] text-wrap">
-                <p className="text-[#FFFFFFCC]">admissions@gmail.com</p>
                 <p className="text-[#FFFFFFCC]">office@omnedu.com</p>
               </div>
             </div>
