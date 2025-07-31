@@ -58,7 +58,7 @@ const OurService = () => {
   }, []);
 
   return (
-    <div className="section-padding-x py-8 md:py-12 relative">
+    <div className="section-padding-x py-8 relative">
       <img
         className="hidden lg:block absolute -top-80 right-0 -z-10"
         src={ImageProvider.ourservice}
@@ -92,7 +92,7 @@ const OurService = () => {
       </Title>
 
       {/* Arrows outside swiper flow */}
-      <div className="flex justify-end gap-4">
+      <div className="flex justify-end gap-4 mt-4">
         <div className="swiper-button-prev-custom py-2.5 px-3 rounded-xl shadow border border-theme-primary hover:bg-theme-primary hover:text-white cursor-pointer z-10">
           <MoveLeft size={20} />
         </div>
@@ -120,7 +120,7 @@ const OurService = () => {
         >
           {services.map((item, i) => (
             <SwiperSlide key={i}>
-              <div className="relative group overflow-hidden w-full h-[430px] rounded-lg border">
+              <div className="relative group overflow-hidden w-full h-[380px] lg:h-[430px] rounded-lg border">
                 {/* Image */}
                 <img
                   src={item.image}

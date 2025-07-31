@@ -4,12 +4,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 
 const CreateService = () => {
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    formState: { errors },
-  } = useForm();
+  const { register, handleSubmit, setValue } = useForm();
 
   const onSubmit = (data) => {
     console.log("Profile form submitted:", data);

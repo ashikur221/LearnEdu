@@ -24,7 +24,7 @@ const ServiceTabOrders = () => {
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-10 py-5 rounded-lg text-lg transition cursor-pointer ${
+            className={`px-10 py-3 md:py-5 rounded-lg text-lg transition cursor-pointer ${
               activeTab === tab
                 ? "bg-yellow-500 text-white"
                 : "bg-gray-100 text-gray-700"
@@ -40,7 +40,7 @@ const ServiceTabOrders = () => {
         {filteredOrders.map((order) => (
           <div
             key={order.id}
-            className="flex items-center justify-between p-4 border rounded-lg shadow-sm"
+            className="flex flex-col lg:flex-row lg:items-center justify-between p-4 border rounded-lg shadow-sm gap-4"
           >
             <div className="flex items-center gap-4">
               <img

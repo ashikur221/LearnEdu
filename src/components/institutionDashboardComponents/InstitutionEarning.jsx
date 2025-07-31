@@ -107,9 +107,9 @@ const InstitutionEarning = () => {
         <Title level="title32" className="!font-bold text-theme-primary mb-4">
           Playouts
         </Title>
-        <div className="overflow-hidden rounded-xl border border-gray-200">
-          <table className="w-full text-sm text-left border-collapse">
-            <thead className="bg-gray-100 text-gray-700 font-medium text-lg">
+        <div className="overflow-x-auto rounded-xl border border-gray-200">
+          <table className="min-w-full text-sm text-left border-collapse">
+            <thead className="bg-gray-100 text-gray-700 font-medium lg:text-lg">
               <tr>
                 <th className="p-4">Payouts</th>
                 <th className="p-4">Amount</th>

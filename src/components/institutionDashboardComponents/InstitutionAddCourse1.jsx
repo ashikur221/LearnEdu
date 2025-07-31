@@ -123,7 +123,7 @@ const InstitutionAddCourse1 = () => {
           </div>
         </div>
 
-        <div className="pt-4 flex justify-end gap-6">
+        <div className="pt-4 flex justify-center lg:justify-end gap-6">
           <button
             type="submit"
             className="bg-theme-secondary text-white hover:bg-theme-primary px-6 py-2.5 rounded-xl cursor-pointer"
