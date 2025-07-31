@@ -24,7 +24,7 @@ const BuyerMainDashboard = () => {
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-10 py-5 rounded-lg text-lg transition cursor-pointer ${
+            className={`px-6 md:px-10 py-3 md:py-5 rounded-lg text-lg transition cursor-pointer ${
               activeTab === tab
                 ? "bg-yellow-500 text-white"
                 : "bg-gray-100 text-gray-700"
@@ -40,7 +40,7 @@ const BuyerMainDashboard = () => {
         {filteredOrders.map((order) => (
           <div
             key={order.id}
-            className="flex items-center justify-between p-4 border rounded-lg shadow-sm"
+            className="flex flex-col md:flex-row gap-4 md:items-center justify-between p-4 border rounded-lg shadow-sm"
           >
             <div className="flex items-center gap-4">
               <img
