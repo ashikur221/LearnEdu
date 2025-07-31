@@ -52,8 +52,18 @@ import email from "@/assets/images/mail.png";
 import location from "@/assets/images/location.png";
 import quiz1 from "@/assets/images/quiz1.png";
 import instruc from "@/assets/images/instruc.png";
+import learner from "@/assets/images/learner.png";
+import instructors from "@/assets/images/instructors.png";
+import institutions from "@/assets/images/institutions.png";
+import seller from "@/assets/images/seller.png";
+import buyer from "@/assets/images/buyer.png";
 
 export const ImageProvider = {
+  learner,
+  instructors,
+  institutions,
+  seller,
+  buyer,
   logo: logo,
   resetSuccess: resetSuccess,
   navlogo,

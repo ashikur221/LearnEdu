@@ -2,21 +2,22 @@ import React, { useRef, useState } from "react";
 
 const CommonImageUploader = ({ name, setValue }) => {
   const fileInputRef = useRef(null);
-  const [images, setImages] = useState([]);
+  const [mediaFiles, setMediaFiles] = useState([]);
 
-  const handleImageUpload = (e) => {
+  const handleMediaUpload = (e) => {
     const files = Array.from(e.target.files);
     if (!files.length) return;
 
-    const newImages = files.map((file) => ({
+    const newMedia = files.map((file) => ({
       file,
       url: URL.createObjectURL(file),
+      type: file.type.startsWith("video") ? "video" : "image",
     }));
 
-    const updatedImages = [...images, ...newImages];
-    setImages(updatedImages);
+    const updatedMedia = [...mediaFiles, ...newMedia];
+    setMediaFiles(updatedMedia);
 
-    const allFiles = updatedImages.map((img) => img.file);
+    const allFiles = updatedMedia.map((media) => media.file);
     setValue(name, allFiles);
   };
 
@@ -26,22 +27,29 @@ const CommonImageUploader = ({ name, setValue }) => {
 
   return (
     <div className="w-full">
-      {/* Image grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2  lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {images.map((img, index) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {mediaFiles.map((media, index) => (
           <div
             key={index}
             className="w-full min-h-[310px] rounded-xl overflow-hidden border border-gray-300 shadow-sm"
           >
-            <img
-              src={img.url}
-              alt={`upload-${index}`}
-              className="w-full h-full object-cover hover:scale-105 transition duration-300 ease-in-out"
-            />
+            {media.type === "image" ? (
+              <img
+                src={media.url}
+                alt={`media-${index}`}
+                className="w-full h-full object-cover hover:scale-105 transition duration-300 ease-in-out"
+              />
+            ) : (
+              <video
+                src={media.url}
+                controls
+                className="w-full h-full object-cover"
+              />
+            )}
           </div>
         ))}
 
-        {/* Upload trigger card */}
+        {/* Upload Trigger Card */}
         <div
           onClick={triggerUpload}
           className="cursor-pointer flex flex-col justify-center items-center w-full min-h-[310px] border-2 border-dashed border-gray-400 rounded-xl transition hover:border-blue-500"
@@ -50,13 +58,13 @@ const CommonImageUploader = ({ name, setValue }) => {
         </div>
       </div>
 
-      {/* Hidden file input (multiple allowed) */}
+      {/* Hidden File Input */}
       <input
         type="file"
-        accept="image/*"
+        accept="image/*,video/*"
         multiple
         ref={fileInputRef}
-        onChange={handleImageUpload}
+        onChange={handleMediaUpload}
         className="hidden"
       />
     </div>
