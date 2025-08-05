@@ -4,14 +4,13 @@ import { X } from "lucide-react";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
-const roles = ["Learner", "Instructor", "Institution", "Seller", "Buyer"];
+const roles = ["Learner", "Instructor", "Institution", "Freelancer"];
 
 const roleImages = {
   Learner: ImageProvider.learner,
   Instructor: ImageProvider.instructors,
   Institution: ImageProvider.institutions,
-  Seller: ImageProvider.seller,
-  Buyer: ImageProvider.buyer,
+  Freelancer: ImageProvider.seller,
 };
 
 const SelectYourRole = () => {

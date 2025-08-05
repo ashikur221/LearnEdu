@@ -57,8 +57,24 @@ import instructors from "@/assets/images/instructors.png";
 import institutions from "@/assets/images/institutions.png";
 import seller from "@/assets/images/seller.png";
 import buyer from "@/assets/images/buyer.png";
+import feature2 from "@/assets/images/feature2.png";
+import feature3 from "@/assets/images/feature3.png";
+import feature4 from "@/assets/images/feature4.png";
+import feature5 from "@/assets/images/feature5.png";
+import feature6 from "@/assets/images/feature6.png";
+import feature7 from "@/assets/images/feature7.png";
+import feature8 from "@/assets/images/feature8.png";
+import feature9 from "@/assets/images/feature9.png";
 
 export const ImageProvider = {
+  feature2,
+  feature3,
+  feature4,
+  feature5,
+  feature6,
+  feature7,
+  feature8,
+  feature9,
   learner,
   instructors,
   institutions,

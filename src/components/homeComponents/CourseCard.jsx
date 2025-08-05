@@ -133,7 +133,7 @@ const CourseCard = () => {
         {courses.map((course, index) => (
           <Link
             to={`/course-details`}
-            key={course.id}
+            key={index}
             className="border-2 rounded-lg p-5 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:shadow-lg transform transition-all duration-500 ease-in-out cursor-pointer"
           >
             <div className="overflow-hidden">
@@ -184,11 +184,13 @@ const CourseCard = () => {
           </Link>
         ))}
       </div>
-      <div className="flex items-center justify-end mt-6    ">
-        <button className="px-6 py-2 md:py-3.5 text-sm font-medium rounded-full text-theme-primary border border-theme-primary hover:bg-theme-secondary hover:text-white hover:border-theme-secondary transition cursor-pointer">
-          {" "}
+      <div className="flex items-center justify-end mt-6">
+        <Link
+          to={`/course`}
+          className="px-6 py-2 md:py-3.5 text-sm font-medium rounded-full text-theme-primary border border-theme-primary hover:bg-theme-secondary hover:text-white hover:border-theme-secondary transition cursor-pointer"
+        >
           View All
-        </button>
+        </Link>
       </div>
     </div>
   );
