@@ -14,11 +14,13 @@ const Navbar1 = () => {
       />
       <div className="hidden md:flex items-center justify-between gap-3 lg:gap-6 flex-grow px-4 lg:px-6 xl:px-10">
         <div className="cursor-pointer">
-          <img
-            src={ImageProvider.navlogo}
-            alt="Center Logo"
-            className="h-10 xl:h-16 w-auto object-contain"
-          />
+          <Link to={"/"}>
+            <img
+              src={ImageProvider.navlogo}
+              alt="Center Logo"
+              className="h-10 xl:h-16 w-auto object-contain"
+            />
+          </Link>
         </div>
         <div className="w-[38%] lg:w-[40%] xl:w-[60%] mx-auto relative">
           <input

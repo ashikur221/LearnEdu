@@ -1,9 +1,11 @@
+/* eslint-disable no-unused-vars */
 import { slideInBottom, slideInLeft, slideInTop } from "@/animation/Animation";
 import CommonButton from "@/common/CommonButton";
 import Title from "@/common/Title";
 import { ImageProvider } from "@/lib/ImageProvider";
 import { motion } from "framer-motion";
 import React from "react";
+import { Link } from "react-router-dom";
 
 const LatestBlog = () => {
   return (
@@ -24,9 +26,12 @@ const LatestBlog = () => {
           anywhere, students can now balance education with their personal
           lives.
         </p>
-        <CommonButton className="mt-4 w-[40%] xl:w-[20%]">
-          Read More
-        </CommonButton>
+        <Link to={"/blogs"}>
+          <CommonButton className="mt-4 w-[40%] xl:w-[20%]">
+            Read More
+          </CommonButton>
+        </Link>
+
         <img className="mt-8" src={ImageProvider.blog} alt="image" />
       </motion.div>
       <div className="w-full lg:w-[50%] space-y-6">
@@ -57,9 +62,14 @@ const LatestBlog = () => {
               upgrading your career, online learning gives you access to
               top-quality education at your fingertips.
             </p>
-            <CommonButton className="my-4 !bg-theme-secondary w-[46%]">
-              Read More
-            </CommonButton>
+            <div className="mt-8 w-full">
+              <CommonButton
+                path="/blog-details"
+                className="!bg-theme-secondary"
+              >
+                Read More
+              </CommonButton>
+            </div>
           </div>
         </motion.div>
         <motion.div
@@ -92,7 +102,9 @@ const LatestBlog = () => {
               upgrading your career, online learning gives you access to
               top-quality education at your fingertips.
             </p>
-            <CommonButton className="my-4 w-[46%]">Read More</CommonButton>
+            <div className="mt-8 w-full">
+              <CommonButton path="/blog-details">Read More</CommonButton>
+            </div>
           </div>
         </motion.div>
       </div>

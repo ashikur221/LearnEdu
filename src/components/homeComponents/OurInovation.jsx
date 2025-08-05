@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { Call } from "@/assets/icon";
 import CommonButton from "@/common/CommonButton";
 import Title from "@/common/Title";
@@ -5,6 +6,7 @@ import { ImageProvider } from "@/lib/ImageProvider";
 import React from "react";
 import { motion } from "framer-motion";
 import { slideInLeft, slideInRight } from "@/animation/Animation";
+import { Link } from "react-router-dom";
 
 const OurInovation = () => {
   return (
@@ -87,7 +89,9 @@ const OurInovation = () => {
             <p className="text-gray">Student Community</p>
           </div>
         </div>
-        <CommonButton className="w-fit mt-8">Read More</CommonButton>
+        <Link to={"/about-us"}>
+          <CommonButton className="w-fit mt-8">Read More</CommonButton>
+        </Link>
       </motion.div>
     </div>
   );

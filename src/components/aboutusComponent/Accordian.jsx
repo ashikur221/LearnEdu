@@ -43,13 +43,6 @@ const Accordian = () => {
     setIsAccordingOpen((prevIndex) => (prevIndex === index ? null : index));
   return (
     <div className="relative section-padding-x py-8 md:py-12 flex flex-col-reverse lg:flex-row items-center gap-12">
-      {currentPath !== "/service-details" && (
-        <img
-          className="hidden xl:block absolute -top-50 right-24"
-          src={ImageProvider.flower}
-          alt="image"
-        />
-      )}
       <motion.div
         className="w-full lg:w-[50%]"
         variants={slideInLeft}

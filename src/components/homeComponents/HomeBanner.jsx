@@ -1,9 +1,11 @@
+/* eslint-disable no-unused-vars */
 import { slideInLeft, slideInRight } from "@/animation/Animation";
 import CommonButton from "@/common/CommonButton";
 import Title from "@/common/Title";
 import { ImageProvider } from "@/lib/ImageProvider";
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 export const HomeBanner = () => {
   return (
@@ -39,9 +41,9 @@ export const HomeBanner = () => {
           </p>
         </Title>
 
-        <div className="mt-4">
+        <Link to="/select-role" className="mt-4">
           <CommonButton className="w-fit">Join Now</CommonButton>
-        </div>
+        </Link>
       </motion.div>
 
       {/* Right Image */}

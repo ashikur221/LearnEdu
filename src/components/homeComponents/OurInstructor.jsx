@@ -175,7 +175,10 @@ const OurInstructor = () => {
       </Swiper>
 
       <div className="flex items-center justify-center mt-6 lg:mt-12">
-        <CommonButton className="w-[40%] md:w-[30%] lg:w-[14%] group flex items-center justify-center gap-2 overflow-hidden">
+        <CommonButton
+          path="/select-role"
+          className="w-[40%] md:w-[30%] lg:w-[14%] group flex items-center justify-center gap-2 overflow-hidden"
+        >
           <span className="transform transition-all duration-300 group-hover:-translate-x-2">
             Join Us
           </span>
