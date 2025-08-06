@@ -1,10 +1,12 @@
+/* eslint-disable no-unused-vars */
 import Title from "@/common/Title";
 import React from "react";
-import ServiceCard from "../freelancerComponents/service/ServiceCard";
 import { ImageProvider } from "@/lib/ImageProvider";
 import { Link } from "react-router-dom";
 import { Book, Clock } from "@/assets/icon";
 import StarRating from "@/common/StartRating";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
 const courses = [
   {
     id: 1,
@@ -21,7 +23,7 @@ const courses = [
   },
   {
     id: 2,
-    image: ImageProvider.course,
+    image: ImageProvider.course1,
     icon: ImageProvider.icon1,
     title: "Mastering Typography in Design",
     instructor: "Alvi Rahman",
@@ -34,7 +36,7 @@ const courses = [
   },
   {
     id: 3,
-    image: ImageProvider.course,
+    image: ImageProvider.course2,
     icon: ImageProvider.icon2,
     title: "Complete Figma Guide for Beginners",
     instructor: "Sadia Nabila",
@@ -45,68 +47,108 @@ const courses = [
     oldPrice: "299$",
     rating: "4.7",
   },
+  {
+    id: 4,
+    image: ImageProvider.course3,
+    icon: ImageProvider.icon3,
+    title: "Advanced JavaScript Patterns for Modern Development",
+    instructor: "Alex Johnson",
+    tag: "Programming",
+    duration: "10h 15min",
+    lessons: "30 Lesson",
+    price: "425$",
+    oldPrice: "599$",
+    rating: "4.5",
+  },
+  {
+    id: 5,
+    image: ImageProvider.course1,
+    icon: ImageProvider.icon1,
+    title: "Mobile App Design from Scratch to Prototype",
+    instructor: "Maria Garcia",
+    tag: "UI/UX",
+    duration: "7h 40min",
+    lessons: "22 Lesson",
+    price: "349$",
+    oldPrice: "449$",
+    rating: "4.2",
+  },
 ];
 
 const InstructorBestCourse = () => {
   return (
     <div className="section-padding-x py-6 lg:pt-16">
       <Title level="title48" className="text-theme-primary w-full lg:w-1/2">
-        Our teacher is enrolled in those particular classes.
+        Our Instuctor Best Course
       </Title>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6 ">
-        {courses.map((course, index) => (
-          <Link
-            to={`/course-details`}
-            key={course.id}
-            className="border-2 rounded-lg p-5 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:shadow-lg transform transition-all duration-500 ease-in-out cursor-pointer"
-          >
-            <div className="overflow-hidden">
-              <img
-                className="w-full hover:scale-105 transition duration-500 ease-in-out"
-                src={course.image}
-                alt="course"
-              />
-            </div>
+      <div className="mt-6">
+        <Swiper
+          loop
+          spaceBetween={16}
+          grabCursor={true}
+          slidesPerView={1}
+          breakpoints={{
+            768: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+          }}
+          className="my-6"
+        >
+          {courses.map((course) => (
+            <SwiperSlide key={course.id}>
+              <Link to={`/course-details`}>
+                <div className="border-2 rounded-lg min-h-[560px] p-5 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:shadow-lg transform transition-all duration-500 ease-in-out cursor-pointer">
+                  <div className="overflow-hidden">
+                    <img
+                      className="w-full h-[320px] rounded-lg hover:scale-105 transition duration-500 ease-in-out"
+                      src={course.image}
+                      alt="course"
+                    />
+                  </div>
 
-            <div className="flex items-center justify-between py-3">
-              <div className="flex items-center gap-3">
-                <img className="w-8 h-8" src={course.icon} alt="icon" />
-                <p>{course.instructor}</p>
-              </div>
-              <p className="py-2 px-4 rounded-full bg-[#BDC8FF33] text-theme-primary">
-                {course.tag}
-              </p>
-            </div>
+                  <div className="flex items-center justify-between py-3">
+                    <div className="flex items-center gap-3">
+                      <img className="w-8 h-8" src={course.icon} alt="icon" />
+                      <p>{course.instructor}</p>
+                    </div>
+                    <p className="py-2 px-4 rounded-full bg-[#BDC8FF33] text-theme-primary">
+                      {course.tag}
+                    </p>
+                  </div>
 
-            <p className="md:text-lg text-theme-secondary">{course.title}</p>
+                  <p className="md:text-lg text-theme-secondary">
+                    {course.title}
+                  </p>
 
-            <div className="flex items-center justify-between py-3">
-              <div className="flex items-center gap-2">
-                <Clock />
-                <p className="text-gray">{course.duration}</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <Book />
-                <p className="text-gray">{course.lessons}</p>
-              </div>
-            </div>
+                  <div className="flex items-center justify-between py-3">
+                    <div className="flex items-center gap-2">
+                      <Clock />
+                      <p className="text-gray">{course.duration}</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Book />
+                      <p className="text-gray">{course.lessons}</p>
+                    </div>
+                  </div>
 
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <p className="text-[#18C357] md:text-2xl font-medium">
-                  {course.price}
-                </p>
-                <p className="text-theme-secondary text-sm line-through font-medium">
-                  {course.oldPrice}
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <p>{course.rating}</p>
-                <StarRating rating={course.rating} />
-              </div>
-            </div>
-          </Link>
-        ))}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <p className="text-[#18C357] md:text-2xl font-medium">
+                        {course.price}
+                      </p>
+                      <p className="text-theme-secondary text-sm line-through font-medium">
+                        {course.oldPrice}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <p>{course.rating}</p>
+                      <StarRating rating={course.rating} />
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            </SwiperSlide>
+          ))}
+        </Swiper>
       </div>
     </div>
   );

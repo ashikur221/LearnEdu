@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { Book, Clock } from "@/assets/icon";
 import StarRating from "@/common/StartRating";
 import Title from "@/common/Title";
@@ -112,12 +113,13 @@ const InstitutionCard = () => {
           alt="image"
         />
         <img
-          className="hidden lg:block absolute right-[29%] -top-10 -z-10"
+          className="hidden lg:block absolute right-[27%] -top-10 -z-10"
           src={ImageProvider.feature1}
           alt="image"
         />
         <Title level="title48" className="text-theme-primary text-center">
-          Find Your From The <br className="hidden md:block" /> Feature Courses
+          Unlock Your Potential <br className="hidden lg:block" />
+          with Expert Courses
         </Title>
         <div className="relative w-full max-w-2xl mx-auto mt-4">
           <input

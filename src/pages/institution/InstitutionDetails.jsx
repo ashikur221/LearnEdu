@@ -1,7 +1,3 @@
-import { CommonPageWrapper } from "@/components/commonComponents/CommonPageWrapper";
-import AllServiceSection from "@/components/freelancerComponents/service/AllServiceSection";
-import ProvidedServices from "@/components/freelancerComponents/service/ProvidedServices";
-import ServiceTabs from "@/components/freelancerComponents/service/ServiceTabs";
 import LatestBlog from "@/components/homeComponents/LatestBlog";
 import OurInstructor from "@/components/homeComponents/OurInstructor";
 import InstitutionBestCourse from "@/components/intitutionComponents/InstitutionBestCourse";
@@ -15,11 +11,6 @@ const InstitutionDetails = () => {
       <ScrollRestoration />
       <InstitutionDetailsBanner />
       <InstitutionBestCourse />
-      <CommonPageWrapper>
-        <ProvidedServices />
-        <ServiceTabs />
-        <AllServiceSection />
-      </CommonPageWrapper>
       <OurInstructor />
       <LatestBlog />
     </div>
