@@ -143,7 +143,7 @@ const OurFeature = () => {
                 <div
                   onClick={() => handleCardClick(feature)}
                   key={feature.id}
-                  className={`group ${feature.position} bg-white rounded-2xl p-6 shadow-lg border-2 border-transparent 
+                  className={`group ${feature.position} bg-white rounded-2xl p-6 shadow-lg border border-theme-secondary
                transition-all duration-300 ease-in-out cursor-pointer
                hover:scale-105 hover:shadow-2xl hover:-translate-y-2
                ${feature.hoverColor} hover:border-white/20

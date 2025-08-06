@@ -3,6 +3,7 @@ import { HomeBanner } from "@/components/homeComponents/HomeBanner";
 import LatestBlog from "@/components/homeComponents/LatestBlog";
 import OurInovation from "@/components/homeComponents/OurInovation";
 import OurInstructor from "@/components/homeComponents/OurInstructor";
+import OurPartners from "@/components/homeComponents/OurPartners";
 import OurRating from "@/components/homeComponents/OurRating";
 import OurStudentSay from "@/components/homeComponents/OurStudentSay";
 import React from "react";
@@ -18,6 +19,7 @@ const Home = () => {
       <CourseCard />
       <OurInstructor />
       <OurStudentSay />
+      <OurPartners />
       <LatestBlog />
     </div>
   );

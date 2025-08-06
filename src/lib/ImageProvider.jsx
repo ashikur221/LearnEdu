@@ -65,8 +65,20 @@ import feature6 from "@/assets/images/feature6.png";
 import feature7 from "@/assets/images/feature7.png";
 import feature8 from "@/assets/images/feature8.png";
 import feature9 from "@/assets/images/feature9.png";
+import course1 from "@/assets/images/course.jpg";
+import course2 from "@/assets/images/course1.jpg";
+import course3 from "@/assets/images/course2.jpg";
+import course4 from "@/assets/images/course3.jpg";
+import course5 from "@/assets/images/course4.jpg";
+import course6 from "@/assets/images/course5.jpg";
 
 export const ImageProvider = {
+  course1,
+  course2,
+  course3,
+  course4,
+  course5,
+  course6,
   feature2,
   feature3,
   feature4,
