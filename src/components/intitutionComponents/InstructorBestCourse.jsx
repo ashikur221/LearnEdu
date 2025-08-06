@@ -79,7 +79,7 @@ const InstructorBestCourse = () => {
   return (
     <div className="section-padding-x py-6 lg:pt-16">
       <Title level="title48" className="text-theme-primary w-full lg:w-1/2">
-        Our Instuctor Best Course
+        Our Instuctor Best Courses
       </Title>
       <div className="mt-6">
         <Swiper

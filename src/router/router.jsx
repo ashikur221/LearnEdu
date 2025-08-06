@@ -65,6 +65,8 @@ import InstitutionEditProfile from "@/components/institutionDashboardComponents/
 import AddTeacher from "@/components/institutionDashboardComponents/AddTeacher";
 import OpenCourseDetails from "@/pages/StudentDashboard/openCourseDetails/OpenCourseDetails";
 import SelectYourRole from "@/pages/authPages/SelectYourRole";
+import Instructor from "@/pages/Instructor/Instructor";
+import FreelancerProfile1 from "@/pages/service/FreelancerProfile1";
 
 const router = createBrowserRouter([
   // home routes
@@ -93,6 +95,10 @@ const router = createBrowserRouter([
         element: <Service />,
       },
       {
+        path: "/freelancer-profile1",
+        element: <FreelancerProfile1 />,
+      },
+      {
         path: "/service-details",
         element: <ServiceDetails />,
       },
@@ -114,7 +120,7 @@ const router = createBrowserRouter([
       },
       {
         path: "/instructor",
-        element: <Course />,
+        element: <Instructor />,
       },
       {
         path: "/blogs",

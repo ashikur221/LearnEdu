@@ -11,7 +11,7 @@ import { slideInLeft, slideInRight } from "@/animation/Animation";
 const courses = [
   {
     id: 1,
-    image: ImageProvider.course,
+    image: ImageProvider.course2,
     icon: ImageProvider.icon,
     title: "Create Amazing Colour Schemes for Your UX Design Projects",
     instructor: "Kabit Nishat",
@@ -24,7 +24,7 @@ const courses = [
   },
   {
     id: 2,
-    image: ImageProvider.course,
+    image: ImageProvider.course1,
     icon: ImageProvider.icon1,
     title: "Mastering Typography in Design",
     instructor: "Alvi Rahman",
@@ -50,7 +50,7 @@ const courses = [
   },
   {
     id: 4,
-    image: ImageProvider.course,
+    image: ImageProvider.course5,
     icon: ImageProvider.icon3,
     title: "Webflow for Designers: Zero to Hero",
     instructor: "Sakib Hasan",
@@ -63,7 +63,7 @@ const courses = [
   },
   {
     id: 5,
-    image: ImageProvider.course,
+    image: ImageProvider.course3,
     icon: ImageProvider.icon,
     title: "UX Writing Fundamentals for Designers",
     instructor: "Tania Akter",
@@ -167,7 +167,7 @@ const FeatureCard = () => {
               >
                 <div className="overflow-hidden">
                   <img
-                    className="w-full hover:scale-105 transition duration-500 ease-in-out"
+                    className="w-full h-[250px] object-cover rounded-lg hover:scale-105 transition duration-500 ease-in-out"
                     src={course.image}
                     alt="course"
                   />
