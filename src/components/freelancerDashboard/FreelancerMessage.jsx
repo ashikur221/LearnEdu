@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { ImageProvider } from "@/lib/ImageProvider";
 import React, { useRef, useState } from "react";
 
@@ -201,7 +202,7 @@ const FreelancerMessage = () => {
     else return (bytes / 1048576).toFixed(1) + " MB";
   };
   return (
-    <div className="border rounded-lg p-5">
+    <div className="border rounded-lg p-5 min-h-[505px]">
       {/* Header */}
       <div className="flex justify-between items-center border-b pb-3 mb-4">
         <div className="flex items-center gap-2">
@@ -379,7 +380,7 @@ const FreelancerMessage = () => {
         </div>
 
         {/* Message Input */}
-        <div className="bg-white dark:bg-slate-900 dark:border-slate-700 py-2 px-4 pb-3 border border-border rounded-lg">
+        <div className="bg-white dark:bg-slate-900 dark:border-slate-700 py-2 px-4 pb-3 border border-border rounded-lg mt-16">
           {/* Attachments preview */}
           {(attachments.length || isUploading) && (
             <div className="mb-2 flex flex-wrap gap-2">

@@ -7,7 +7,7 @@ const sizeMap = {
   title48: "text-2xl md:text-[34px] xl:text-[48px] font-bold",
   title40: "text-xl xl:text-[40px] font-semibold",
   title36: "text-xl md:text-2xl lg:text-[36px] font-semibold",
-  title32: "text-xl md:text-[28px] lg:text-[32px]   font-medium",
+  title32: "text-xl md:text-[28px] lg:text-[32px] font-medium",
   title28: "text-xl xlg:text-[24px] font-medium",
   title24: "text-base md:text-[24px] font-medium",
   title22: "lg:text-base xl:text-[22px] font-medium",

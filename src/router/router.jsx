@@ -67,6 +67,7 @@ import OpenCourseDetails from "@/pages/StudentDashboard/openCourseDetails/OpenCo
 import SelectYourRole from "@/pages/authPages/SelectYourRole";
 import Instructor from "@/pages/Instructor/Instructor";
 import FreelancerProfile1 from "@/pages/service/FreelancerProfile1";
+import MyServices from "@/components/studentDashboardComponent/MyServices";
 
 const router = createBrowserRouter([
   // home routes
@@ -166,21 +167,22 @@ const router = createBrowserRouter([
         element: <WishList />,
       },
       {
-        path: "my-quiz",
-        children: [
-          {
-            index: true,
-            element: <MyQuizList />,
-          },
-          {
-            path: "quiz-attemps",
-            element: <QuizAttemps />,
-          },
-        ],
+        path: "my-services",
+        element: <MyServices />,
+        // children: [
+        //   {
+        //     index: true,
+        //     element: <MyQuizList />,
+        //   },
+        //   {
+        //     path: "quiz-attemps",
+        //     element: <QuizAttemps />,
+        //   },
+        // ],
       },
       {
         path: "messages",
-        element: <Messages />,
+        element: <ChatLayout />,
       },
       {
         path: "settings",
