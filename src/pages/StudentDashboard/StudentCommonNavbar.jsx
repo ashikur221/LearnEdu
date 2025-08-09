@@ -21,9 +21,9 @@ const StudentCommonNavbar = ({ isSidebarOpen, setIsSidebarOpen }) => {
           <div className="lg:mt-4">
             <div className="flex items-center gap-4">
               <h2 className="md:text-2xl font-semibold">Kabir Nishat</h2>
-              <Student className="w-6 lg:w-8" />
+              {/* <Student className="w-6 lg:w-8" /> */}
             </div>
-            <p className="text-sm md:text-base">Student</p>
+            <p className="text-sm md:text-base">Learner</p>
           </div>
         </div>
 

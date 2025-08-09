@@ -65,6 +65,20 @@ const SideBar = ({ onNavigate }) => {
           <span>Enrolled Courses</span>
         </NavLink>
         <NavLink
+          to="/student-dashboard/my-services"
+          onClick={onNavigate}
+          className={({ isActive }) =>
+            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
+              isActive
+                ? "text-theme-secondary"
+                : "text-theme-primary hover:text-theme-secondary"
+            }`
+          }
+        >
+          <Quiz className="w-6 h-6" />
+          <span>My Services</span>
+        </NavLink>
+        <NavLink
           to="/student-dashboard/certificates"
           onClick={onNavigate}
           className={({ isActive }) =>
@@ -91,20 +105,6 @@ const SideBar = ({ onNavigate }) => {
         >
           <Wishlist className="w-6 h-6" />
           <span>Wishlist</span>
-        </NavLink>
-        <NavLink
-          to="/student-dashboard/my-quiz"
-          onClick={onNavigate}
-          className={({ isActive }) =>
-            `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
-              isActive
-                ? "text-theme-secondary"
-                : "text-theme-primary hover:text-theme-secondary"
-            }`
-          }
-        >
-          <Quiz className="w-6 h-6" />
-          <span>My Quiz List</span>
         </NavLink>
         <NavLink
           to="/student-dashboard/messages"

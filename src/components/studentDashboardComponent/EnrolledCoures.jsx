@@ -1,4 +1,3 @@
-import { Bag, Loact, Love, Plain, Star } from "@/assets/icon";
 import Title from "@/common/Title";
 import { ImageProvider } from "@/lib/ImageProvider";
 import { ImageProvider2 } from "@/lib/ImageProvider2";
@@ -6,50 +5,50 @@ import React from "react";
 import CourseCard from "./CourseCard";
 const serviceData = [
   {
-    id: 1,
-    image: ImageProvider2.serviceImg,
-    servicePerson: ImageProvider.icon,
-    servicePersonName: "John Doe",
-    title: "Enhanced Features for a Better Experience",
-    rating: 5,
-    reviews: 10,
-    hourlyRate: 70,
-    location: "Bangladesh",
-    startingFrom: 360,
+    id: 4,
+    image: ImageProvider.course5,
+    icon: ImageProvider.icon3,
+    title: "Webflow for Designers: Zero to Hero",
+    instructor: "Sakib Hasan",
+    tag: "No-Code",
+    duration: "7h 10min",
+    lessons: "22 Lesson",
+    price: "325$",
+    oldPrice: "420$",
+    rating: "4.8",
   },
   {
-    id: 2,
-    image: ImageProvider2.serviceImg,
-    servicePerson: ImageProvider.icon,
-    servicePersonName: "Sarah Smith",
-    title: "Personalized Learning Paths",
-    rating: 4.8,
-    reviews: 25,
-    hourlyRate: 65,
-    location: "USA",
-    startingFrom: 420,
+    id: 5,
+    image: ImageProvider.course3,
+    icon: ImageProvider.icon,
+    title: "UX Writing Fundamentals for Designers",
+    instructor: "Tania Akter",
+    tag: "UX",
+    duration: "4h 30min",
+    lessons: "15 Lesson",
+    price: "149$",
+    oldPrice: "249$",
+    rating: "4.6",
   },
   {
-    id: 3,
-    image: ImageProvider2.serviceImg,
-    servicePerson: ImageProvider.icon,
-    servicePersonName: "Michael Scott",
-    title: "Collaborative Learning Spaces",
-    rating: 5,
-    reviews: 18,
-    hourlyRate: 80,
-    location: "UK",
-    startingFrom: 500,
+    id: 6,
+    image: ImageProvider.course,
+    icon: ImageProvider.icon1,
+    title: "Build Landing Pages That Convert",
+    instructor: "Arman Hossain",
+    tag: "Marketing",
+    duration: "3h 45min",
+    lessons: "12 Lesson",
+    price: "199$",
+    oldPrice: "299$",
+    rating: "4.9",
   },
 ];
 
 const EnrolledCoures = () => {
   return (
     <div className="p-5">
-      <Title level="title32" className="text-theme-primary !font-bold">
-        My Profile
-      </Title>
-      <div className="mt-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         <div className="bg-[#FF4667] p-4 rounded-xl text-center">
           <p className="text-white font-semibold">Enrolled course:03</p>
         </div>
