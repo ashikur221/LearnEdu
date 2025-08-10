@@ -1,18 +1,27 @@
 import React, { useState } from "react";
-import { useForm } from "react-hook-form";
-import Title from "@/common/Title";
 import { AiOutlinePlus } from "react-icons/ai";
 import { MdDelete } from "react-icons/md";
+import { CirclePlus, Pencil } from "lucide-react";
 import CommonButton from "@/common/CommonButton";
-import { CirclePlus } from "lucide-react";
+import Title from "@/common/Title";
+import { Quiz } from "@/assets/icon";
+import { Link } from "react-router-dom";
 
 const InstitutionAddCourse1 = () => {
-  const { register, handleSubmit } = useForm();
   const [video, setVideo] = useState("");
+  const [chapters, setChapters] = useState([]);
+  const [currentModules, setCurrentModules] = useState([]);
+  const [currentQuizzes, setCurrentQuizzes] = useState([]);
+  const [chapterTitle, setChapterTitle] = useState("");
+  const [moduleName, setModuleName] = useState("");
+  const [quizData, setQuizData] = useState({
+    question: "",
+    option1: "",
+    option2: "",
+    option3: "",
+    option4: "",
+  });
 
-  const onSubmit = (data) => {
-    console.log("Form Data:", data);
-  };
   const handleVideoUpload = () => {
     document.getElementById("video_input").click();
   };
@@ -25,6 +34,95 @@ const InstitutionAddCourse1 = () => {
     }
   };
 
+  const handleAddQuiz = () => {
+    if (!quizData.question) return;
+
+    const quiz = {
+      id: Date.now(),
+      question: quizData.question,
+      option1: quizData.option1,
+      option2: quizData.option2,
+      option3: quizData.option3,
+      option4: quizData.option4,
+    };
+
+    setCurrentQuizzes([...currentQuizzes, quiz]);
+
+    // Reset quiz form
+    setQuizData({
+      question: "",
+      option1: "",
+      option2: "",
+      option3: "",
+      option4: "",
+    });
+  };
+
+  const handleAddModule = () => {
+    if (!moduleName || !video) return;
+
+    const module = {
+      id: Date.now(),
+      name: moduleName,
+      video: video,
+      quizzes: [...currentQuizzes],
+    };
+
+    setCurrentModules([...currentModules, module]);
+
+    // Reset module form and quizzes
+    setVideo("");
+    setModuleName("");
+    setCurrentQuizzes([]);
+    setQuizData({
+      question: "",
+      option1: "",
+      option2: "",
+      option3: "",
+      option4: "",
+    });
+  };
+
+  const handleAddChapter = () => {
+    if (!chapterTitle || currentModules.length === 0) return;
+
+    const chapter = {
+      id: Date.now(),
+      title: chapterTitle,
+      modules: [...currentModules],
+    };
+
+    setChapters([...chapters, chapter]);
+
+    // Reset everything
+    setChapterTitle("");
+    setVideo("");
+    setModuleName("");
+    setCurrentModules([]);
+    setCurrentQuizzes([]);
+    setQuizData({
+      question: "",
+      option1: "",
+      option2: "",
+      option3: "",
+      option4: "",
+    });
+  };
+
+  const removeQuiz = (quizId) => {
+    setCurrentQuizzes(currentQuizzes.filter((quiz) => quiz.id !== quizId));
+  };
+
+  const removeModule = (moduleId) => {
+    setCurrentModules(
+      currentModules.filter((module) => module.id !== moduleId)
+    );
+  };
+
+  const removeChapter = (chapterId) => {
+    setChapters(chapters.filter((chapter) => chapter.id !== chapterId));
+  };
+
   return (
     <div className="p-5">
       <Title
@@ -33,22 +131,56 @@ const InstitutionAddCourse1 = () => {
       >
         Add Chapter
       </Title>
-      {/* chapter title */}
-      <form>
-        <div>
-          <label className="block text-theme-primary font-semibold mt-4 mb-2">
-            Chapter Title
-          </label>
-          <input
-            {...register("title", { required: "Title is required" })}
-            type="text"
-            placeholder="Enter your chapter name..."
-            className="w-full border rounded-xl py-3 px-4"
-          />
-        </div>
-      </form>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      {/* Chapter Title Input */}
+      <div>
+        <label className="block text-theme-primary font-semibold mt-4 mb-2">
+          Chapter Title
+        </label>
+        <input
+          type="text"
+          value={chapterTitle}
+          onChange={(e) => setChapterTitle(e.target.value)}
+          placeholder="Enter your chapter name..."
+          className="w-full border rounded-xl py-3 px-4"
+        />
+      </div>
+
+      {/* Display Current Modules */}
+      {currentModules.map((module) => (
+        <div
+          key={module.id}
+          className="my-4 px-4 py-2 border rounded-lg bg-blue-50"
+        >
+          <div className="flex justify-between items-center mb-2">
+            <div className="flex items-center gap-4">
+              <video
+                src={module.video}
+                controls
+                className="w-40 h-24 object-cover rounded mb-2"
+              />
+              <div>
+                <h4 className="font-semibold text-theme-primary">
+                  {module.name}
+                </h4>
+                <p className="font-semibold text-theme-primary flex items-center gap-2 mt-2">
+                  <Quiz /> 2 Quizs
+                </p>
+              </div>
+            </div>
+            <div className="flex gap-2">
+              <Pencil size={20} />
+              <MdDelete
+                size={20}
+                className="hover:text-red-600 cursor-pointer"
+                onClick={() => removeModule(module.id)}
+              />
+            </div>
+          </div>
+        </div>
+      ))}
+
+      <div className="space-y-4">
         <h2 className="font-bold text-theme-primary border-b py-4 text-xl">
           Add Module
         </h2>
@@ -59,8 +191,9 @@ const InstitutionAddCourse1 = () => {
             Module Name
           </label>
           <input
-            {...register("module", { required: "Module is required" })}
             type="text"
+            value={moduleName}
+            onChange={(e) => setModuleName(e.target.value)}
             placeholder="Enter your module name..."
             className="w-full border rounded-xl py-3 px-4"
           />
@@ -76,7 +209,6 @@ const InstitutionAddCourse1 = () => {
             accept="video/*"
             id="video_input"
             className="hidden"
-            {...register("video", { required: "Video is required" })}
             onChange={handleVideoChange}
           />
 
@@ -104,19 +236,44 @@ const InstitutionAddCourse1 = () => {
             </div>
           )}
         </div>
-      </form>
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      </div>
+
+      {/* Display Current Quizzes */}
+      {currentQuizzes.map((quiz) => (
+        <div key={quiz.id} className="my-3 p-3 border rounded-lg bg-yellow-50">
+          <div className="flex justify-between items-center">
+            <div>
+              <p className="font-semibold text-theme-primary">
+                Q: {quiz.question}
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <Pencil size={20} />
+              <MdDelete
+                size={20}
+                className="hover:text-red-600 cursor-pointer"
+                onClick={() => removeQuiz(quiz.id)}
+              />
+            </div>
+          </div>
+        </div>
+      ))}
+
+      <div className="space-y-4">
         <h2 className="font-bold text-theme-primary border-b py-3 text-lg">
           Add Quiz
         </h2>
         {/* Question Name */}
         <div>
-          <label className="block text-theme-primary font-meduium mb-2">
+          <label className="block text-theme-primary font-medium mb-2">
             Question Name
           </label>
           <input
-            {...register("name", { required: "Name is required" })}
             type="text"
+            value={quizData.question}
+            onChange={(e) =>
+              setQuizData({ ...quizData, question: e.target.value })
+            }
             placeholder="Enter your question name..."
             className="w-full border rounded-xl py-3 px-4"
           />
@@ -128,8 +285,12 @@ const InstitutionAddCourse1 = () => {
             </label>
             <input
               type="text"
-              placeholder="Enter your opton1"
-              className="w-full border border-gray-300 rounded-xl py-3 px-4 text-gray-700 focus:outline-none focus:ring-2 focus:ring-theme-primary"
+              value={quizData.option1}
+              onChange={(e) =>
+                setQuizData({ ...quizData, option1: e.target.value })
+              }
+              placeholder="Enter your option1"
+              className="w-full border border-gray-300 rounded-xl py-3 px-4 text-gray-700"
             />
           </div>
           <div>
@@ -138,8 +299,12 @@ const InstitutionAddCourse1 = () => {
             </label>
             <input
               type="text"
-              placeholder="Enter your opton2"
-              className="w-full border border-gray-300 rounded-xl py-3 px-4 text-gray-700 focus:outline-none focus:ring-2 focus:ring-theme-primary"
+              value={quizData.option2}
+              onChange={(e) =>
+                setQuizData({ ...quizData, option2: e.target.value })
+              }
+              placeholder="Enter your option2"
+              className="w-full border border-gray-300 rounded-xl py-3 px-4 text-gray-700"
             />
           </div>
           <div>
@@ -148,8 +313,12 @@ const InstitutionAddCourse1 = () => {
             </label>
             <input
               type="text"
-              placeholder="Enter your opton3"
-              className="w-full border border-gray-300 rounded-xl py-3 px-4 text-gray-700 focus:outline-none focus:ring-2 focus:ring-theme-primary"
+              value={quizData.option3}
+              onChange={(e) =>
+                setQuizData({ ...quizData, option3: e.target.value })
+              }
+              placeholder="Enter your option3"
+              className="w-full border border-gray-300 rounded-xl py-3 px-4 text-gray-700"
             />
           </div>
           <div>
@@ -158,28 +327,92 @@ const InstitutionAddCourse1 = () => {
             </label>
             <input
               type="text"
-              placeholder="Enter your opton4"
-              className="w-full border border-gray-300 rounded-xl py-3 px-4 text-gray-700 focus:outline-none focus:ring-2 focus:ring-theme-primary"
+              value={quizData.option4}
+              onChange={(e) =>
+                setQuizData({ ...quizData, option4: e.target.value })
+              }
+              placeholder="Enter your option4"
+              className="w-full border border-gray-300 rounded-xl py-3 px-4 text-gray-700"
             />
           </div>
         </div>
         <div className="flex justify-end my-4">
-          <CommonButton className="flex items-center gap-2">
+          <CommonButton
+            onClick={handleAddQuiz}
+            className="flex items-center gap-2"
+          >
             <CirclePlus />
             Add Quiz
           </CommonButton>
         </div>
-      </form>
+      </div>
+
       <div className="border-b-2 pb-4">
-        <CommonButton className="flex items-center gap-2">
+        <CommonButton
+          onClick={handleAddModule}
+          className="flex items-center gap-2"
+        >
           <CirclePlus />
           Add Module
         </CommonButton>
       </div>
-      <CommonButton className="w-full my-6 flex items-center justify-center gap-2 !text-center">
+
+      <CommonButton
+        onClick={handleAddChapter}
+        className="w-full my-6 flex items-center justify-center gap-2 !text-center"
+      >
         <CirclePlus />
         Add Chapter
       </CommonButton>
+      <h2 className="font-bold text-theme-primary border-b py-3 text-lg">
+        All Chapters
+      </h2>
+      {/* Display Added Chapters */}
+      {chapters.map((chapter) => (
+        <div key={chapter.id} className="my-6 p-4 border rounded-lg bg-gray-50">
+          <div className="flex justify-between items-center mb-3">
+            <h3 className="text-lg font-bold text-">{chapter.title}</h3>
+            <MdDelete
+              size={22}
+              className="hover:text-red-600 cursor-pointer"
+              onClick={() => removeChapter(chapter.id)}
+            />
+          </div>
+          {chapter.modules.map((module) => (
+            <div
+              key={module.id}
+              className="ml-4 mb-3 p-3 border rounded bg-white"
+            >
+              <div className="flex flex-col lg:flex-row justify-between items-center">
+                <div className="flex gap-2 items-center">
+                  <video
+                    src={module.video}
+                    controls
+                    className="w-32 h-20 object-cover rounded mb-2"
+                  />
+                  <h4 className="font-semibold text-theme-primary mb-2">
+                    {module.name}
+                  </h4>
+                </div>
+                <Link to="/institution-dashboard/add-course/module-details">
+                  <button className="px-4 py-2 text-sm rounded-full bg-theme-primary hover:bg-theme-secondary transform transition-all duration-300 ease-in-out text-white cursor-pointer">
+                    View Details
+                  </button>
+                </Link>
+              </div>
+
+              {module.quizzes.map((quiz) => (
+                <div
+                  key={quiz.id}
+                  className=" p-2 bg-gray-100 rounded text-sm mb-1"
+                >
+                  <strong>Q:</strong> {quiz.question}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      ))}
     </div>
   );
 };

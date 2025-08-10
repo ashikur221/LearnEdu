@@ -70,6 +70,7 @@ import FreelancerProfile1 from "@/pages/service/FreelancerProfile1";
 import MyServices from "@/components/studentDashboardComponent/MyServices";
 import AllQuiz from "@/pages/StudentDashboard/openCourseDetails/AllQuiz";
 import QuizResult from "@/pages/StudentDashboard/openCourseDetails/QuizResult";
+import ModuleDetails from "@/components/institutionDashboardComponents/ModuleDetails";
 
 const router = createBrowserRouter([
   // home routes
@@ -343,6 +344,10 @@ const router = createBrowserRouter([
           {
             path: "add-chapter",
             element: <InstitutionAddCourse1 />,
+          },
+          {
+            path: "module-details",
+            element: <ModuleDetails />,
           },
         ],
       },
