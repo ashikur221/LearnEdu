@@ -1339,3 +1339,96 @@ export const Exprience = (props) => {
     </svg>
   );
 };
+
+export const Correct = (props) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="21"
+      height="20"
+      viewBox="0 0 21 20"
+      fill="none"
+      {...props}
+    >
+      <path
+        d="M14.668 2.78184C13.4422 2.0728 12.0191 1.66699 10.5013 1.66699C5.89893 1.66699 2.16797 5.39795 2.16797 10.0003C2.16797 14.6027 5.89893 18.3337 10.5013 18.3337C15.1036 18.3337 18.8346 14.6027 18.8346 10.0003C18.8346 9.42958 18.7772 8.87216 18.668 8.33366"
+        stroke="#00C566"
+        stroke-width="1.25"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M7.16797 10.417C7.16797 10.417 8.83464 10.8337 10.0846 13.3337C10.0846 13.3337 14.717 5.69477 18.8346 4.16699"
+        stroke="#00C566"
+        stroke-width="1.25"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+};
+export const InCorrect = (props) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="25"
+      height="24"
+      viewBox="0 0 25 24"
+      fill="none"
+      {...props}
+    >
+      <path
+        d="M22.5 12C22.5 6.47715 18.0228 2 12.5 2C6.97715 2 2.5 6.47715 2.5 12C2.5 17.5228 6.97715 22 12.5 22C18.0228 22 22.5 17.5228 22.5 12Z"
+        stroke="#E53935"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M15.4994 15L9.5 9M9.50064 15L15.5 9"
+        stroke="#E53935"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+};
+export const Total = (props) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      {...props}
+    >
+      <path
+        d="M11.9922 14.5H12.0012"
+        stroke="#1F2934"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M10 8C10 6.89543 10.8954 6 12 6C13.1046 6 14 6.89543 14 8C14 8.39815 13.8837 8.76913 13.6831 9.08079C13.0854 10.0097 12 10.8954 12 12"
+        stroke="#1F2934"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+      <path
+        d="M15.3689 16.4879C15.4201 16.1804 15.6137 15.9174 15.8811 15.7573C18.0454 14.4615 19.5 12.3813 19.5 9.62069C19.5 5.4119 16.1421 2 12 2C7.85786 2 4.5 5.4119 4.5 9.62069C4.5 12.381 5.86649 14.461 8.01956 15.7568C8.28663 15.9175 8.48026 16.1804 8.53151 16.4879L8.81093 18.1644C8.89129 18.6466 9.30848 19 9.79732 19H14.1031C14.5919 19 15.0091 18.6466 15.0895 18.1644L15.3689 16.4879Z"
+        stroke="#1F2934"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M14 19V21C14 21.5523 13.5523 22 13 22H11C10.4477 22 10 21.5523 10 21V19"
+        stroke="#1F2934"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+};

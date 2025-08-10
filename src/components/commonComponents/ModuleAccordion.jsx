@@ -2,6 +2,7 @@ import { Video, Clock } from "lucide-react";
 import React, { useState } from "react";
 import { FaChevronDown } from "react-icons/fa6";
 import { MdQuiz } from "react-icons/md";
+import { Link } from "react-router-dom";
 
 const ModuleAccordion = ({ module, activeLessonId, onSelectLesson }) => {
   const [isAccordingOpen, setIsAccordingOpen] = useState(0);
@@ -56,9 +57,12 @@ const ModuleAccordion = ({ module, activeLessonId, onSelectLesson }) => {
                   <div className="flex items-center gap-1">
                     <Clock size={14} /> {lesson.duration}
                   </div>
-                  <div className="flex items-center gap-1">
+                  <Link
+                    to={`/student-dashboard/all-quiz/2`}
+                    className="flex items-center gap-1 hover:underline"
+                  >
                     <MdQuiz size={14} /> {lesson.quizCount} Quiz
-                  </div>
+                  </Link>
                 </div>
               </div>
             ))}

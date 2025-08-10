@@ -3,7 +3,7 @@ import video1 from "../../../assets/images/video1.mp4";
 const courseModules = [
   {
     id: 1,
-    title: "Module 1: Introduction",
+    title: "Chapter 1: Introduction",
     lessons: [
       {
         id: 1,
@@ -23,7 +23,7 @@ const courseModules = [
   },
   {
     id: 2,
-    title: "Module 2: Deep Dive",
+    title: "Chapter 2: Deep Dive",
     lessons: [
       {
         id: 3,

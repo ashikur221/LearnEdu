@@ -68,6 +68,8 @@ import SelectYourRole from "@/pages/authPages/SelectYourRole";
 import Instructor from "@/pages/Instructor/Instructor";
 import FreelancerProfile1 from "@/pages/service/FreelancerProfile1";
 import MyServices from "@/components/studentDashboardComponent/MyServices";
+import AllQuiz from "@/pages/StudentDashboard/openCourseDetails/AllQuiz";
+import QuizResult from "@/pages/StudentDashboard/openCourseDetails/QuizResult";
 
 const router = createBrowserRouter([
   // home routes
@@ -157,6 +159,14 @@ const router = createBrowserRouter([
       {
         path: "open-course-details/:id",
         element: <OpenCourseDetails />,
+      },
+      {
+        path: "all-quiz/:id",
+        element: <AllQuiz />,
+      },
+      {
+        path: "quiz-result/:id",
+        element: <QuizResult />,
       },
       {
         path: "certificates",
