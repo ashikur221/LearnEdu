@@ -5,6 +5,7 @@ import { ImageProvider2 } from "@/lib/ImageProvider2";
 import React from "react";
 import CourseCard from "../studentDashboardComponent/CourseCard";
 import StarRating from "@/common/StartRating";
+import { Link } from "react-router-dom";
 const serviceData = [
   {
     id: 1,
@@ -106,7 +107,8 @@ const InstitutionMainDashboard = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 my-4">
         {serviceData.map((service) => (
-          <div
+          <Link
+            to={"/course-details"}
             key={service.id}
             className="border-2 rounded-lg p-5 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:shadow-lg transform transition-all duration-500 ease-in-out cursor-pointer"
           >
@@ -155,7 +157,7 @@ const InstitutionMainDashboard = () => {
                 <StarRating rating={service.rating} />
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>

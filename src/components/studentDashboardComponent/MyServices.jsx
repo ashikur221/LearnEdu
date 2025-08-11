@@ -1,10 +1,11 @@
 import { ImageProvider2 } from "@/lib/ImageProvider2";
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 const orders = [
   { id: 1, title: "UX/UI Design", price: "$300", status: "Pending (02)" },
-  { id: 2, title: "UX/UI Design", price: "$300", status: "Delivered (06)" },
-  { id: 3, title: "UX/UI Design", price: "$300", status: "Pending (04)" },
-  { id: 4, title: "UX/UI Design", price: "$300", status: "Cancel (02)" },
+  { id: 2, title: "Web Development", price: "$300", status: "Delivered (06)" },
+  { id: 3, title: "App Development", price: "$300", status: "Pending (04)" },
+  { id: 4, title: "Video Editing", price: "$300", status: "Cancel (02)" },
 ];
 
 const tabs = ["All (04)", "Pending (02)", "Delivered (06)", "Cancel (02)"];
@@ -38,7 +39,8 @@ const MyServices = () => {
       {/* Orders List */}
       <div className="space-y-4">
         {filteredOrders.map((order) => (
-          <div
+          <Link
+            to={"/service-details"}
             key={order.id}
             className="flex flex-col md:flex-row gap-4 md:items-center justify-between p-4 border rounded-lg shadow-sm"
           >
@@ -69,7 +71,7 @@ const MyServices = () => {
                 Deliver
               </button>
             )}
-          </div>
+          </Link>
         ))}
       </div>
     </div>

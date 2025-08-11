@@ -91,7 +91,7 @@ const InstructorDasboard = () => {
   return (
     <div className="p-5">
       <Title level="title32" className="!font-bold text-theme-primary">
-        Course
+        My Courses
       </Title>
       <div className="mt-4 flex flex-col md:flex-row gap-4 max-w-4xl">
         <div className="flex flex-1 items-center gap-4 bg-[#FFF8F9] p-6 rounded-lg border">
@@ -117,7 +117,7 @@ const InstructorDasboard = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 my-4">
         {serviceData.map((service) => (
           <Link
-            to={`/student-dashboard/open-course-details/${service.id}`}
+            to={"/course-details"}
             key={service.id}
             className="border-2 rounded-lg p-5 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:shadow-lg transform transition-all duration-500 ease-in-out cursor-pointer"
           >
