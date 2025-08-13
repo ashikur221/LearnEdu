@@ -99,7 +99,7 @@ const InstructorBestCourse = () => {
                 <div className="border-2 rounded-lg min-h-[560px] p-5 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:shadow-lg transform transition-all duration-500 ease-in-out cursor-pointer">
                   <div className="overflow-hidden">
                     <img
-                      className="w-full h-[320px] rounded-lg hover:scale-105 transition duration-500 ease-in-out"
+                      className="w-full h-[240px] md:h-[320px] rounded-lg hover:scale-105 transition duration-500 ease-in-out"
                       src={course.image}
                       alt="course"
                     />
