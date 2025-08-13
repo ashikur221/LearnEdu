@@ -106,6 +106,7 @@ const OurFeature = () => {
   return (
     <div className="bg-gray-50">
       <div className="section-pasding-x py-8 md:py-12">
+        {/* Button */}
         <div className="flex items-center justify-center">
           <button className="group flex items-center gap-2 pl-1 pr-3 py-1 text-sm font-medium border border-theme-primary text-theme-secondary hover:bg-theme-secondary hover:text-white hover:border-theme-secondary rounded-full transition-all duration-300 cursor-pointer overflow-hidden">
             <span className="relative flex items-center gap-2">
@@ -121,33 +122,29 @@ const OurFeature = () => {
           </button>
         </div>
 
+        {/* Title */}
         <Title level="title48" className="mt-2 text-center">
           Enhanced Features for a Better Experience
         </Title>
 
+        {/* Description */}
         <p className="text-gray mt-1 w-full md:w-[70%] mx-auto text-center">
-          Our platform is designed with user convenience in mind. From advanced
-          progress tracking and interactive quizzes to real-time feedback and
-          certificate generation, we’ve added features that make learning more
-          engaging and effective. Whether you're a learner, instructor, or
-          institution, these enhancements ensure a smooth, rewarding experience
-          for everyone.
+          Our platform is designed with user convenience in mind...
         </p>
 
+        {/* Feature Grid */}
         <div className="py-12">
           <div className="section-padding-x">
-            {/* Grid Container */}
-            <div className="grid grid-cols-3 grid-rows-3 gap-6 lg:gap-16 h-[900px]">
-              {/* Feature Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-16 relative">
               {features.map((feature) => (
                 <div
                   onClick={() => handleCardClick(feature)}
                   key={feature.id}
-                  className={`group ${feature.position} bg-white rounded-2xl p-6 shadow-lg border border-theme-secondary
-               transition-all duration-300 ease-in-out cursor-pointer
-               hover:scale-105 hover:shadow-2xl hover:-translate-y-2
-               ${feature.hoverColor} hover:border-white/20
-               flex flex-col justify-center`}
+                  className={`group bg-white rounded-2xl p-6 shadow-lg border border-theme-secondary
+                transition-all duration-300 ease-in-out cursor-pointer
+                hover:scale-105 hover:shadow-2xl hover:-translate-y-2
+                ${feature.hoverColor} hover:border-white/20
+                flex flex-col justify-center`}
                 >
                   <div className="mb-4 transition-transform duration-300 group-hover:scale-110">
                     <img src={feature.icon} alt="" />
@@ -161,22 +158,21 @@ const OurFeature = () => {
                 </div>
               ))}
 
-              <div className="col-start-2 row-start-2 bg-white rounded-full shadow-xl border-4 border-theme-secondary flex items-center justify-center z-10 relative">
-                <div className="text-center">
-                  <img
-                    className="w-full"
-                    src={ImageProvider.navlogo}
-                    alt="logo"
-                  />
-                </div>
+              {/* Center Logo - Only for large screens */}
+              <div className="hidden lg:flex col-span-1 lg:col-start-2 lg:row-start-2 bg-white rounded-full shadow-xl border-4 border-theme-secondary items-center justify-center z-10 relative">
+                <img
+                  className="w-full max-w-[180px]"
+                  src={ImageProvider.navlogo}
+                  alt="logo"
+                />
               </div>
+
+              {/* AI Feature Card */}
               <div
                 onClick={() => handleCardClick(aiFeature)}
-                className="col-start-2 row-start-3 bg-theme-primary
-           rounded-2xl p-6 shadow-lg text-white
-           transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:-translate-y-2
-           hover:from-blue-700 hover:to-blue-900
-           flex flex-col justify-center cursor-pointer"
+                className="bg-theme-primary rounded-2xl p-6 shadow-lg text-white
+              transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:-translate-y-2
+              flex flex-col justify-center cursor-pointer"
               >
                 <div className="mb-4">
                   <img src={aiFeature.icon} alt="AI-powered exam simulation" />
@@ -187,46 +183,11 @@ const OurFeature = () => {
                 </p>
               </div>
             </div>
-
-            {/* Connection Lines - Optional decorative elements */}
-            <div className="absolute inset-0 pointer-events-none">
-              <svg className="w-full h-full" viewBox="0 0 800 600">
-                <defs>
-                  <linearGradient
-                    id="lineGradient"
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="0%"
-                  >
-                    <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.2" />
-                    <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.2" />
-                  </linearGradient>
-                </defs>
-                {/* Decorative connecting lines */}
-                <path
-                  d="M200 150 Q400 200 600 150"
-                  stroke="url(#lineGradient)"
-                  strokeWidth="2"
-                  fill="none"
-                />
-                <path
-                  d="M150 300 Q400 250 650 300"
-                  stroke="url(#lineGradient)"
-                  strokeWidth="2"
-                  fill="none"
-                />
-                <path
-                  d="M200 450 Q400 400 600 450"
-                  stroke="url(#lineGradient)"
-                  strokeWidth="2"
-                  fill="none"
-                />
-              </svg>
-            </div>
           </div>
         </div>
       </div>
+
+      {/* Modal */}
       <FeatureModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}

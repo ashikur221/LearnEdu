@@ -35,7 +35,7 @@ export default function CourseTabs({ courseData, data2 }) {
   };
   return (
     <div className="  ">
-      <div className="flex space-x-2 md:space-x-4 mb-4 md:mb-6 border border-black max-w-fit rounded-full p-1 overflow-x-auto no-scrollbar">
+      <div className="flex space-x-1 md:space-x-2 lg:space-x-4 mb-4 md:mb-6 border border-black min-w-fit rounded-full p-1 overflow-x-auto no-scrollbar">
         {tabs.map((tab) => (
           <button
             key={tab}

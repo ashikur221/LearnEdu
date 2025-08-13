@@ -383,7 +383,7 @@ const AddCourse2 = () => {
               key={module.id}
               className="ml-4 mb-3 p-3 border rounded bg-white"
             >
-              <div className="flex flex-col lg:flex-row justify-between items-center">
+              <div className="flex flex-col md:flex-row justify-between md:items-center gap-1">
                 <div className="flex gap-2 items-center">
                   <video
                     src={module.video}
@@ -404,7 +404,7 @@ const AddCourse2 = () => {
               {module.quizzes.map((quiz) => (
                 <div
                   key={quiz.id}
-                  className=" p-2 bg-gray-100 rounded text-sm mb-1"
+                  className="p-2 bg-gray-100 rounded text-sm my-2"
                 >
                   <strong>Q:</strong> {quiz.question}
                 </div>

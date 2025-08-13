@@ -24,7 +24,7 @@ const CourseVideoPlayer = ({ url, showThumbnail, thumbnail }) => {
 
   return (
     <div className="w-full rounded-2xl overflow-hidden">
-      <div className="min-h-[300px] lg:min-h-[400px] xl:h-[500px]">
+      <div className="min-h-[200px] lg:min-h-[350px] xl:h-[500px]">
         {showThumbnail ? (
           <img
             src={thumbnail}
@@ -42,7 +42,7 @@ const CourseVideoPlayer = ({ url, showThumbnail, thumbnail }) => {
 
       {!showThumbnail && (
         <>
-          <ul className="flex items-center gap-5 mt-4 border-b border-gray-200 dark:border-gray-700">
+          <ul className="flex items-center lg:gap-5 mt-4 border-b border-gray-200 dark:border-gray-700">
             {Object.keys(tabContent).map((tabKey) => (
               <li
                 key={tabKey}
@@ -50,7 +50,7 @@ const CourseVideoPlayer = ({ url, showThumbnail, thumbnail }) => {
                   activeTab === tabKey
                     ? "!border-theme-secondary !text-theme-secondary"
                     : ""
-                } px-6 py-2 text-lg font-medium border-b-2 dark:text-[#abc2d3] text-[#424242] transition duration-300 border-transparent cursor-pointer`}
+                } px-4 lg:px-6 py-2 text-lg font-medium border-b-2 dark:text-[#abc2d3] text-[#424242] transition duration-300 border-transparent cursor-pointer`}
                 onClick={() => setActiveTab(tabKey)}
               >
                 {tabContent[tabKey].title}
@@ -59,7 +59,7 @@ const CourseVideoPlayer = ({ url, showThumbnail, thumbnail }) => {
           </ul>
 
           {/* Tab Content */}
-          <div className="p-4 bg-white dark:bg-gray-800">
+          <div className="p-3 lg:p-4 bg-white dark:bg-gray-800">
             <p className="text-gray-700 dark:text-gray-300">
               {tabContent[activeTab].content}
             </p>

@@ -24,7 +24,7 @@ const OpenCourseDetails = () => {
           onSelectLesson={handleSelectVideo}
         />
       </div>
-      <div className="w-full lg:w-3/4 mt-18">
+      <div className="w-full lg:w-3/4 xl:mt-18">
         <CourseVideoPlayer
           url={selectedVideo}
           showThumbnail={!selectedVideo}
