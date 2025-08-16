@@ -38,7 +38,7 @@ const Newsletter = () => {
   };
 
   return (
-    <div className="rounded-xl relative bg-theme-primary lg:mx-auto my-8 w-full bg-cover bg-center bg-no-repeat min-h-[400px] sm:min-h-[500px] flex items-center">
+    <div className="rounded-xl relative bg-theme-primary lg:mx-auto my-2 lg:my-8 w-full bg-cover bg-center bg-no-repeat min-h-[400px] sm:min-h-[500px] flex items-center">
       <div className="w-full rounded-xl">
         <form
           onSubmit={handleSubmit(onSubmit)}

@@ -140,7 +140,7 @@ const OurFeature = () => {
                 <div
                   onClick={() => handleCardClick(feature)}
                   key={feature.id}
-                  className={`group bg-white rounded-2xl p-6 shadow-lg border border-theme-secondary
+                  className={`group bg-white rounded-2xl p-4   lg:p-6 shadow-lg border border-theme-secondary
                 transition-all duration-300 ease-in-out cursor-pointer
                 hover:scale-105 hover:shadow-2xl hover:-translate-y-2
                 ${feature.hoverColor} hover:border-white/20
@@ -170,7 +170,7 @@ const OurFeature = () => {
               {/* AI Feature Card */}
               <div
                 onClick={() => handleCardClick(aiFeature)}
-                className="bg-theme-primary rounded-2xl p-6 shadow-lg text-white
+                className="bg-theme-primary rounded-2xl p-4 lg:p-6 shadow-lg text-white
               transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:-translate-y-2
               flex flex-col justify-center cursor-pointer"
               >

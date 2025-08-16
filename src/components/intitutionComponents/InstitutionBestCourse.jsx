@@ -119,49 +119,60 @@ const InstitutionBestCourse = () => {
       </Title>
       <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {courses.map((course) => (
-          <Link to={`/course-details`}>
-            <div className="border-2 rounded-lg min-h-[560px] p-5 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:shadow-lg transform transition-all duration-500 ease-in-out cursor-pointer">
-              <div className="overflow-hidden">
+          <Link to={`/course-details`} className="block">
+            <div className="border-2 rounded-lg min-h-[370px] sm:min-h-[460px] md:min-h-[510px] p-4 sm:p-5 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:shadow-lg transform transition-all duration-500 ease-in-out cursor-pointer">
+              {/* Image */}
+              <div className="overflow-hidden rounded-lg">
                 <img
-                  className="w-full h-[320px] rounded-lg hover:scale-105 transition duration-500 ease-in-out"
+                  className="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover rounded-lg hover:scale-105 transition duration-500 ease-in-out"
                   src={course.image}
                   alt="course"
                 />
               </div>
 
+              {/* Instructor + Tag */}
               <div className="flex items-center justify-between py-3">
-                <div className="flex items-center gap-3">
-                  <img className="w-8 h-8" src={course.icon} alt="icon" />
-                  <p>{course.instructor}</p>
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <img
+                    className="w-7 h-7 sm:w-8 sm:h-8"
+                    src={course.icon}
+                    alt="icon"
+                  />
+                  <p className="text-sm sm:text-base">{course.instructor}</p>
                 </div>
-                <p className="py-2 px-4 rounded-full bg-[#BDC8FF33] text-theme-primary">
+                <p className="py-1 px-3 sm:py-2 sm:px-4 rounded-full bg-[#BDC8FF33] text-theme-primary text-xs sm:text-sm">
                   {course.tag}
                 </p>
               </div>
 
-              <p className="md:text-lg text-theme-secondary">{course.title}</p>
+              {/* Title */}
+              <p className="text-base sm:text-lg md:text-xl font-medium text-theme-secondary line-clamp-2">
+                {course.title}
+              </p>
 
-              <div className="flex items-center justify-between py-3">
+              {/* Duration + Lessons */}
+              <div className="flex items-center justify-between py-3 text-xs sm:text-sm md:text-base">
                 <div className="flex items-center gap-2">
-                  <Clock />
+                  <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
                   <p className="text-gray">{course.duration}</p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Book />
+                  <Book className="w-4 h-4 sm:w-5 sm:h-5" />
                   <p className="text-gray">{course.lessons}</p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between">
+              {/* Price + Rating */}
+              <div className="flex items-center justify-between mt-1">
                 <div className="flex items-center gap-2">
-                  <p className="text-[#18C357] md:text-2xl font-medium">
+                  <p className="text-[#18C357] text-lg sm:text-xl md:text-2xl font-medium">
                     {course.price}
                   </p>
-                  <p className="text-theme-secondary text-sm line-through font-medium">
+                  <p className="text-theme-secondary text-xs sm:text-sm line-through font-medium">
                     {course.oldPrice}
                   </p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 text-sm sm:text-base">
                   <p>{course.rating}</p>
                   <StarRating rating={course.rating} />
                 </div>

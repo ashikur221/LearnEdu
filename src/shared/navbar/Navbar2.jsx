@@ -6,7 +6,7 @@ import { IoMdArrowDropdown } from "react-icons/io";
 import { Language, Love, Man } from "@/assets/icon";
 import { ImageProvider } from "@/lib/ImageProvider";
 import { FiMenu, FiX } from "react-icons/fi";
-import { MoveUpRight } from "lucide-react";
+import { MoveUpRight, Shield } from "lucide-react";
 
 const Navbar2 = () => {
   const navItems = [
@@ -156,12 +156,6 @@ const Navbar2 = () => {
 
             {/* Right: Icons */}
             <div className="flex items-center gap-4">
-              <div>
-                <div className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
-                  <Love className="w-6 h-6 text-theme-secondary group-hover:text-white" />
-                </div>
-              </div>
-
               <div className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
                 <Man className="w-6 h-6 text-theme-secondary group-hover:text-white" />
               </div>
@@ -169,6 +163,20 @@ const Navbar2 = () => {
               <div className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
                 <Language className="w-6 h-6 text-theme-secondary group-hover:text-white" />
               </div>
+              <Link
+                to={"/certificate-verification"}
+                className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer"
+              >
+                <Shield className="w-6 h-6 text-theme-secondary group-hover:text-white" />
+              </Link>
+              {/* <Link
+                className="hidden xl:block"
+                to={"/certificate-verification"}
+              >
+                <h1 className="border py-2 px-3 rounded-full text-white border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
+                  Certificate Verification
+                </h1>
+              </Link> */}
             </div>
           </div>
         </div>
@@ -239,6 +247,11 @@ const Navbar2 = () => {
             </li>
           ))}
         </ul>
+        <Link onClick={closeMobileMenu} to={"/certificate-verification"}>
+          <h1 className="xl:border py-2 xl:px-3 rounded-full text-white xl:border-theme-secondary hover:text-theme-secondary transition-colors duration-300 cursor-pointer">
+            Certificate Verification
+          </h1>
+        </Link>
         <div className="flex gap-3 w-fit mt-2">
           <Link
             to="/signin"

@@ -153,17 +153,17 @@ const AddCourse2 = () => {
           className="my-4 px-4 py-2 border rounded-lg bg-blue-50"
         >
           <div className="flex justify-between items-center mb-2">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 lg:gap-4">
               <video
                 src={module.video}
                 controls
-                className="w-40 h-24 object-cover rounded mb-2"
+                className="w-26 lg:w-40 h-24 object-cover rounded mb-2"
               />
               <div>
-                <h4 className="font-semibold text-theme-primary">
+                <h4 className="font-semibold text-theme-primary text-sm md:text-base">
                   {module.name}
                 </h4>
-                <p className="font-semibold text-theme-primary flex items-center gap-2 mt-2">
+                <p className="font-semibold text-theme-primary flex items-center gap-2 mt-2 text-sm">
                   <Quiz /> 2 Quizs
                 </p>
               </div>

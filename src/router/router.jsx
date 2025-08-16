@@ -71,6 +71,7 @@ import MyServices from "@/components/studentDashboardComponent/MyServices";
 import AllQuiz from "@/pages/StudentDashboard/openCourseDetails/AllQuiz";
 import QuizResult from "@/pages/StudentDashboard/openCourseDetails/QuizResult";
 import ModuleDetails from "@/components/institutionDashboardComponents/ModuleDetails";
+import VerifyCertificate from "@/pages/verify-certificate/VerifyCertificate";
 
 const router = createBrowserRouter([
   // home routes
@@ -137,6 +138,10 @@ const router = createBrowserRouter([
       {
         path: "/contact-us",
         element: <ContactPage />,
+      },
+      {
+        path: "/certificate-verification",
+        element: <VerifyCertificate />,
       },
     ],
   },

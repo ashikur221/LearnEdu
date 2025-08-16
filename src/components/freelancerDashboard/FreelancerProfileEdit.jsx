@@ -30,7 +30,7 @@ const FreelancerProfileEdit = () => {
   return (
     <div className="p-5">
       <div className="mb-6 flex items-center justify-between border-b pb-4">
-        <h2 className="text-xl md:text-2xl font-semibold text-[#1f1f1f] mb-6">
+        <h2 className="text-xl md:text-2xl font-semibold text-[#1f1f1f] lg:mb-6">
           Edit Profile
         </h2>
         <button

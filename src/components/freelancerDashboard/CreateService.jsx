@@ -74,7 +74,7 @@ const CreateService = () => {
 
         {/* Image Uploader */}
         <div className="mt-4 space-y-4">
-          <label className="block font-medium">Upload Image</label>
+          <label className="block font-medium">Upload Image & Video</label>
           <CommonImageUploader name="profileImage" setValue={setValue} />
         </div>
 

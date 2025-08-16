@@ -71,8 +71,12 @@ import course3 from "@/assets/images/course2.jpg";
 import course4 from "@/assets/images/course3.jpg";
 import course5 from "@/assets/images/course4.jpg";
 import course6 from "@/assets/images/course5.jpg";
+import verify from "@/assets/images/verify.jpg";
+import verify1 from "@/assets/images/verify.png";
 
 export const ImageProvider = {
+  verify,
+  verify1,
   course1,
   course2,
   course3,
