@@ -123,7 +123,7 @@ const InstructorDasboard = () => {
           >
             <div className="overflow-hidden">
               <img
-                className="w-full h-[250px] object-cover rounded-lg hover:scale-105 transition duration-500 ease-in-out"
+                className="w-full h-[210px] lg:h-[250px] object-cover rounded-lg hover:scale-105 transition duration-500 ease-in-out"
                 src={service.image}
                 alt="course"
               />

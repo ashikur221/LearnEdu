@@ -22,9 +22,12 @@ const SelectYourRole = () => {
         Select Your Role
       </h1>
 
-      <p className="absolute top-6 right-6 cursor-pointer bg-blue-200 p-2 rounded-full">
+      <Link
+        to={"/"}
+        className="absolute top-6 right-6 cursor-pointer bg-blue-200 p-2 rounded-full"
+      >
         <X size={24} />
-      </p>
+      </Link>
 
       <div className="flex flex-wrap gap-4">
         {roles.map((role) => {

@@ -58,7 +58,7 @@ const OurService = () => {
   }, []);
 
   return (
-    <div className="section-padding-x py-8 relative">
+    <div className="section-padding-x lg:py-8 mb-6 relative">
       <img
         className="hidden lg:block absolute -top-80 right-0 -z-10"
         src={ImageProvider.ourservice}

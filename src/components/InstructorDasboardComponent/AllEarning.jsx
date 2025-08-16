@@ -107,7 +107,7 @@ const AllEarning = () => {
         <Title level="title32" className="!font-bold text-theme-primary mb-4">
           Playouts
         </Title>
-        <div className="overflow-x-auto rounded-xl border border-gray-200">
+        <div className="overflow-x-auto w-full rounded-xl border border-gray-200">
           <table className="min-w-full text-sm text-left border-collapse">
             <thead className="bg-gray-100 text-gray-700 font-medium lg:text-lg">
               <tr>

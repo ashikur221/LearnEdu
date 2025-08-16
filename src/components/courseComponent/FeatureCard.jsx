@@ -146,7 +146,7 @@ const FeatureCard = () => {
             </div>
           </div>
 
-          <div className="w-full md:flex-1 grid grid-cols-1 lg:grid-cols-2  xl:grid-cols-3 gap-6 mt-12">
+          <div className="w-full md:flex-1 grid grid-cols-1 lg:grid-cols-2  xl:grid-cols-3 gap-6 mt-6 lg:mt-12">
             {courses.map((course, index) => (
               <Link
                 to={`/course-details`}

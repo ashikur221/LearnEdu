@@ -33,7 +33,7 @@ const Signup = () => {
           onSubmit={handleSubmit(onSubmit)}
         >
           <h2 className="text-center text-xl xmd:text-4xl font-merriweather font-bold text-theme-primary mb-6">
-            Welcome to Mortgage Team
+            Welcome to MNEDU
           </h2>
           <p className="text-center text-lg text-gray-500 ">
             Register to create your first account start exploring the photo

@@ -58,13 +58,11 @@ const ModuleDetails = () => {
       >
         Module Details
       </Title>
-      <h2 className="text-[18px] lg:text-xl font-semibold py-4">
-        Chapter Title
-      </h2>
-      <h1 className="text-[18px] lg:text-xl xl:text-3xl font-semibold py-4">
+      <h2 className="text-[18px] lg:text-xl font-medium py-4">Chapter Title</h2>
+      <h1 className="text-[28px] lg:text-xl xl:text-3xl font-semibold py-4">
         Introduction UI/UX
       </h1>
-      <h3 className="text-[18px] lg:text-xl font-semibold py-4">
+      <h3 className="text-[18px] lg:text-xl font-medium py-2">
         Uploaded Video
       </h3>
       <video
@@ -93,13 +91,10 @@ const ModuleDetails = () => {
         </div>
       ))}
       <div className="flex items-center gap-4 my-6">
-        <CommonButton
-          path={`/student-dashboard/open-course-details/2`}
-          className=""
-        >
+        <CommonButton path={`/institution-dashboard`} className="">
           Edit Module
         </CommonButton>
-        <CommonButton path={`/student-dashboard/quiz-result/2`}>
+        <CommonButton path={`/institution-dashboard`}>
           Delete Module
         </CommonButton>
       </div>

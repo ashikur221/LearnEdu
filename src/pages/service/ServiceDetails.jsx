@@ -10,12 +10,10 @@ import { ImageProvider2 } from "@/lib/ImageProvider2";
 import React from "react";
 import { ScrollRestoration } from "react-router-dom";
 
-
-
 const ServiceDetails = () => {
-
   const serviceData = {
-    title: "UI/UX is all about creating products that look good and feel easy to use.",
+    title:
+      "UI/UX is all about creating products that look good and feel easy to use.",
     category: "UI/UX Design",
     rating: 4,
     serviceCount: 349,
@@ -40,16 +38,19 @@ const ServiceDetails = () => {
     `,
     expertise: `With years dedicated to UI/UX best practices, I specialize in transforming complex features into intuitive layouts that enhance engagement, drive user satisfaction, and boost retention.
 Direct Communication
- You’ll work directly with me throughout the project — ensuring your ideas, feedback, and priorities are heard and quickly implemented into a polished final product that truly matches your vision.`
-  }
+ You’ll work directly with me throughout the project — ensuring your ideas, feedback, and priorities are heard and quickly implemented into a polished final product that truly matches your vision.`,
+  };
 
   return (
     <div>
       <ScrollRestoration />
-      <CommonBanner bannerImg={ImageProvider2.service2} title="Service Details" />
+      <CommonBanner
+        bannerImg={ImageProvider2.service2}
+        title="Service Details"
+      />
       <CommonPageWrapper>
         <ServiceSummary serviceData={serviceData} />
-        <div className="flex flex-col lg:flex-row gap-10">
+        <div className="flex flex-col lg:flex-row gap-4 lg:gap-10">
           <div className="w-full lg:w-[60%]">
             <ServiceSlider images={serviceData.images} />
             <ServiceDetailsLeft serviceData={serviceData} />
@@ -59,7 +60,7 @@ Direct Communication
           </div>
         </div>
         <ServiceReviewSection />
-        <Accordian/>
+        <Accordian />
       </CommonPageWrapper>
     </div>
   );
