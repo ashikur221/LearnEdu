@@ -190,6 +190,10 @@ const SingleInstructorDetails = () => {
               <h2 className="text-lg md:text-xl">Registration Date</h2>
               <p className="text-gray mt-1">12/12/2025</p>
             </div>
+            <div className="w-full md:w-[20%]">
+              <h2 className="text-lg md:text-xl">Total Student</h2>
+              <p className="text-gray mt-1">205</p>
+            </div>
           </div>
 
           {/* Bio */}

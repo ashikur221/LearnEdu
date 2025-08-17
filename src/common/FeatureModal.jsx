@@ -14,7 +14,7 @@ const FeatureModal = ({ isOpen, onClose, title, description, details }) => {
       <div className="w-[90%] sm:w-[80%] md:w-[30%] bg-white dark:bg-slate-800 rounded-lg p-6 relative">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-2xl p-2 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-full"
+          className="absolute top-4 right-4 text-2xl p-2 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-full cursor-pointer"
         >
           <RxCross1 />
         </button>

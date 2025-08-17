@@ -140,7 +140,7 @@ const OurFeature = () => {
                 <div
                   onClick={() => handleCardClick(feature)}
                   key={feature.id}
-                  className={`group bg-white rounded-2xl p-4   lg:p-6 shadow-lg border border-theme-secondary
+                  className={`group bg-white rounded-4xl p-4 lg:p-6 shadow-lg border border-theme-secondary
                 transition-all duration-300 ease-in-out cursor-pointer
                 hover:scale-105 hover:shadow-2xl hover:-translate-y-2
                 ${feature.hoverColor} hover:border-white/20
@@ -159,9 +159,9 @@ const OurFeature = () => {
               ))}
 
               {/* Center Logo - Only for large screens */}
-              <div className="hidden lg:flex col-span-1 lg:col-start-2 lg:row-start-2 bg-white rounded-full shadow-xl border-4 border-theme-secondary items-center justify-center z-10 relative">
+              <div className="hidden lg:flex col-span-1 lg:col-start-2 lg:row-start-2 bg-white rounded-full shadow-xl border-4 border-theme-secondary items-center justify-center z-10 relative w-[390px] h-[280px] overflow-hidden mx-auto">
                 <img
-                  className="w-full max-w-[180px]"
+                  className="w-full h-full object-contain p-6"
                   src={ImageProvider.navlogo}
                   alt="logo"
                 />
