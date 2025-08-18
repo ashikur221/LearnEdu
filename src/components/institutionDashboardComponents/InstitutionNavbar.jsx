@@ -14,8 +14,8 @@ const InstitutionNavbar = ({ isSidebarOpen, setIsSidebarOpen }) => {
         {/* Left: Image + Info */}
         <div className="flex  sm:gap-6 gap-4">
           <img
-            className="w-[60px] sm:w-[80px] md:w-[100px] lg:w-[150px]"
-            src={ImageProvider.student}
+            className="w-[120px] rounded-full aspect-square object-cover"
+            src={ImageProvider.institutions5}
             alt="image"
           />
           <div className="mt-0 sm:mt-4">

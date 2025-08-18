@@ -73,8 +73,14 @@ import course5 from "@/assets/images/course4.jpg";
 import course6 from "@/assets/images/course5.jpg";
 import verify from "@/assets/images/verify.jpg";
 import verify1 from "@/assets/images/verify.png";
+import institutions5 from "@/assets/images/institutions.jpg";
+import instructorss from "@/assets/images/instructor.jpg";
+import freelancer from "@/assets/images/freelancer.jpg";
 
 export const ImageProvider = {
+  freelancer,
+  instructorss,
+  institutions5,
   verify,
   verify1,
   course1,
