@@ -14,8 +14,8 @@ const FreelancerNavbar = ({ isSidebarOpen, setIsSidebarOpen }) => {
         {/* Left: Avatar + Info */}
         <div className="flex gap-3 lg:gap-6 items-center">
           <img
-            className="w-[60px] md:w-[80px] lg:w-[150px]"
-            src={ImageProvider.student}
+            className="w-[120px] rounded-full aspect-square object-cover"
+            src={ImageProvider.freelancer}
             alt="image"
           />
           <div className="lg:mt-4">
