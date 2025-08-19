@@ -80,7 +80,7 @@ const OurService = () => {
       </button>
 
       <Title level="title48" className="mt-4">
-        The main services we provide are:
+        The  services we provide
       </Title>
 
       <Title level="title18" className="mt-4 text-gray w-full md:w-[70%]">
