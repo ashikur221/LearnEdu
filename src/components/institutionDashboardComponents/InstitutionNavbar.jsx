@@ -7,14 +7,14 @@ const InstitutionNavbar = ({ isSidebarOpen, setIsSidebarOpen }) => {
     <div
       className="bg-theme-secondary  my-4 lg:my-8 py-2 md:py-4 lg:py-12 px-4 rounded-lg bg-no-repeat bg-cover bg-center"
       style={{
-        backgroundImage: `url(${ImageProvider.commonnavbar})`,
+        backgroundImage: `url(${ImageProvider.institutionbanner})`,
       }}
     >
       <div className="flex items-center justify-between gap-4 px-1">
         {/* Left: Image + Info */}
         <div className="flex  sm:gap-6 gap-4">
           <img
-            className="w-[120px] rounded-full aspect-square object-cover"
+            className="w-[80px] sm:w-[100px] lg:w-[120px] rounded-full aspect-square object-cover"
             src={ImageProvider.institutions5}
             alt="image"
           />
@@ -30,11 +30,11 @@ const InstitutionNavbar = ({ isSidebarOpen, setIsSidebarOpen }) => {
             <div className="hidden lg:flex gap-4 mt-2 sm:mt-4 flex-wrap text-sm sm:text-base">
               <div className="flex items-center gap-2">
                 <DoubleMan className="w-4 sm:w-5" />
-                <p className="text-gray">6546 Student</p>
+                <p className="text-gray-600">6546 Student</p>
               </div>
               <div className="flex items-center gap-2">
                 <Video className="w-4 sm:w-5" />
-                <p className="text-gray">24 Course</p>
+                <p className="text-gray-600">24 Course</p>
               </div>
             </div>
           </div>

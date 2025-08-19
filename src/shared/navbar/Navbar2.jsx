@@ -186,9 +186,9 @@ const Navbar2 = () => {
       <div className="flex md:hidden justify-between items-center w-full px-5 py-3 bg-theme-primary sticky top-0 z-[999]">
         <a href="/">
           <img
-            src={ImageProvider.navlogo}
+            src={ImageProvider.omendo}
             alt="Nav Logo"
-            className="h-10 object-contain"
+            className="h-14 sm:h-16 object-contain bg-white rounded-full"
           />
         </a>
         <button
@@ -206,7 +206,7 @@ const Navbar2 = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`fixed z-[300] top-6 left-0 w-[300px] h-full bg-theme-primary/95 backdrop-blur-sm pt-10 px-5 transform transition-all duration-300 ease-in-out overflow-y-auto text-white ${
+        className={`fixed z-[300] top-6 left-0 w-[300px] h-full bg-theme-primary/95 backdrop-blur-sm pt-10 px-5 transform transition-all duration-300 ease-in-out overflow-y-auto text-white mt-8 ${
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         } lg:hidden`}
       >
