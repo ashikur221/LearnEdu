@@ -1,6 +1,7 @@
 import AboutBanner from "@/components/aboutusComponent/AboutBanner";
 import Accordian from "@/components/aboutusComponent/Accordian";
 import OurFeature from "@/components/aboutusComponent/OurFeature";
+import OurFeatureMobile from "@/components/aboutusComponent/OurFeatureMobile";
 import OurService from "@/components/aboutusComponent/OurService";
 import LatestBlog from "@/components/homeComponents/LatestBlog";
 import OurInovation from "@/components/homeComponents/OurInovation";
@@ -14,7 +15,12 @@ const AboutUs = () => {
       <AboutBanner />
       <OurInovation />
       <OurService />
-      <OurFeature />
+      <div className="hidden lg:block">
+        <OurFeature />
+      </div>
+      <div className="block lg:hidden">
+        <OurFeatureMobile />
+      </div>
       <Accordian />
       <LatestBlog />
     </div>
