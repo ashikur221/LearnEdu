@@ -76,8 +76,16 @@ import verify1 from "@/assets/images/verify.png";
 import institutions5 from "@/assets/images/institutions.jpg";
 import instructorss from "@/assets/images/instructor.jpg";
 import freelancer from "@/assets/images/freelancer.jpg";
+import instructorbanner from "@/assets/images/instructorbanner.jpg";
+import institutionbanner from "@/assets/images/institutionbanner.jpg";
+import freelancerbanner from "@/assets/images/freelancerbanner.jpg";
+import omendo from "@/assets/images/omendo.png";
 
 export const ImageProvider = {
+  omendo,
+  freelancerbanner,
+  institutionbanner,
+  instructorbanner,
   freelancer,
   instructorss,
   institutions5,

@@ -7,14 +7,14 @@ const FreelancerNavbar = ({ isSidebarOpen, setIsSidebarOpen }) => {
     <div
       className="bg-theme-secondary my-4 lg:my-8 py-2 md:py-4 lg:py-12 px-4 rounded-lg bg-no-repeat bg-cover bg-center"
       style={{
-        backgroundImage: `url(${ImageProvider.commonnavbar})`,
+        backgroundImage: `url(${ImageProvider.freelancerbanner})`,
       }}
     >
       <div className="flex items-center justify-between">
         {/* Left: Avatar + Info */}
         <div className="flex gap-3 lg:gap-6 items-center">
           <img
-            className="w-[120px] rounded-full aspect-square object-cover"
+            className="w-[80px] sm:w-[100px] lg:w-[120px] rounded-full aspect-square object-cover"
             src={ImageProvider.freelancer}
             alt="image"
           />

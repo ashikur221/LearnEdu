@@ -18,7 +18,7 @@ import { NavLink } from "react-router-dom";
 
 const InstructorSidebar = ({ onNavigate }) => {
   return (
-    <div className="lg:border rounded-lg bg-white shadow-sm lg:my-4">
+    <div className="lg:border rounded-lg bg-white shadow-sm lg:my-4 mt-8">
       {/* Section: Header */}
       <h2 className="text-lg lg:text-xl xl:text-2xl font-semibold p-5 text-theme-primary">
         Main Menu
