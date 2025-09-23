@@ -9,10 +9,13 @@ import {
   Settings,
   Wishlist,
 } from "@/assets/icon";
-import React from "react";
+import { BookOpen, Brain } from "lucide-react";
+import React, { useState } from "react";
+import { FaChevronDown } from "react-icons/fa6";
 import { NavLink } from "react-router-dom";
 
 const SideBar = ({ onNavigate }) => {
+  const [open, setOpen] = useState(false);
   return (
     <div className="lg:border rounded-lg bg-white shadow-sm lg:my-4 mt-8">
       {/* Section: Header */}
@@ -106,6 +109,60 @@ const SideBar = ({ onNavigate }) => {
           <Wishlist className="w-6 h-6" />
           <span>Wishlist</span>
         </NavLink>
+        <div className="w-full">
+          {/* Parent Item */}
+          <div
+            className="flex items-center justify-between cursor-pointer rounded-md hover:text-theme-secondary transition pr-2"
+            onClick={() => setOpen(!open)}
+          >
+            <div className="flex items-center gap-4">
+              <BookOpen className="w-5 h-5" />
+              <span className="font-medium">Exam Preparation</span>
+            </div>
+            <FaChevronDown
+              className={`w-4 h-4 text-gray-700 transition-transform duration-300 ${
+                open ? "rotate-180 text-theme-primary" : ""
+              }`}
+            />
+          </div>
+
+          {/* Sub Links */}
+          <div
+            className={`overflow-hidden transform transition-all duration-400 ease-in-out ${
+              open ? "max-h-40 opacity-100" : "max-h-0 opacity-0"
+            }`}
+          >
+            <div className="flex flex-col pl-10 pr-4 py-2 gap-2">
+              <NavLink
+                to="/student-dashboard/ai-preparation"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 transition ${
+                    isActive
+                      ? "text-theme-secondary font-medium"
+                      : "text-gray-600 hover:text-theme-secondary"
+                  }`
+                }
+              >
+                <Brain className="w-4 h-4" />
+                <span>AI Preparation</span>
+              </NavLink>
+
+              <NavLink
+                to="/student-dashboard/flash-card"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 transition ${
+                    isActive
+                      ? "text-theme-secondary font-medium"
+                      : "text-gray-600 hover:text-theme-secondary"
+                  }`
+                }
+              >
+                <BookOpen className="w-4 h-4" />
+                <span>Flash Card</span>
+              </NavLink>
+            </div>
+          </div>
+        </div>
         <NavLink
           to="/student-dashboard/messages"
           onClick={onNavigate}

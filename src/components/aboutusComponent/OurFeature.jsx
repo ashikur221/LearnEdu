@@ -169,10 +169,10 @@ const OurFeature = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: index * 0.1 }}
                   onClick={() => handleCardClick(feature)}
-                  className={`w-[350px] h-[230px] p-5 rounded-lg cursor-pointer transition-all duration-300 hover:scale-105 ${
+                  className={`w-[350px] h-[230px] p-5 rounded-lg cursor-pointer transition-all duration-300 hover:scale-105 hover:text-white ${
                     feature.isHighlighted
                       ? "bg-blue-800 text-white shadow-xl"
-                      : "bg-white border border-yellow-300 shadow-lg"
+                      : "border border-yellow-300 shadow-lg bg-white hover:bg-blue-800"
                   }`}
                 >
                   <div className="flex items-start gap-3">
@@ -186,7 +186,7 @@ const OurFeature = () => {
                     <div className="flex-1">
                       <h3
                         className={`font-bold text-lg mb-2 ${
-                          feature.isHighlighted ? "text-white" : "text-black"
+                          feature.isHighlighted ? "text-white" : ""
                         }`}
                       >
                         {feature.title}
@@ -195,7 +195,7 @@ const OurFeature = () => {
                         className={`text-[15px] leading-relaxed ${
                           feature.isHighlighted
                             ? "text-gray-300"
-                            : "text-gray-500"
+                            : "text-gray-400"
                         }`}
                       >
                         {feature.description}
