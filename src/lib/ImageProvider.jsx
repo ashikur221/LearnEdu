@@ -80,8 +80,18 @@ import instructorbanner from "@/assets/images/instructorbanner.jpg";
 import institutionbanner from "@/assets/images/institutionbanner.jpg";
 import freelancerbanner from "@/assets/images/freelancerbanner.jpg";
 import omendo from "@/assets/images/omendo.png";
+import reward from "@/assets/images/reward.png";
+import total from "@/assets/images/total.png";
+import right from "@/assets/images/right.png";
+import wrong from "@/assets/images/wrong.png";
+import time from "@/assets/images/time.png";
 
 export const ImageProvider = {
+  reward,
+  total,
+  right,
+  wrong,
+  time,
   omendo,
   freelancerbanner,
   institutionbanner,

@@ -121,14 +121,14 @@ const Navbar2 = () => {
                       className={`cursor-pointer font-normal flex items-center gap-1 relative group px-1 border-b-2 ${
                         isActive
                           ? "border-theme-primary text-theme-secondary"
-                          : "border-transparent text-[#faf5f5] group-hover:border-theme-secondary group-hover:text-theme-secondary"
+                          : "border-transparent text-[#faf5f5] group-hover:border-theme-secondary   hover:text-theme-secondary"
                       } transition duration-200`}
                     >
                       <span>{item.name}</span>
                       <span
                         className={`transform transition-transform duration-300 ${
                           openPopover === index
-                            ? "rotate-180"
+                            ? "rotate-180 text-theme-secondary"
                             : "group-hover:rotate-180"
                         }`}
                       >
