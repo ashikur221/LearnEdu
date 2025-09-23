@@ -42,20 +42,30 @@ const CourseVideoPlayer = ({ url, showThumbnail, thumbnail }) => {
 
       {!showThumbnail && (
         <>
-          <ul className="flex items-center lg:gap-5 mt-4 border-b border-gray-200 dark:border-gray-700">
-            {Object.keys(tabContent).map((tabKey) => (
-              <li
-                key={tabKey}
-                className={`${
-                  activeTab === tabKey
-                    ? "!border-theme-secondary !text-theme-secondary"
-                    : ""
-                } px-4 lg:px-6 py-2 text-lg font-medium border-b-2 dark:text-[#abc2d3] text-[#424242] transition duration-300 border-transparent cursor-pointer`}
-                onClick={() => setActiveTab(tabKey)}
-              >
-                {tabContent[tabKey].title}
-              </li>
-            ))}
+          <ul className="flex items-center justify-between lg:gap-5 mt-4 border-b border-gray-200 dark:border-gray-700">
+            <div className="flex items-center">
+              {Object.keys(tabContent).map((tabKey) => (
+                <li
+                  key={tabKey}
+                  className={`${
+                    activeTab === tabKey
+                      ? "!border-theme-secondary !text-theme-secondary"
+                      : ""
+                  } px-4 lg:px-6 py-2 text-lg font-medium border-b-2 dark:text-[#abc2d3] text-[#424242] transition duration-300 border-transparent cursor-pointer`}
+                  onClick={() => setActiveTab(tabKey)}
+                >
+                  {tabContent[tabKey].title}
+                </li>
+              ))}
+            </div>
+            <div className="flex items-center gap-2">
+              <button className="bg-theme-primary text-sm text-white px-4 py-2 rounded-xl hover:bg-theme-secondary transition-all duration-300 ease-in-out cursor-pointer">
+                PDF
+              </button>
+              <button className="bg-theme-primary text-sm text-white px-4 py-2 rounded-xl hover:bg-theme-secondary transition-all duration-300 ease-in-out cursor-pointer">
+                Live link
+              </button>
+            </div>
           </ul>
 
           {/* Tab Content */}
