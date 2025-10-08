@@ -21,7 +21,7 @@ const FlashCardExamResult = () => {
         <div className="border border-[#4B5563] rounded-lg p-5 flex flex-col items-center bg-[#4B55631A]">
           <img src={ImageProvider.total} alt="image" />
           <h2 className="text-2xl font-semibold mt-2">50</h2>
-          <p className="text-lg font-medium">Total Cards</p>
+          <p className="text-lg font-medium">Total Questions</p>
         </div>
         <div className="border border-[#00C566] rounded-lg p-5 flex flex-col items-center bg-[#00C5661A]">
           <img src={ImageProvider.right} alt="image" />
