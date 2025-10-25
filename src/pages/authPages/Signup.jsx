@@ -1,10 +1,22 @@
+import { useAuth } from "@/hooks/useAuth";
 import { ImageProvider } from "@/lib/ImageProvider";
+import axios from "axios";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
+import toast from "react-hot-toast";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
-import { Link } from "react-router-dom";
+import { FiLoader } from "react-icons/fi";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Signup = () => {
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const location = useLocation();
+  const role = location.state?.role;
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+  const { handleAuthSuccess } = useAuth();
+
   const {
     register,
     handleSubmit,
@@ -12,13 +24,34 @@ const Signup = () => {
     formState: { errors },
   } = useForm();
 
-  const onSubmit = (data) => {
-    console.log(data);
+  const onSubmit = async (data) => {
+    setLoading(true);
+    try {
+      const formData = {
+        ...data,
+        role,
+      };
+      const res = await axios.post(
+        `${import.meta.env.VITE_API_URL}/register`,
+        formData,
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+      handleAuthSuccess({
+        token: res.data.token,
+        user: { email: data.email, role },
+      });
+      toast.success(res.data.message);
+      navigate("/verify-otp");
+    } catch (error) {
+      toast.error(error.response.data.message);
+    } finally {
+      setLoading(false);
+    }
   };
-
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="w-full xmd:w-1/2 xmd:p-8 rounded-lg">
@@ -153,9 +186,15 @@ const Signup = () => {
 
           <button
             type="submit"
-            className="w-full bg-theme-primary cursor-pointer text-white py-2 rounded-full border transition transform hover:scale-[1.01] duration-150 delay-100"
+            className={`w-full bg-theme-primary text-white py-2 rounded-md hover:bg-theme-secondary transition duration-300 ease-in-out flex items-center justify-center cursor-pointer ${
+              loading ? "bg-gray-400 cursor-not-allowed" : ""
+            }`}
           >
-            Register
+            {loading ? (
+              <FiLoader className="text-[1.5rem] animate-spin text-white text-center" />
+            ) : (
+              <>Register</>
+            )}
           </button>
         </form>
 

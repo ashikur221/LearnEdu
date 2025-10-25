@@ -77,6 +77,7 @@ import FlashCard from "@/components/studentDashboardComponent/FlashCard";
 import SetupFlashcardTimer from "@/components/studentDashboardComponent/SetupFlashcardTimer";
 import FlashCardExam from "@/components/studentDashboardComponent/FlashCardExam";
 import FlashCardExamResult from "@/components/studentDashboardComponent/FlashCardExamResult";
+import ResetOtp from "@/pages/authPages/ResetOtp";
 
 const router = createBrowserRouter([
   // home routes
@@ -425,6 +426,10 @@ const router = createBrowserRouter([
   {
     path: "/verify-otp",
     element: <VerifyOTP />,
+  },
+  {
+    path: "/reset-otp",
+    element: <ResetOtp />,
   },
   {
     path: "/reset-password",

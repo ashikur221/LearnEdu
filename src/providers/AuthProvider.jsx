@@ -1,104 +1,53 @@
 import { AuthContext } from "@/context";
-import useAxiosPublic from "@/hooks/useAxiosPublic";
-import useAxiosSecure from "@/hooks/useAxiosSecure";
-import { useEffect, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { useCallback, useEffect, useState } from "react";
 
 const AuthProvider = ({ children }) => {
-
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const [authChecked, setAuthChecked] = useState(false);
-  const axiosPublic = useAxiosPublic();
-  const axiosSecure = useAxiosSecure();
+  const [token, setToken] = useState(null);
 
-
-  // Check if user is logged in on initial load 
+  // check if user is logged in
   useEffect(() => {
-    const checkAuth = async () => {
-      try {
-        const token = localStorage.getItem('authToken');
-        if (token) {
-          const response = await axiosSecure.get('/auth/me');
-          setUser(response.data);
-        }
-      } catch (error) {
-        console.log('Auth check failed:', error);
-        logout();
-      } finally {
-        setAuthChecked(true);
-      }
-    };
-    checkAuth();
+    const saveToken = localStorage.getItem("token");
+    const saveUser = localStorage.getItem("user");
+
+    if (saveToken && saveUser) {
+      setToken(saveToken);
+      setUser(JSON.parse(saveUser));
+    }
   }, []);
 
-  // Signup function 
-  const signup = async (userData) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await axiosPublic.post('/auth/signup', userData);
-      setUser(response.data.user);
-      localStorage.setItem('authToken', response.data.token);
-      return response.data;
-    } catch (error) {
-      const errorMessage = error.response?.data?.message || 'Signup failed';
-      setError(errorMessage);
-      return error.response?.data;
-    } finally {
-      setLoading(false);
-    }
-  }
+  // handle auth
+  const handleAuthSuccess = useCallback((data) => {
+    const newToken = data?.token;
+    const newUser = data?.user || data?.data;
 
-  // Login function 
-  const login = async (credentials) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await axiosPublic.post('/auth/login', credentials);
-      setUser(response.data.user);
-      return response.data;
-    } catch (error) {
-      const errorMessage = error.response?.data?.message || 'Login failed';
-      setError(errorMessage);
-      return error.response?.data;
-    } finally {
-      setLoading(false);
-    }
-  };
+    setToken(newToken);
+    setUser(newUser);
 
-  // Logout function 
-  const logout = () => {
-    localStorage.removeItem('authToken');
+    localStorage.setItem("token", newToken);
+    localStorage.setItem("user", JSON.stringify(newUser));
+    const email = newUser?.email || data?.email;
+    if (email) localStorage.setItem("email", email);
+  }, []);
+
+  // handle logout
+  const handleLogout = useCallback(() => {
     setUser(null);
-    Navigate('/login');
-  }
+    setToken(null);
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("email");
+  }, []);
 
-  // Update user profile 
-  const updateProfile = async (userData) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await axiosSecure.put('/auth/profile', userData);
-      setUser(response.data.user);
-      return response.data;
-    } catch (error) {
-      const errorMessage = error.response?.data?.message;
-      setError(errorMessage);
-      return error.response?.data;
-    } finally {
-      setLoading(false);
-    }
+  const contextValue = {
+    user,
+    setUser,
+    token,
+    handleAuthSuccess,
+    handleLogout,
   };
-
-  const data = { user, loading, error, authChecked, signup, login, logout, updateProfile, setError };
-
-
   return (
-    <AuthContext.Provider value={data}>
-      {children}
-    </AuthContext.Provider>
+    <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>
   );
 };
 

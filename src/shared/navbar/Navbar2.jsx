@@ -1,5 +1,5 @@
 import { Popover } from "antd";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import SubLinkSection from "./SubLinkSection";
 import { IoMdArrowDropdown } from "react-icons/io";
@@ -7,6 +7,8 @@ import { Language, Love, Man } from "@/assets/icon";
 import { ImageProvider } from "@/lib/ImageProvider";
 import { FiMenu, FiX } from "react-icons/fi";
 import { MoveUpRight, Shield } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import LanguageDropdown from "@/common/LanguageDropdown";
 
 const Navbar2 = () => {
   const navItems = [
@@ -48,6 +50,11 @@ const Navbar2 = () => {
   ];
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+  const buttonRef = useRef(null);
+  const { handleLogout } = useAuth();
+  const [isLangOpen, setIsLangOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -57,6 +64,28 @@ const Navbar2 = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target) &&
+        buttonRef.current &&
+        !buttonRef.current.contains(event.target)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+
+    if (dropdownOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    } else {
+      document.removeEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [dropdownOpen]);
 
   const [openPopover, setOpenPopover] = useState(null);
   const location = useLocation();
@@ -156,12 +185,48 @@ const Navbar2 = () => {
 
             {/* Right: Icons */}
             <div className="flex items-center gap-4">
-              <div className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
+              <div
+                ref={buttonRef}
+                onClick={() => setDropdownOpen((prev) => !prev)}
+                className="relative group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer"
+              >
                 <Man className="w-6 h-6 text-theme-secondary group-hover:text-white" />
+                <div
+                  ref={dropdownRef}
+                  className={`absolute right-0 mt-4 w-42 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 py-2 z-50 transition-all duration-200 ease-in-out ${
+                    dropdownOpen
+                      ? "opacity-100 translate-y-0"
+                      : "opacity-0 -translate-y-2 pointer-events-none"
+                  }`}
+                >
+                  <Link
+                    to="/dashboard"
+                    className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer"
+                  >
+                    My Profile
+                  </Link>
+                  <Link
+                    to="/signin"
+                    onClick={handleLogout}
+                    className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer"
+                  >
+                    Logout
+                  </Link>
+                </div>
               </div>
+              <div className="relative">
+                {/* ICON THAT OPENS DROPDOWN */}
+                <div
+                  className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer"
+                  onClick={() => setIsLangOpen(!isLangOpen)}
+                >
+                  <Language className="w-6 h-6 text-theme-secondary group-hover:text-white" />
+                </div>
 
-              <div className="group border p-2 rounded-full border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
-                <Language className="w-6 h-6 text-theme-secondary group-hover:text-white" />
+                <LanguageDropdown
+                  isOpen={isLangOpen}
+                  setIsOpen={setIsLangOpen}
+                />
               </div>
               <Link
                 to={"/certificate-verification"}
@@ -169,14 +234,6 @@ const Navbar2 = () => {
               >
                 <Shield className="w-6 h-6 text-theme-secondary group-hover:text-white" />
               </Link>
-              {/* <Link
-                className="hidden xl:block"
-                to={"/certificate-verification"}
-              >
-                <h1 className="border py-2 px-3 rounded-full text-white border-theme-secondary hover:bg-theme-secondary transition-colors duration-300 cursor-pointer">
-                  Certificate Verification
-                </h1>
-              </Link> */}
             </div>
           </div>
         </div>
