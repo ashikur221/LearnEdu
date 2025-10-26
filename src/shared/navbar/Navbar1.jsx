@@ -9,6 +9,7 @@ const Navbar1 = () => {
   const { user } = useAuth();
 
   const roleRoutes = {
+    user: "/student-dashboard",
     Learner: "/student-dashboard",
     Instructor: "/instructor-dashboard",
     Institution: "/institution-dashboard",

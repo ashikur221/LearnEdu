@@ -103,7 +103,7 @@ const ResetPassword = () => {
               {...register("new_password_confirmation", {
                 required: "Please confirm your password",
                 validate: (value) =>
-                  value === watch("password") || "Passwords do not match",
+                  value === watch("new_password") || "Passwords do not match",
               })}
               className={`w-full px-4 py-2 border bg-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.password_confirmation}`}
             />
