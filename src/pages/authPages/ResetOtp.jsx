@@ -1,18 +1,18 @@
 import { ImageProvider } from "@/lib/ImageProvider";
-import axios from "axios";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 import { FiLoader } from "react-icons/fi";
 import { Link, useNavigate } from "react-router-dom";
 import OTPInput from "otp-input-react";
 import { useAuth } from "@/hooks/useAuth";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
 
 const ResetOtp = () => {
   const [OTP, setOTP] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { handleAuthSuccess } = useAuth();
-
+  const axiosPublic = useAxiosPublic();
   // Get email from localStorage
   const email = localStorage.getItem("email") || "";
 
@@ -24,16 +24,11 @@ const ResetOtp = () => {
         email,
         otp: OTP,
       };
-      console.log(formData);
-      const res = await axios.post(
-        `${import.meta.env.VITE_API_URL}/verify-otp-password`,
-        formData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      const res = await axiosPublic.post(`/verify-otp-password`, formData, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
       handleAuthSuccess({
         token: res.data.reset_token,
         user: { email },

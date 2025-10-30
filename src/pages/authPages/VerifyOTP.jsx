@@ -5,11 +5,13 @@ import OTPInput from "otp-input-react";
 import { FiLoader } from "react-icons/fi";
 import toast from "react-hot-toast";
 import axios from "axios";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
 
 const VerifyOTP = () => {
   const [OTP, setOTP] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const axiosPublic = useAxiosPublic();
 
   // Get email from localStorage
   const storedUser = JSON.parse(localStorage.getItem("user") || "{}");
@@ -23,15 +25,11 @@ const VerifyOTP = () => {
         email,
         otp: OTP,
       };
-      const res = await axios.post(
-        `${import.meta.env.VITE_API_URL}/verify/registration`,
-        formData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      const res = await axiosPublic.post(`/verify/registration`, formData, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
       toast.success(res.data.message || "Verification successful!");
       navigate("/");
     } catch (error) {

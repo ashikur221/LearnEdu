@@ -4,8 +4,8 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import { FiLoader } from "react-icons/fi";
-import axios from "axios";
 import toast from "react-hot-toast";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
 
 const ResetPassword = () => {
   const [loading, setLoading] = useState(false);
@@ -18,6 +18,7 @@ const ResetPassword = () => {
   } = useForm();
   const email = localStorage.getItem("email") || "";
   const token = localStorage.getItem("token") || "";
+  const axiosPublic = useAxiosPublic();
 
   const onSubmit = async (data) => {
     setLoading(true);
@@ -27,13 +28,9 @@ const ResetPassword = () => {
         reset_token: token,
         ...data,
       };
-      console.log(formData);
-      const res = await axios.post(
-        `${import.meta.env.VITE_API_URL}/reset-password`,
-        formData
-      );
+      const res = await axiosPublic.post(`/reset-password`, formData);
       toast.success(res.data.message);
-      navigate("/");
+      navigate("/signin");
     } catch (error) {
       toast.error(error?.response?.data?.message);
     } finally {

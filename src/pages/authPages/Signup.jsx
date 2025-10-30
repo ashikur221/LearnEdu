@@ -1,6 +1,6 @@
 import { useAuth } from "@/hooks/useAuth";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
 import { ImageProvider } from "@/lib/ImageProvider";
-import axios from "axios";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
@@ -16,6 +16,7 @@ const Signup = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { handleAuthSuccess } = useAuth();
+  const axiosPublic = useAxiosPublic();
 
   const {
     register,
@@ -31,15 +32,11 @@ const Signup = () => {
         ...data,
         role,
       };
-      const res = await axios.post(
-        `${import.meta.env.VITE_API_URL}/register`,
-        formData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      const res = await axiosPublic.post(`/register`, formData, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
       handleAuthSuccess({
         token: res.data.token,
         user: { email: data.email, role },

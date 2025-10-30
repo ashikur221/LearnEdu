@@ -113,6 +113,16 @@ const Navbar2 = () => {
   const closeMobileMenu = () => {
     setMobileMenuOpen(false);
   };
+  // navigate link
+  const { user } = useAuth();
+
+  const roleRoutes = {
+    user: "/student-dashboard/profile",
+    Learner: "/student-dashboard/profile",
+    Instructor: "/instructor-dashboard/profile",
+    Institution: "/institution-dashboard/profile",
+    Freelancer: "/freelancer-dashboard/profile",
+  };
 
   return (
     <>
@@ -200,7 +210,7 @@ const Navbar2 = () => {
                   }`}
                 >
                   <Link
-                    to="/dashboard"
+                    to={roleRoutes[user?.role] || "/"}
                     className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer"
                   >
                     My Profile

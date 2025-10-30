@@ -1,6 +1,6 @@
 import { useAuth } from "@/hooks/useAuth";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
 import { ImageProvider } from "@/lib/ImageProvider";
-import axios from "axios";
 import React from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
@@ -11,6 +11,7 @@ const ForgetPassword = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = React.useState(false);
   const { handleAuthSuccess } = useAuth();
+  const axiosPublic = useAxiosPublic();
   const {
     register,
     handleSubmit,
@@ -20,10 +21,7 @@ const ForgetPassword = () => {
   const onSubmit = async (data) => {
     setLoading(true);
     try {
-      const res = await axios.post(
-        `${import.meta.env.VITE_API_URL}/forgot-password`,
-        data
-      );
+      const res = await axiosPublic.post(`/forgot-password`, data);
       handleAuthSuccess(res.data);
       toast.success(res.data.message);
       navigate("/reset-otp");
