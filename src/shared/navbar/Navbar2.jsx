@@ -117,9 +117,8 @@ const Navbar2 = () => {
   const { user } = useAuth();
 
   const roleRoutes = {
-    user: "/student-dashboard/profile",
     Learner: "/student-dashboard/profile",
-    Instructor: "/instructor-dashboard/profile",
+    Instructor: "/instructor-dashboard/instructor-profile",
     Institution: "/institution-dashboard/profile",
     Freelancer: "/freelancer-dashboard/profile",
   };

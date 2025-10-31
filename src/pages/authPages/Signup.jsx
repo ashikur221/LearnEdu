@@ -44,14 +44,14 @@ const Signup = () => {
       toast.success(res.data.message);
       navigate("/verify-otp");
     } catch (error) {
-      toast.error(error.response.data.message);
+      toast.error(error.response.data.error);
     } finally {
       setLoading(false);
     }
   };
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full xmd:w-1/2 xmd:p-8 rounded-lg">
+      <div className="w-full md:w-3/4 lg:w-2/3 xl:w-1/2 xmd:p-8 rounded-lg">
         <div className="flex justify-center items-center mb-4">
           <Link to={"/"}>
             <img src={ImageProvider.logo} alt="Logo" className="h-20" />

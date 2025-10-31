@@ -138,7 +138,7 @@ const router = createBrowserRouter([
         element: <AllBlogs />,
       },
       {
-        path: "/blog-details",
+        path: "/blog-details/:id",
         element: <BlogDetails />,
       },
       {
@@ -191,16 +191,6 @@ const router = createBrowserRouter([
       {
         path: "my-services",
         element: <MyServices />,
-        // children: [
-        //   {
-        //     index: true,
-        //     element: <MyQuizList />,
-        //   },
-        //   {
-        //     path: "quiz-attemps",
-        //     element: <QuizAttemps />,
-        //   },
-        // ],
       },
       {
         path: "ai-preparation",
