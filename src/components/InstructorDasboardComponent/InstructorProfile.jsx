@@ -1,6 +1,7 @@
 import Title from "@/common/Title";
 import React, { useState } from "react";
 import InstructorEditPassword from "./InstructorEditPassword";
+import useInstructorInfo from "@/hooks/instructorHooks/useInstructorInfo";
 const steps = [
   {
     id: 1,
@@ -26,6 +27,11 @@ const steps = [
 
 const InstructorProfile = () => {
   const [activeTab, setActiveTab] = useState("profile");
+
+  const { data } = useInstructorInfo();
+
+  console.log('instructor profile', data);
+
   return (
     <div className="p-5">
       <Title
@@ -39,21 +45,19 @@ const InstructorProfile = () => {
           <nav className="flex space-x-4" aria-label="Tabs">
             <button
               onClick={() => setActiveTab("profile")}
-              className={`py-2 text-lg lg:text-xl font-medium border-b-2 cursor-pointer ${
-                activeTab === "profile"
-                  ? "border-theme-secondary text-theme-secondary"
-                  : "border-transparent text-gray-500"
-              }`}
+              className={`py-2 text-lg lg:text-xl font-medium border-b-2 cursor-pointer ${activeTab === "profile"
+                ? "border-theme-secondary text-theme-secondary"
+                : "border-transparent text-gray-500"
+                }`}
             >
               Profile
             </button>
             <button
               onClick={() => setActiveTab("security")}
-              className={`px-4 py-2 text-lg lg:text-xl font-medium border-b-2 cursor-pointer ${
-                activeTab === "security"
-                  ? "border-theme-secondary text-theme-secondary"
-                  : "border-transparent text-gray-500"
-              }`}
+              className={`px-4 py-2 text-lg lg:text-xl font-medium border-b-2 cursor-pointer ${activeTab === "security"
+                ? "border-theme-secondary text-theme-secondary"
+                : "border-transparent text-gray-500"
+                }`}
             >
               Password
             </button>
@@ -66,15 +70,15 @@ const InstructorProfile = () => {
               <div className="flex flex-col md:flex-row md:items-start md:gap-x-10 gap-y-6">
                 <div className="w-full md:w-[20%]">
                   <h2 className="text-lg md:text-xl">First Name</h2>
-                  <p className="text-gray mt-1">Kabir Nishat</p>
+                  <p className="text-gray mt-1">{data?.userdata?.name}</p>
                 </div>
                 <div className="w-full md:w-[20%]">
                   <h2 className="text-lg md:text-xl">Last Name</h2>
-                  <p className="text-gray mt-1">Kabir Nishat</p>
+                  <p className="text-gray mt-1">{data?.userdata?.last_name}</p>
                 </div>
                 <div className="w-full md:w-[20%]">
                   <h2 className="text-lg md:text-xl">Email</h2>
-                  <p className="text-gray mt-1">office@omnedu.com</p>
+                  <p className="text-gray mt-1">{data?.userdata?.email}</p>
                 </div>
               </div>
 
@@ -82,15 +86,15 @@ const InstructorProfile = () => {
               <div className="flex flex-col md:flex-row md:items-start md:gap-x-10 gap-y-6">
                 <div className="w-full md:w-[20%]">
                   <h2 className="text-lg md:text-xl">User Name</h2>
-                  <p className="text-gray mt-1">kabirsuca</p>
+                  <p className="text-gray mt-1">{data?.userdata?.name}</p>
                 </div>
                 <div className="w-full md:w-[20%]">
                   <h2 className="text-lg md:text-xl">Phone Number</h2>
-                  <p className="text-gray mt-1">(303) 555-5551</p>
+                  <p className="text-gray mt-1">{data?.userdata?.phone}</p>
                 </div>
                 <div className="w-full md:w-[20%]">
                   <h2 className="text-lg md:text-xl">Age</h2>
-                  <p className="text-gray mt-1">24</p>
+                  <p className="text-gray mt-1">{data?.userdata?.age}</p>
                 </div>
               </div>
 
@@ -98,11 +102,15 @@ const InstructorProfile = () => {
               <div className="flex flex-col md:flex-row md:justify-start md:gap-10 gap-4">
                 <div className="w-full md:w-[20%]">
                   <h2 className="text-lg md:text-xl">Gender</h2>
-                  <p className="text-gray mt-1">Male</p>
+                  <p className="text-gray mt-1">{data?.userdata?.gender}</p>
                 </div>
                 <div className="w-full md:w-[20%]">
                   <h2 className="text-lg md:text-xl">Registration Date</h2>
-                  <p className="text-gray mt-1">12/12/2025</p>
+                  <p className="text-gray mt-1">
+                    {
+                      Date(data?.userdata?.created_at)
+                    }
+                  </p>
                 </div>
               </div>
 
@@ -110,12 +118,9 @@ const InstructorProfile = () => {
               <div>
                 <h2 className="text-lg md:text-xl py-2">Bio</h2>
                 <p className="text-gray mt-1 w-full">
-                  I’m a Computer Science student with a strong interest in UI/UX
-                  design and web development. I enjoy turning ideas into
-                  user-friendly designs and functional apps using tools like
-                  Figma, React.js, Laravel, and MySQL. I'm passionate about
-                  learning, teamwork, and building real-world solutions through
-                  hands-on experience.
+                  {
+                    data?.userdata?.bio
+                  }
                 </p>
               </div>
             </div>
@@ -125,7 +130,7 @@ const InstructorProfile = () => {
                 Education
               </Title>
               <div className="mt-8 space-y-4">
-                {steps.map((step, index) => (
+                {data?.education?.map((step, index) => (
                   <div
                     key={index}
                     className="flex items-start gap-4 dark:bg-[#1f1f1f]"
@@ -135,10 +140,37 @@ const InstructorProfile = () => {
                     </div>
                     <div>
                       <h3 className="text-lg md:text-xl font-semibold text-theme-primary mb-1">
-                        {step.title}
+                        {step?.title}
                       </h3>
                       <p className="text-gray-600 dark:text-gray-400 text-sm">
-                        {step.subtitle}
+                        {step?.institute}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+
+            <div className="bg-[#F9F9F9] p-6 rounded-lg my-6">
+              <Title level="title32" className="text-theme-primary">
+                Experience
+              </Title>
+              <div className="mt-8 space-y-4">
+                {data?.experience?.map((step, index) => (
+                  <div
+                    key={index}
+                    className="flex items-start gap-4 dark:bg-[#1f1f1f]"
+                  >
+                    <div className="min-w-[45px] min-h-[45px] flex items-center justify-center rounded-full bg-theme-primary text-white font-bold text-lg">
+                      {step.id}
+                    </div>
+                    <div>
+                      <h3 className="text-lg md:text-xl font-semibold text-theme-primary mb-1">
+                        {step?.title}
+                      </h3>
+                      <p className="text-gray-600 dark:text-gray-400 text-sm">
+                        {step?.institute}
                       </p>
                     </div>
                   </div>

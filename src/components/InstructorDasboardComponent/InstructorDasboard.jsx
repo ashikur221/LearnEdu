@@ -8,91 +8,24 @@ import StarRating from "@/common/StartRating";
 import { Link } from "react-router-dom";
 import useGetAllCourse from "@/hooks/instructorHooks/useGetAllCourse";
 import { ImageUrl } from "@/utils/data";
-const serviceData = [
-  {
-    id: 1,
-    image: ImageProvider.course2,
-    icon: ImageProvider.icon,
-    title: "Create Amazing Colour Schemes for Your UX Design Projects",
-    instructor: "Kabit Nishat",
-    tag: "UI/UX",
-    duration: "8h 32min",
-    lessons: "25 Lesson",
-    price: "355$",
-    oldPrice: "499$",
-    rating: "3.9",
-  },
-  {
-    id: 2,
-    image: ImageProvider.course1,
-    icon: ImageProvider.icon1,
-    title: "Mastering Typography in Design",
-    instructor: "Alvi Rahman",
-    tag: "Design",
-    duration: "6h 20min",
-    lessons: "18 Lesson",
-    price: "299$",
-    oldPrice: "399$",
-    rating: "4.8",
-  },
-  {
-    id: 3,
-    image: ImageProvider.course,
-    icon: ImageProvider.icon2,
-    title: "Complete Figma Guide for Beginners",
-    instructor: "Sadia Nabila",
-    tag: "UI/UX",
-    duration: "5h 45min",
-    lessons: "20 Lesson",
-    price: "199$",
-    oldPrice: "299$",
-    rating: "4.7",
-  },
-  {
-    id: 4,
-    image: ImageProvider.course5,
-    icon: ImageProvider.icon3,
-    title: "Webflow for Designers: Zero to Hero",
-    instructor: "Sakib Hasan",
-    tag: "No-Code",
-    duration: "7h 10min",
-    lessons: "22 Lesson",
-    price: "325$",
-    oldPrice: "420$",
-    rating: "4.8",
-  },
-  {
-    id: 5,
-    image: ImageProvider.course3,
-    icon: ImageProvider.icon,
-    title: "UX Writing Fundamentals for Designers",
-    instructor: "Tania Akter",
-    tag: "UX",
-    duration: "4h 30min",
-    lessons: "15 Lesson",
-    price: "149$",
-    oldPrice: "249$",
-    rating: "4.6",
-  },
-  {
-    id: 6,
-    image: ImageProvider.course,
-    icon: ImageProvider.icon1,
-    title: "Build Landing Pages That Convert",
-    instructor: "Arman Hossain",
-    tag: "Marketing",
-    duration: "3h 45min",
-    lessons: "12 Lesson",
-    price: "199$",
-    oldPrice: "299$",
-    rating: "4.9",
-  },
-];
+import Skeleton from 'react-loading-skeleton'
+import 'react-loading-skeleton/dist/skeleton.css'
 
 const InstructorDasboard = () => {
 
-  const { data } = useGetAllCourse();
+  const { data, isLoading } = useGetAllCourse();
 
+  if (isLoading) {
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 my-4 p-3">
+        {Array.from({ length: 6 })?.map((service) => (
+          <div className="">
+            <Skeleton height={400} />
+          </div>
+        ))}
+      </div>
+    )
+  }
 
   return (
     <div className="p-5">
@@ -175,6 +108,8 @@ const InstructorDasboard = () => {
           </Link>
         ))}
       </div>
+
+
     </div>
   );
 };
