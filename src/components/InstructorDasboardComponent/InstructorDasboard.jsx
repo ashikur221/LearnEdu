@@ -106,7 +106,7 @@ const InstructorDasboard = () => {
           </div>
           <div>
             <h2 className="text-[18px] text-gray-500 mb-1">Active Courses</h2>
-            <p className="font-semibold text-xl">03</p>
+            <p className="font-semibold text-xl">{data?.active_count}</p>
           </div>
         </div>
         <div className="flex flex-1 items-center gap-4 bg-[#bff9d80f] p-5 rounded-lg border">
@@ -115,7 +115,7 @@ const InstructorDasboard = () => {
           </div>
           <div>
             <h2 className="text-[18px] text-gray-500 mb-1">Inactive Courses</h2>
-            <p className="font-semibold text-xl">12</p>
+            <p className="font-semibold text-xl">{data?.inactive_count}</p>
           </div>
         </div>
       </div>
@@ -130,14 +130,14 @@ const InstructorDasboard = () => {
             <div className="overflow-hidden">
               <img
                 className="w-full h-[210px] lg:h-[250px] object-cover rounded-lg hover:scale-105 transition duration-500 ease-in-out"
-                src={service.image}
+                src={ImageUrl + service?.thumbnail}
                 alt="course"
               />
             </div>
 
             <div className="flex items-center justify-between py-3">
               <div className="flex items-center gap-3">
-                <img className="w-8 h-8" src={ImageUrl+service?.thumbnail} alt="icon" />
+                <img className="w-8 h-8" src={ImageUrl + service?.thumbnail} alt="icon" />
                 <p>{service.instructor}</p>
               </div>
               <p className="py-2 px-4 rounded-full bg-[#BDC8FF33] text-theme-primary">
@@ -145,31 +145,31 @@ const InstructorDasboard = () => {
               </p>
             </div>
 
-            <p className="md:text-lg text-theme-secondary">{service.title}</p>
+            <p className="md:text-lg text-theme-secondary">{service?.title}</p>
 
             <div className="flex items-center justify-between py-3">
               <div className="flex items-center gap-2">
                 <Clock />
-                <p className="text-gray">{service.duration}</p>
+                <p className="text-gray">{service?.duration}</p>
               </div>
               <div className="flex items-center gap-2">
                 <Book />
-                <p className="text-gray">{service.lessons}</p>
+                <p className="text-gray">{service?.lessons}</p>
               </div>
             </div>
 
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <p className="text-[#18C357] md:text-2xl font-medium">
-                  {service.price}
+                  {service?.offer_price}
                 </p>
                 <p className="text-theme-secondary text-sm line-through font-medium">
-                  {service.oldPrice}
+                  {service?.price}
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <p>{service.rating}</p>
-                <StarRating rating={service.rating} />
+                <p>{service?.reviews_avg_rating}</p>
+                <StarRating rating={service?.reviews_avg_rating} />
               </div>
             </div>
           </Link>
