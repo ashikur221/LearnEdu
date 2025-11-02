@@ -46,11 +46,10 @@ const CourseVideoPlayer = ({ url, showThumbnail, thumbnail }) => {
             {Object.keys(tabContent).map((tabKey) => (
               <li
                 key={tabKey}
-                className={`${
-                  activeTab === tabKey
-                    ? "!border-theme-secondary !text-theme-secondary"
-                    : ""
-                } px-4 lg:px-6 py-2 text-lg font-medium border-b-2 dark:text-[#abc2d3] text-[#424242] transition duration-300 border-transparent cursor-pointer`}
+                className={`${activeTab === tabKey
+                  ? "!border-theme-secondary !text-theme-secondary"
+                  : ""
+                  } px-4 lg:px-6 py-2 text-lg font-medium border-b-2 dark:text-[#abc2d3] text-[#424242] transition duration-300 border-transparent cursor-pointer`}
                 onClick={() => setActiveTab(tabKey)}
               >
                 {tabContent[tabKey].title}

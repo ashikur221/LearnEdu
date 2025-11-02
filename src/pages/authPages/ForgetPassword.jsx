@@ -20,7 +20,7 @@ const ForgetPassword = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center  px-4">
+        <div className="min-h-screen flex items-center justify-center px-4">
             <div className="w-full xmd:w-1/2 xmd:p-8 rounded-lg">
                 {/* Logo */}
                 <div className="flex justify-center items-center mb-4">
