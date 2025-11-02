@@ -30,7 +30,7 @@ const InstructorProfile = () => {
 
   const { data } = useInstructorInfo();
 
-  console.log('instructor profile', data);
+  // console.log('instructor profile', data);
 
   return (
     <div className="p-5">

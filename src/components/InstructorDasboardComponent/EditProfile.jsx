@@ -49,14 +49,15 @@ const EditProfile = () => {
     e.preventDefault();
     const file = event.target.files[0];
     if (file) {
+      const toastId = toast.loading("Uploading profile image...");
 
       try {
         const res = await axiosSecure.post('/profile-image', { avatar: file }, { headers: { 'Content-Type': 'multipart/form-data' } });
         if (res) {
-          toast.success(res?.data?.message);
+          toast.success(res?.data?.message, { id: toastId });
         }
       } catch (error) {
-        toast.error(error?.response?.data?.error);
+        toast.error(error?.response?.data?.error, { id: toastId });
       }
 
       setProfileImage(file);
