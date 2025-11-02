@@ -6,6 +6,7 @@ import React from "react";
 import CourseCard from "../studentDashboardComponent/CourseCard";
 import StarRating from "@/common/StartRating";
 import { Link } from "react-router-dom";
+import useGetAllCourse from "@/hooks/instructorHooks/useGetAllCourse";
 const serviceData = [
   {
     id: 1,
@@ -88,6 +89,10 @@ const serviceData = [
 ];
 
 const InstitutionMainDashboard = () => {
+
+  
+
+
   return (
     <div className="p-5">
       <Title level="title32" className="!font-bold text-theme-primary">

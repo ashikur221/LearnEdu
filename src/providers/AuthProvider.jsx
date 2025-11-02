@@ -1,104 +1,90 @@
 import { AuthContext } from "@/context";
 import useAxiosPublic from "@/hooks/useAxiosPublic";
-import useAxiosSecure from "@/hooks/useAxiosSecure";
-import { useEffect, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useEffect, useState } from "react";
 
 const AuthProvider = ({ children }) => {
-
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const [authChecked, setAuthChecked] = useState(false);
+  const [token, setToken] = useState(null);
   const axiosPublic = useAxiosPublic();
-  const axiosSecure = useAxiosSecure();
+  const queryClient = useQueryClient();
 
-
-  // Check if user is logged in on initial load 
+  // check if user is logged in
   useEffect(() => {
-    const checkAuth = async () => {
-      try {
-        const token = localStorage.getItem('authToken');
-        if (token) {
-          const response = await axiosSecure.get('/auth/me');
-          setUser(response.data);
-        }
-      } catch (error) {
-        console.log('Auth check failed:', error);
-        logout();
-      } finally {
-        setAuthChecked(true);
-      }
-    };
-    checkAuth();
+    const saveToken = localStorage.getItem("token");
+    const saveUser = localStorage.getItem("user");
+
+    if (saveToken && saveUser) {
+      setToken(saveToken);
+      setUser(JSON.parse(saveUser));
+    }
   }, []);
 
-  // Signup function 
-  const signup = async (userData) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await axiosPublic.post('/auth/signup', userData);
-      setUser(response.data.user);
-      localStorage.setItem('authToken', response.data.token);
-      return response.data;
-    } catch (error) {
-      const errorMessage = error.response?.data?.message || 'Signup failed';
-      setError(errorMessage);
-      return error.response?.data;
-    } finally {
-      setLoading(false);
-    }
-  }
+  // Fetch profile data using TanStack Query (only if token exists)
+  const { data: profileData, isLoading: isProfileLoading } = useQuery({
+    queryKey: ["userProfile"],
+    queryFn: async () => {
+      if (!token) return null;
+      const res = await axiosPublic.get("/get-profile", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      return res.data?.userdata;
+    },
+    enabled: !!token,
+    staleTime: 5 * 60 * 1000,
+  });
 
-  // Login function 
-  const login = async (credentials) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await axiosPublic.post('/auth/login', credentials);
-      setUser(response.data.user);
-      return response.data;
-    } catch (error) {
-      const errorMessage = error.response?.data?.message || 'Login failed';
-      setError(errorMessage);
-      return error.response?.data;
-    } finally {
-      setLoading(false);
+  // Update user state when profile data is fetched
+  useEffect(() => {
+    if (profileData) {
+      setUser(profileData);
+      localStorage.setItem("user", JSON.stringify(profileData));
+      const email = profileData.email;
+      if (email) localStorage.setItem("email", email);
     }
-  };
+  }, [profileData]);
 
-  // Logout function 
-  const logout = () => {
-    localStorage.removeItem('authToken');
+  // handle auth
+  const handleAuthSuccess = useCallback(
+    (data) => {
+      const newToken = data?.token;
+      const newUser = data?.user || data?.data;
+
+      setToken(newToken);
+      setUser(newUser);
+
+      localStorage.setItem("token", newToken);
+      localStorage.setItem("user", JSON.stringify(newUser));
+      const email = newUser?.email || data?.email;
+      if (email) localStorage.setItem("email", email);
+
+      queryClient.invalidateQueries({ queryKey: ["userProfile"] });
+    },
+    [queryClient]
+  );
+
+  // handle logout
+  const handleLogout = useCallback(() => {
     setUser(null);
-    Navigate('/login');
-  }
+    setToken(null);
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("email");
+    queryClient.removeQueries({ queryKey: ["userProfile"] });
+  }, [queryClient]);
 
-  // Update user profile 
-  const updateProfile = async (userData) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await axiosSecure.put('/auth/profile', userData);
-      setUser(response.data.user);
-      return response.data;
-    } catch (error) {
-      const errorMessage = error.response?.data?.message;
-      setError(errorMessage);
-      return error.response?.data;
-    } finally {
-      setLoading(false);
-    }
+  const contextValue = {
+    user,
+    setUser,
+    token,
+    handleAuthSuccess,
+    handleLogout,
+    isProfileLoading,
   };
-
-  const data = { user, loading, error, authChecked, signup, login, logout, updateProfile, setError };
-
-
   return (
-    <AuthContext.Provider value={data}>
-      {children}
-    </AuthContext.Provider>
+    <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>
   );
 };
 

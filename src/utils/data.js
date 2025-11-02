@@ -79,3 +79,5 @@ export const ServiceFeatures = [
     position: "left",
   },
 ];
+
+export const ImageUrl = 'https://enz.softvencefsd.xyz/'

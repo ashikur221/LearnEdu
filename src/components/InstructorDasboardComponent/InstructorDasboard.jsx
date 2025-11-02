@@ -6,6 +6,8 @@ import React from "react";
 import CourseCard from "../studentDashboardComponent/CourseCard";
 import StarRating from "@/common/StartRating";
 import { Link } from "react-router-dom";
+import useGetAllCourse from "@/hooks/instructorHooks/useGetAllCourse";
+import { ImageUrl } from "@/utils/data";
 const serviceData = [
   {
     id: 1,
@@ -88,6 +90,10 @@ const serviceData = [
 ];
 
 const InstructorDasboard = () => {
+
+  const { data } = useGetAllCourse();
+
+
   return (
     <div className="p-5">
       <Title level="title32" className="!font-bold text-theme-primary">
@@ -115,10 +121,10 @@ const InstructorDasboard = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 my-4">
-        {serviceData.map((service) => (
+        {data?.courses?.map((service) => (
           <Link
             to={"/course-details"}
-            key={service.id}
+            key={service?.id}
             className="border-2 rounded-lg p-5 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:shadow-lg transform transition-all duration-500 ease-in-out cursor-pointer"
           >
             <div className="overflow-hidden">
@@ -131,7 +137,7 @@ const InstructorDasboard = () => {
 
             <div className="flex items-center justify-between py-3">
               <div className="flex items-center gap-3">
-                <img className="w-8 h-8" src={service.icon} alt="icon" />
+                <img className="w-8 h-8" src={ImageUrl+service?.thumbnail} alt="icon" />
                 <p>{service.instructor}</p>
               </div>
               <p className="py-2 px-4 rounded-full bg-[#BDC8FF33] text-theme-primary">

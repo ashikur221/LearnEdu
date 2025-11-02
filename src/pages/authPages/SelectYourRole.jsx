@@ -15,6 +15,7 @@ const roleImages = {
 
 const SelectYourRole = () => {
   const [selectedRole, setSelectedRole] = useState("Learner");
+  console.log(selectedRole);
 
   return (
     <div className="relative section-padding-x section-padding-y">
@@ -69,7 +70,11 @@ const SelectYourRole = () => {
           />
         </div>
       )}
-      <Link to={`/signup`} className="flex justify-center mt-18">
+      <Link
+        state={{ role: selectedRole }}
+        to={`/signup`}
+        className="flex justify-center mt-18"
+      >
         <CommonButton type="submit" className="w-[10%]">
           Done
         </CommonButton>

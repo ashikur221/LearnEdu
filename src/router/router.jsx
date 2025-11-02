@@ -77,6 +77,7 @@ import FlashCard from "@/components/studentDashboardComponent/FlashCard";
 import SetupFlashcardTimer from "@/components/studentDashboardComponent/SetupFlashcardTimer";
 import FlashCardExam from "@/components/studentDashboardComponent/FlashCardExam";
 import FlashCardExamResult from "@/components/studentDashboardComponent/FlashCardExamResult";
+import ResetOtp from "@/pages/authPages/ResetOtp";
 
 const router = createBrowserRouter([
   // home routes
@@ -137,7 +138,7 @@ const router = createBrowserRouter([
         element: <AllBlogs />,
       },
       {
-        path: "/blog-details",
+        path: "/blog-details/:id",
         element: <BlogDetails />,
       },
       {
@@ -190,16 +191,6 @@ const router = createBrowserRouter([
       {
         path: "my-services",
         element: <MyServices />,
-        // children: [
-        //   {
-        //     index: true,
-        //     element: <MyQuizList />,
-        //   },
-        //   {
-        //     path: "quiz-attemps",
-        //     element: <QuizAttemps />,
-        //   },
-        // ],
       },
       {
         path: "ai-preparation",
@@ -425,6 +416,10 @@ const router = createBrowserRouter([
   {
     path: "/verify-otp",
     element: <VerifyOTP />,
+  },
+  {
+    path: "/reset-otp",
+    element: <ResetOtp />,
   },
   {
     path: "/reset-password",
