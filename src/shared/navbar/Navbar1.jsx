@@ -8,13 +8,15 @@ import { Link } from "react-router-dom";
 const Navbar1 = () => {
   const { user } = useAuth();
 
+  const role = user?.user_role?.role;
+
   const roleRoutes = {
-    user: "/student-dashboard",
-    Learner: "/student-dashboard",
-    Instructor: "/instructor-dashboard",
-    Institution: "/institution-dashboard",
-    Freelancer: "/freelancer-dashboard",
+    learner: "/student-dashboard",
+    instructor: "/instructor-dashboard",
+    institution: "/institution-dashboard",
+    freelancer: "/freelancer-dashboard",
   };
+
   return (
     <div className="w-full hidden md:flex items-center justify-between bg-white py-4 px-4 lg:px-10">
       <img
@@ -42,44 +44,40 @@ const Navbar1 = () => {
             <FiSearch size={18} />
           </button>
         </div>
+
         {user ? (
-          <>
-            {" "}
-            <div className="flex gap-4 w-fit">
-              <Link
-                to={roleRoutes[user?.role] || "/"}
-                className="flex items-center gap-2 px-4 lg:px-6 py-2 md:py-3 text-[13px] xl:text-sm font-medium text-white bg-theme-primary rounded-full hover:bg-theme-secondary transition cursor-pointer"
-              >
-                Dashboard
-                <MoveUpRight size={18} />
-              </Link>
-            </div>
-          </>
+          <div className="flex gap-4 w-fit">
+            {/* ✅ Use role to determine correct route */}
+            <Link
+              to={roleRoutes[role] || "/"} // This fixes your issue
+              className="flex items-center gap-2 px-4 lg:px-6 py-2 md:py-3 text-[13px] xl:text-sm font-medium text-white bg-theme-primary rounded-full hover:bg-theme-secondary transition cursor-pointer"
+            >
+              Dashboard
+              <MoveUpRight size={18} />
+            </Link>
+          </div>
         ) : (
-          <>
-            <div className="flex gap-4 w-fit">
-              <Link
-                to="/signin"
-                className="flex items-center gap-2 px-4 text-[13px] xl:text-sm font-medium text-theme-primary border border-theme-primary rounded-full hover:bg-theme-secondary hover:text-white hover:border-theme-secondary transition cursor-pointer"
-              >
-                Sign In <MoveUpRight size={18} />
-              </Link>
-              <Link
-                to="/select-role"
-                className="flex items-center gap-2 px-4 py-2 md:py-3 text-[13px] xl:text-sm font-medium text-white bg-theme-primary rounded-full hover:bg-theme-secondary transition cursor-pointer"
-              >
-                Sign Up <MoveUpRight size={18} />
-              </Link>
-            </div>
-          </>
+          <div className="flex gap-4 w-fit">
+            <Link
+              to="/signin"
+              className="flex items-center gap-2 px-4 text-[13px] xl:text-sm font-medium text-theme-primary border border-theme-primary rounded-full hover:bg-theme-secondary hover:text-white hover:border-theme-secondary transition cursor-pointer"
+            >
+              Sign In <MoveUpRight size={18} />
+            </Link>
+            <Link
+              to="/select-role"
+              className="flex items-center gap-2 px-4 py-2 md:py-3 text-[13px] xl:text-sm font-medium text-white bg-theme-primary rounded-full hover:bg-theme-secondary transition cursor-pointer"
+            >
+              Sign Up <MoveUpRight size={18} />
+            </Link>
+          </div>
         )}
       </div>
 
-      {/* Right Logo - always visible */}
       <img
         src={ImageProvider.nav2}
         alt="Right Logo"
-        className="h-6 xl :h-10 w-auto hidden md:block"
+        className="h-6 xl:h-10 w-auto hidden md:block"
       />
     </div>
   );
