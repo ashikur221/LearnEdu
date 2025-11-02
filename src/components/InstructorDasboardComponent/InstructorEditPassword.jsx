@@ -1,3 +1,4 @@
+import usePasswordUpdate from "@/hooks/generalHooks/usePasswordUpdate";
 import React from "react";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
@@ -10,8 +11,11 @@ const InstructorEditPassword = () => {
     formState: { errors },
   } = useForm();
 
+  const { mutate: updatePassword } = usePasswordUpdate();
+
   const onSubmit = (data) => {
     console.log("Security form data:", data);
+    updatePassword(data);
     reset();
   };
 
@@ -22,14 +26,14 @@ const InstructorEditPassword = () => {
         <input
           type="password"
           placeholder="enter your current password"
-          {...register("currentPassword", {
+          {...register("current_password", {
             required: "Current password is required",
           })}
           className="w-full border text-gray rounded-lg px-3 py-2"
         />
-        {errors.currentPassword && (
+        {errors.current_password && (
           <p className="text-red-500 text-sm mt-1">
-            {errors.currentPassword.message}
+            {errors.current_password.message}
           </p>
         )}
       </div>
@@ -39,7 +43,7 @@ const InstructorEditPassword = () => {
         <input
           type="password"
           placeholder="enter your new password"
-          {...register("newPassword", {
+          {...register("new_password", {
             required: "New password is required",
             minLength: {
               value: 6,
@@ -48,9 +52,9 @@ const InstructorEditPassword = () => {
           })}
           className="w-full border text-gray rounded-lg px-3 py-2"
         />
-        {errors.newPassword && (
+        {errors.new_password && (
           <p className="text-red-500 text-sm mt-1">
-            {errors.newPassword.message}
+            {errors.new_password.message}
           </p>
         )}
       </div>
@@ -60,16 +64,16 @@ const InstructorEditPassword = () => {
         <input
           type="password"
           placeholder="enter your re-enter password"
-          {...register("confirmPassword", {
+          {...register("new_password_confirmation", {
             required: "Please confirm your password",
             validate: (value, formValues) =>
-              value === formValues.newPassword || "Passwords do not match",
+              value === formValues.new_password || "Passwords do not match",
           })}
           className="w-full border text-gray     rounded-lg px-3 py-2"
         />
-        {errors.confirmPassword && (
+        {errors.new_password_confirmation && (
           <p className="text-red-500 text-sm mt-1">
-            {errors.confirmPassword.message}
+            {errors.new_password_confirmation.message}
           </p>
         )}
       </div>
