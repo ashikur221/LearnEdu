@@ -72,6 +72,11 @@ import AllQuiz from "@/pages/StudentDashboard/openCourseDetails/AllQuiz";
 import QuizResult from "@/pages/StudentDashboard/openCourseDetails/QuizResult";
 import ModuleDetails from "@/components/institutionDashboardComponents/ModuleDetails";
 import VerifyCertificate from "@/pages/verify-certificate/VerifyCertificate";
+import AiPreparation from "@/components/studentDashboardComponent/AiPreparation";
+import FlashCard from "@/components/studentDashboardComponent/FlashCard";
+import SetupFlashcardTimer from "@/components/studentDashboardComponent/SetupFlashcardTimer";
+import FlashCardExam from "@/components/studentDashboardComponent/FlashCardExam";
+import FlashCardExamResult from "@/components/studentDashboardComponent/FlashCardExamResult";
 
 const router = createBrowserRouter([
   // home routes
@@ -195,6 +200,31 @@ const router = createBrowserRouter([
         //     element: <QuizAttemps />,
         //   },
         // ],
+      },
+      {
+        path: "ai-preparation",
+        element: <AiPreparation />,
+      },
+      {
+        path: "flash-card",
+        children: [
+          {
+            index: true,
+            element: <FlashCard />,
+          },
+          {
+            path: "setup-flashcard-timer/:id",
+            element: <SetupFlashcardTimer />,
+          },
+          {
+            path: "flash-card-exam",
+            element: <FlashCardExam />,
+          },
+          {
+            path: "flash-card-exam-result",
+            element: <FlashCardExamResult />,
+          },
+        ],
       },
       {
         path: "messages",

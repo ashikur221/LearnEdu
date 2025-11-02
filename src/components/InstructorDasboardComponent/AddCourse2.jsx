@@ -3,7 +3,7 @@ import Title from "@/common/Title";
 import { Link } from "react-router-dom";
 import { AiOutlinePlus } from "react-icons/ai";
 import CommonButton from "@/common/CommonButton";
-import { CirclePlus, Pencil } from "lucide-react";
+import { CirclePlus, Pencil, Plus } from "lucide-react";
 import { MdDelete } from "react-icons/md";
 import { Quiz } from "@/assets/icon";
 
@@ -14,6 +14,7 @@ const AddCourse2 = () => {
   const [currentQuizzes, setCurrentQuizzes] = useState([]);
   const [chapterTitle, setChapterTitle] = useState("");
   const [moduleName, setModuleName] = useState("");
+  const [moduleDescription, setModuleDescription] = useState("");
   const [quizData, setQuizData] = useState({
     question: "",
     option1: "",
@@ -21,6 +22,17 @@ const AddCourse2 = () => {
     option3: "",
     option4: "",
   });
+  const [pdfFile, setPdfFile] = useState(null);
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+
+    if (file && file.type === "application/pdf") {
+      setPdfFile(file);
+    } else {
+      alert("Please upload a valid PDF file!");
+    }
+  };
 
   const handleVideoUpload = () => {
     document.getElementById("video_input").click();
@@ -197,6 +209,42 @@ const AddCourse2 = () => {
             placeholder="Enter your module name..."
             className="w-full border rounded-xl py-3 px-4"
           />
+        </div>
+        {/* Module Description */}
+        <div>
+          <label className="block text-theme-primary font-semibold mb-2">
+            Module Description
+          </label>
+          <textarea
+            type="text"
+            rows="3"
+            value={moduleDescription}
+            onChange={(e) => setModuleDescription(e.target.value)}
+            placeholder="Enter your module description..."
+            className="w-full border rounded-xl px-4 py-2"
+          />
+        </div>
+        {/* Upload PDF */}
+        <div className="mt-4">
+          <label className="block text-theme-primary font-semibold mb-2">
+            Upload PDF
+          </label>
+          <input
+            type="file"
+            accept="application/pdf"
+            onChange={handleFileChange}
+            className="hidden"
+            id="pdf-upload"
+          />
+
+          {/* Button */}
+          <label
+            htmlFor="pdf-upload"
+            className="flex items-center gap-2 text-theme-primary px-4 py-2 rounded-xl cursor-pointer hover:bg-theme-dark transition border border-gray-300"
+          >
+            <Plus size={18} />
+            {pdfFile ? pdfFile.name : "Upload PDF"}
+          </label>
         </div>
 
         {/* Upload Video */}
