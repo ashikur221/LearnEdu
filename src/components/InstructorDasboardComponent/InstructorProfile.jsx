@@ -163,7 +163,7 @@ const InstructorProfile = () => {
                     className="flex items-start gap-4 dark:bg-[#1f1f1f]"
                   >
                     <div className="min-w-[45px] min-h-[45px] flex items-center justify-center rounded-full bg-theme-primary text-white font-bold text-lg">
-                      {step.id}
+                      {index + 1}
                     </div>
                     <div>
                       <h3 className="text-lg md:text-xl font-semibold text-theme-primary mb-1">
