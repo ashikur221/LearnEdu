@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 // AddCourse.jsx
 import Title from "@/common/Title";
 import { useAuth } from "@/hooks/useAuth";
@@ -20,26 +21,25 @@ const AddCourse = () => {
   const [videoPreview, setVideoPreview] = useState(null);
   const [thumbnailFile, setThumbnailFile] = useState(null);
   const [videoFile, setVideoFile] = useState(null);
-  const [categories, setCategories] = useState([]);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [selectedCatName, setSelectedCatName] = useState("Select Option");
   const [isLoading, setIsLoading] = useState(false);
 
-  const { token } = useAuth();
+  const { token, categories } = useAuth();
   const axiosSecure = useAxiosSecure();
 
   // ---------- Fetch categories ----------
-  useEffect(() => {
-    const fetchCats = async () => {
-      try {
-        const res = await axiosSecure.get("/course-category");
-        if (res.data.success) setCategories(res.data.data);
-      } catch (e) {
-        toast.error(e?.response?.data?.error);
-      }
-    };
-    fetchCats();
-  }, [token]);
+  // useEffect(() => {
+  //   const fetchCats = async () => {
+  //     try {
+  //       const res = await axiosSecure.get("/course-category");
+  //       if (res.data.success) setCategories(res.data.data);
+  //     } catch (e) {
+  //       toast.error(e?.response?.data?.error);
+  //     }
+  //   };
+  //   fetchCats();
+  // }, [token]);
 
   // ---------- Close dropdown when clicking outside ----------
   useEffect(() => {
@@ -86,7 +86,6 @@ const AddCourse = () => {
       }
       reset();
     } catch (error) {
-      console.log(error);
       toast.error(error?.response?.data?.error);
     } finally {
       setIsLoading(false);

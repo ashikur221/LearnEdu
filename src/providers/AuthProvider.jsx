@@ -1,13 +1,18 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { AuthContext } from "@/context";
 import useAxiosPublic from "@/hooks/useAxiosPublic";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
   const axiosPublic = useAxiosPublic();
+  const axiosSecure = useAxiosPublic();
   const queryClient = useQueryClient();
+  const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   // check if user is logged in
   useEffect(() => {
@@ -64,6 +69,30 @@ const AuthProvider = ({ children }) => {
     },
     [queryClient]
   );
+  useEffect(() => {
+    const fetchCategories = async () => {
+      if (!token) {
+        setLoading(false);
+        return;
+      }
+
+      try {
+        setLoading(true);
+        const res = await axiosSecure.get("/course-category");
+        if (res.data.success) {
+          setCategories(res.data.data);
+        }
+      } catch (error) {
+        toast.error(
+          error?.response?.data?.error || "Failed to load categories"
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCategories();
+  }, [token]);
 
   // handle logout
   const handleLogout = useCallback(() => {
@@ -80,6 +109,8 @@ const AuthProvider = ({ children }) => {
     setUser,
     token,
     handleAuthSuccess,
+    categories,
+    loading,
     handleLogout,
     isProfileLoading,
   };
