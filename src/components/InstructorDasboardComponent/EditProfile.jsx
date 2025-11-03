@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import DeleteStudentAccount from "../studentDashboardComponent/DeleteStudentAccount";
@@ -9,12 +10,15 @@ import useGetProfile from "@/hooks/generalHooks/useGetProfile";
 import useUpdateProfile from "@/hooks/generalHooks/useUpdateProfile";
 import { FiLoader } from "react-icons/fi";
 import { ImageUrl } from "@/utils/data";
+import UpdateEducation from "@/common/UpdateEducation";
+import UpdateSocialLink from "@/common/UpdateSocialLink";
 
 const EditProfile = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [profileImage, setProfileImage] = useState(null);
-  const { register, handleSubmit, setValue, } = useForm();
+  const { register, handleSubmit, setValue } = useForm();
   const axiosSecure = useAxiosSecure();
+  const [isImageBroken, setIsImageBroken] = useState(false);
 
   const { data } = useGetProfile();
   const { mutate: updateProfile } = useUpdateProfile();
@@ -33,13 +37,12 @@ const EditProfile = () => {
     }
   }, [data, setValue]);
 
-
-
   const onSubmit = async (data) => {
     updateProfile(data);
   };
 
   const [image, setImage] = useState("");
+  console.log(image);
 
   const handleUploadImage = () => {
     document.getElementById("image_input").click();
@@ -47,12 +50,16 @@ const EditProfile = () => {
 
   const handleFileChange = async (e) => {
     e.preventDefault();
-    const file = event.target.files[0];
+    const file = e.target.files[0];
     if (file) {
       const toastId = toast.loading("Uploading profile image...");
 
       try {
-        const res = await axiosSecure.post('/profile-image', { avatar: file }, { headers: { 'Content-Type': 'multipart/form-data' } });
+        const res = await axiosSecure.post(
+          "/profile-image",
+          { avatar: file },
+          { headers: { "Content-Type": "multipart/form-data" } }
+        );
         if (res) {
           toast.success(res?.data?.message, { id: toastId });
         }
@@ -63,6 +70,7 @@ const EditProfile = () => {
       setProfileImage(file);
       const imageURL = URL.createObjectURL(file);
       setImage(imageURL);
+      setIsImageBroken(false);
     }
   };
 
@@ -89,14 +97,15 @@ const EditProfile = () => {
           className="hidden"
           onChange={handleFileChange}
         />
-        <div className="w-[150px] h-[150px] rounded-full dark:border-slate-700 border border-[#e5eaf2] flex items-center justify-center">
-          {image === "" ? (
+        <div className="w-[150px] h-[150px] rounded-full dark:border-slate-700 border border-[#e5eaf2] flex items-center justify-center overflow-hidden">
+          {image === "" || isImageBroken ? (
             <CgProfile className="text-[10rem] text-[#e5eaf2] dark:text-slate-500" />
           ) : (
             <img
               src={image}
-              alt="image"
+              alt="profile"
               className="w-full h-full object-cover rounded-full"
+              onError={() => setIsImageBroken(true)}
             />
           )}
         </div>
@@ -111,9 +120,7 @@ const EditProfile = () => {
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         {/* Profile image */}
-        <div className="mb-6 flex items-center flex-col gap-5 justify-center">
-
-        </div>
+        <div className="mb-6 flex items-center flex-col gap-5 justify-center"></div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* First Name */}
           <div>
@@ -137,9 +144,6 @@ const EditProfile = () => {
             />
           </div>
 
-
-
-
           {/* Phone Number */}
           <div>
             <label className="block mb-1 font-medium">Phone Number</label>
@@ -160,18 +164,12 @@ const EditProfile = () => {
               {...register("age")}
               className="w-full border rounded-md px-3 py-2"
             />
-
-
           </div>
 
           {/* Gender */}
-
-
-
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-
           <div className="">
             <CustomGenderSelect register={register} setValue={setValue} />
           </div>
@@ -186,7 +184,6 @@ const EditProfile = () => {
               className="w-full border rounded-md px-3 py-2"
             />
           </div>
-
         </div>
 
         {/* Bio */}
@@ -205,14 +202,18 @@ const EditProfile = () => {
           type="submit"
           className="bg-theme-secondary hover:bg-theme-primary text-white px-8 py-2 rounded-xl cursor-pointer w-full text-center"
         >
-          {
-            updateProfile?.isLoading ?
-              <FiLoader className="text-[1.5rem] animate-spin text-white text-center" />
-              :
-              "Save"
-          }
+          {updateProfile?.isLoading ? (
+            <FiLoader className="text-[1.5rem] animate-spin text-white text-center" />
+          ) : (
+            "Save"
+          )}
         </button>
       </form>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-10">
+        <UpdateEducation />
+        <UpdateSocialLink />
+      </div>
+
       <DeleteStudentAccount
         isModalOpen={isModalOpen}
         setIsModalOpen={setIsModalOpen}

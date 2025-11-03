@@ -98,7 +98,7 @@ const BlogDetails = () => {
         <img
           ref={imgRef}
           src={`${import.meta.env.VITE_IMG_URL}/${updatedData?.image}`}
-          className="w-full h-full object-cover rounded-2xl"
+          className="w-full h-[450px] object-cover rounded-2xl"
           alt="blogDetails"
         />
 
