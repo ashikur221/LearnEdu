@@ -8,6 +8,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { slideInLeft, slideInRight } from "@/animation/Animation";
+import useCourseCategory from "@/hooks/courseHooks/useCourseCategory";
 const courses = [
   {
     id: 1,
@@ -101,6 +102,9 @@ const FeatureCard = () => {
     "Web Developer",
   ];
 
+  const { data } = useCourseCategory();
+  console.log('category', data);
+
   return (
     <div className="section-padding-x py-6 lg:py-12">
       <div className="relative">
@@ -134,11 +138,10 @@ const FeatureCard = () => {
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
                   className={`cursor-pointer rounded-full transition-all duration-300 text-center 
-          ${
-            selectedCategory === cat
-              ? "bg-theme-primary text-white p-3 border border-theme-primary"
-              : "hover:bg-theme-primary hover:text-white hover:p-3 hover:border hover:border-theme-primary"
-          }`}
+          ${selectedCategory === cat
+                      ? "bg-theme-primary text-white p-3 border border-theme-primary"
+                      : "hover:bg-theme-primary hover:text-white hover:p-3 hover:border hover:border-theme-primary"
+                    }`}
                 >
                   {cat}
                 </p>
@@ -149,7 +152,7 @@ const FeatureCard = () => {
           <div className="w-full md:flex-1 grid grid-cols-1 lg:grid-cols-2  xl:grid-cols-3 gap-6 mt-6 lg:mt-12">
             {courses.map((course, index) => (
               <Link
-                to={`/course-details`}
+                to={`/course-details/${course.id}`}
                 key={course.id}
                 className="border-2 rounded-lg p-5 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:shadow-lg transform transition-all duration-500 ease-in-out cursor-pointer"
               >
