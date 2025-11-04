@@ -8,6 +8,7 @@ import { IoChevronDown } from "react-icons/io5";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { FiLoader } from "react-icons/fi";
+import useCourseCategory from "@/hooks/courseHooks/useCourseCategory";
 
 const AddCourse = () => {
   const {
@@ -25,21 +26,9 @@ const AddCourse = () => {
   const [selectedCatName, setSelectedCatName] = useState("Select Option");
   const [isLoading, setIsLoading] = useState(false);
 
-  const { token, categories } = useAuth();
+  const { token } = useAuth();
   const axiosSecure = useAxiosSecure();
-
-  // ---------- Fetch categories ----------
-  // useEffect(() => {
-  //   const fetchCats = async () => {
-  //     try {
-  //       const res = await axiosSecure.get("/course-category");
-  //       if (res.data.success) setCategories(res.data.data);
-  //     } catch (e) {
-  //       toast.error(e?.response?.data?.error);
-  //     }
-  //   };
-  //   fetchCats();
-  // }, [token]);
+  const { categories } = useCourseCategory();
 
   // ---------- Close dropdown when clicking outside ----------
   useEffect(() => {
