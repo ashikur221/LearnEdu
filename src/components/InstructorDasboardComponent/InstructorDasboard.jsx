@@ -8,23 +8,22 @@ import StarRating from "@/common/StartRating";
 import { Link } from "react-router-dom";
 import useGetAllCourse from "@/hooks/instructorHooks/useGetAllCourse";
 import { ImageUrl } from "@/utils/data";
-import Skeleton from 'react-loading-skeleton'
-import 'react-loading-skeleton/dist/skeleton.css'
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 const InstructorDasboard = () => {
-
   const { data, isLoading } = useGetAllCourse();
 
   if (isLoading) {
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 my-4 p-3">
-        {Array.from({ length: 6 })?.map((service) => (
+        {Array.from({ length: 6 })?.map(() => (
           <div className="">
             <Skeleton height={400} />
           </div>
         ))}
       </div>
-    )
+    );
   }
 
   return (
@@ -55,10 +54,9 @@ const InstructorDasboard = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 my-4">
         {data?.courses?.map((service) => (
-          <Link
-            to={"/course-details"}
+          <div
             key={service?.id}
-            className="border-2 rounded-lg p-5 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:shadow-lg transform transition-all duration-500 ease-in-out cursor-pointer"
+            className="border-2 rounded-lg p-5 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:shadow-lg transform transition-all duration-500 ease-in-out"
           >
             <div className="overflow-hidden">
               <img
@@ -70,7 +68,11 @@ const InstructorDasboard = () => {
 
             <div className="flex items-center justify-between py-3">
               <div className="flex items-center gap-3">
-                <img className="w-8 h-8" src={ImageUrl + service?.thumbnail} alt="icon" />
+                <img
+                  className="w-8 h-8"
+                  src={ImageUrl + service?.thumbnail}
+                  alt="icon"
+                />
                 <p>{service.instructor}</p>
               </div>
               <p className="py-2 px-4 rounded-full bg-[#BDC8FF33] text-theme-primary">
@@ -105,11 +107,20 @@ const InstructorDasboard = () => {
                 <StarRating rating={service?.reviews_avg_rating} />
               </div>
             </div>
-          </Link>
+            <div className="flex items-center gap-2 w-full mt-4">
+              <Link className="w-full text-center px-4 py-2 rounded-full text-white bg-theme-primary cursor-pointer hover:bg-theme-secondary transform transition-all duration-200">
+                View Details
+              </Link>
+              <Link
+                to={`/instructor-dashboard/add-course/add-chapter/${service?.id}`}
+                className="w-full text-center px-4 py-2 rounded-full text-white cursor-pointer bg-theme-secondary hover:bg-theme-primary transform transition-all duration-200"
+              >
+                Add Module
+              </Link>
+            </div>
+          </div>
         ))}
       </div>
-
-
     </div>
   );
 };

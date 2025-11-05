@@ -1,8 +1,16 @@
 import { Student } from "@/assets/icon";
+import { useAuth } from "@/hooks/useAuth";
 import { ImageProvider } from "@/lib/ImageProvider";
-import React from "react";
+import React, { useState } from "react";
+import { CgProfile } from "react-icons/cg";
 
 const StudentCommonNavbar = ({ isSidebarOpen, setIsSidebarOpen }) => {
+  const { user } = useAuth();
+  const [isImageBroken, setIsImageBroken] = useState(false);
+
+  const imageURL = user?.avatar
+    ? `${import.meta.env.VITE_IMG_URL}/${user.avatar}`
+    : null;
   return (
     <div
       className="bg-theme-secondary my-4 lg:my-8 py-2 md:py-4 lg:py-12 px-4 rounded-lg bg-no-repeat bg-cover bg-center"
@@ -13,17 +21,24 @@ const StudentCommonNavbar = ({ isSidebarOpen, setIsSidebarOpen }) => {
       <div className="flex items-center justify-between">
         {/* Left: Avatar + Info */}
         <div className="flex gap-3 lg:gap-6 items-center">
-          <img
-            className="w-[60px] md:w-[80px] lg:w-[150px]"
-            src={ImageProvider.student}
-            alt="image"
-          />
+          <div className="w-[80px] sm:w-[100px] lg:w-[120px] rounded-full aspect-square border-2 border-theme-primary overflow-hidden flex items-center justify-center bg-white">
+            {imageURL && !isImageBroken ? (
+              <img
+                src={imageURL}
+                alt="avatar"
+                className="w-full h-full object-cover"
+                onError={() => setIsImageBroken(true)}
+              />
+            ) : (
+              <CgProfile className="text-[4rem] text-[#e5eaf2] dark:text-slate-500" />
+            )}
+          </div>
           <div className="lg:mt-4">
             <div className="flex items-center gap-4">
-              <h2 className="md:text-2xl font-semibold">Kabir Nishat</h2>
+              <h2 className="md:text-2xl font-semibold">{user?.name}</h2>
               {/* <Student className="w-6 lg:w-8" /> */}
             </div>
-            <p className="text-sm md:text-base">Learner</p>
+            <p className="text-sm md:text-base">{user?.user_role?.role}</p>
           </div>
         </div>
 

@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/exhaustive-deps */
+//* eslint-disable react-hooks/exhaustive-deps */
 import { AuthContext } from "@/context";
 import useAxiosPublic from "@/hooks/useAxiosPublic";
 import { useQuery, useQueryClient } from "@tanstack/react-query";

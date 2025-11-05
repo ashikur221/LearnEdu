@@ -249,7 +249,7 @@ const router = createBrowserRouter([
             element: <AddCourse />,
           },
           {
-            path: "add-chapter",
+            path: "add-chapter/:id",
             element: <AddCourse2 />,
           },
         ],

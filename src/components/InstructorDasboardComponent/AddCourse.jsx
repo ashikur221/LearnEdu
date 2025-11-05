@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/exhaustive-deps */
+//* eslint-disable react-hooks/exhaustive-deps */
 // AddCourse.jsx
 import Title from "@/common/Title";
 import { useAuth } from "@/hooks/useAuth";
@@ -28,7 +28,7 @@ const AddCourse = () => {
 
   const { token } = useAuth();
   const axiosSecure = useAxiosSecure();
-  const { categories } = useCourseCategory();
+  const { data: categories } = useCourseCategory();
 
   // ---------- Close dropdown when clicking outside ----------
   useEffect(() => {
@@ -156,7 +156,7 @@ const AddCourse = () => {
                 } w-full absolute top-14 left-0 right-0 z-40 dark:bg-slate-800 bg-[#fff] rounded-xl flex flex-col overflow-hidden transition-all duration-300 ease-in-out`}
                 style={{ boxShadow: "0 15px 60px -15px rgba(0,0,0,0.3)" }}
               >
-                {categories.map((cat) => (
+                {categories?.map((cat) => (
                   <p
                     key={cat.id}
                     className="py-2 px-4 dark:hover:bg-slate-900/40 hover:bg-[#ececec] transition-all duration-200 cursor-pointer"
