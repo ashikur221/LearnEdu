@@ -4,11 +4,11 @@ import StarRating from "@/common/StartRating";
 import Title from "@/common/Title";
 import { ImageProvider } from "@/lib/ImageProvider";
 import { Search } from "lucide-react";
-import React, { useState } from "react";
+import React, { use, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { slideInLeft, slideInRight } from "@/animation/Animation";
 import useCourseCategory from "@/hooks/courseHooks/useCourseCategory";
+import Skeleton from "react-loading-skeleton";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
 const courses = [
   {
     id: 1,
@@ -90,20 +90,21 @@ const courses = [
   },
 ];
 const FeatureCard = () => {
-  const [selectedCategory, setSelectedCategory] = useState("All Course");
-  const categories = [
-    "All Course",
-    "Smart Study Skill",
-    "Digital Basics",
-    "Math Made Easy",
-    "Typing Like a Pro",
-    "Flutter",
-    "UI/UX",
-    "Web Developer",
-  ];
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const { data: categories, isLoading: categoriesLoading } =
+    useCourseCategory();
+  const axiosPublic = useAxiosPublic();
 
-  const { data } = useCourseCategory();
-  console.log('category', data);
+  const allCategories = [{ id: 0, name: "All" }, ...(categories || [])];
+
+  // category loading
+  if (categoriesLoading) {
+    return (
+      <div className="w-full  md:w-[30%] lg:w-[26%] xl:w-[16%] p-6">
+        <Skeleton count={3} height={50} />
+      </div>
+    );
+  }
 
   return (
     <div className="section-padding-x py-6 lg:py-12">
@@ -133,17 +134,17 @@ const FeatureCard = () => {
         <div className="flex flex-col md:flex-row justify-between gap-8">
           <div className="w-full  md:w-[30%] lg:w-[26%] xl:w-[16%] mt-12 bg-white py-5 px-6 shadow-md rounded-lg border">
             <div className="flex flex-col gap-y-8 mt-5 text-gray">
-              {categories.map((cat) => (
+              {allCategories?.map((cat) => (
                 <p
                   key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`cursor-pointer rounded-full transition-all duration-300 text-center 
-          ${selectedCategory === cat
+                  onClick={() => setSelectedCategory(cat.name)}
+                  className={`cursor-pointer rounded-full transition-all duration-300 text-center  ${
+                    selectedCategory === cat.name
                       ? "bg-theme-primary text-white p-3 border border-theme-primary"
                       : "hover:bg-theme-primary hover:text-white hover:p-3 hover:border hover:border-theme-primary"
-                    }`}
+                  }`}
                 >
-                  {cat}
+                  {cat.name}
                 </p>
               ))}
             </div>

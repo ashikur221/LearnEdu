@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+//* eslint-disable no-unused-vars */
 import Title from "@/common/Title";
 import React, { useState } from "react";
 import StudentEditPassword from "./StudentEditPassword";
