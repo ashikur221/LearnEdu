@@ -13,10 +13,12 @@ import {
   Wishlist,
   Withdrow,
 } from "@/assets/icon";
+import { useAuth } from "@/hooks/useAuth";
 import React from "react";
 import { NavLink } from "react-router-dom";
 
 const InstructorSidebar = ({ onNavigate }) => {
+  const { handleLogout } = useAuth();
   return (
     <div className="lg:border rounded-lg bg-white shadow-sm lg:my-4 mt-8">
       {/* Section: Header */}
@@ -148,6 +150,7 @@ const InstructorSidebar = ({ onNavigate }) => {
           <span>Settings</span>
         </NavLink>
         <NavLink
+          onClick={handleLogout}
           to="/"
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${

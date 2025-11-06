@@ -9,6 +9,7 @@ import {
   Settings,
   Wishlist,
 } from "@/assets/icon";
+import { useAuth } from "@/hooks/useAuth";
 import { BookOpen, Brain } from "lucide-react";
 import React, { useState } from "react";
 import { FaChevronDown } from "react-icons/fa6";
@@ -16,6 +17,7 @@ import { NavLink } from "react-router-dom";
 
 const SideBar = ({ onNavigate }) => {
   const [open, setOpen] = useState(false);
+  const { handleLogout } = useAuth();
   return (
     <div className="lg:border rounded-lg bg-white shadow-sm lg:my-4 mt-8">
       {/* Section: Header */}
@@ -200,6 +202,7 @@ const SideBar = ({ onNavigate }) => {
           <span>Settings</span>
         </NavLink>
         <NavLink
+          onClick={handleLogout}
           to="/"
           className={({ isActive }) =>
             `flex items-center gap-3 transition-colors duration-300 cursor-pointer ${

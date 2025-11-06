@@ -1,3 +1,4 @@
+//* eslint-disable react-hooks/exhaustive-deps */
 // AddCourse.jsx
 import Title from "@/common/Title";
 import { useAuth } from "@/hooks/useAuth";
@@ -7,6 +8,7 @@ import { IoChevronDown } from "react-icons/io5";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { FiLoader } from "react-icons/fi";
+import useCourseCategory from "@/hooks/courseHooks/useCourseCategory";
 
 const AddCourse = () => {
   const {
@@ -20,26 +22,13 @@ const AddCourse = () => {
   const [videoPreview, setVideoPreview] = useState(null);
   const [thumbnailFile, setThumbnailFile] = useState(null);
   const [videoFile, setVideoFile] = useState(null);
-  const [categories, setCategories] = useState([]);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [selectedCatName, setSelectedCatName] = useState("Select Option");
   const [isLoading, setIsLoading] = useState(false);
 
   const { token } = useAuth();
   const axiosSecure = useAxiosSecure();
-
-  // ---------- Fetch categories ----------
-  useEffect(() => {
-    const fetchCats = async () => {
-      try {
-        const res = await axiosSecure.get("/course-category");
-        if (res.data.success) setCategories(res.data.data);
-      } catch (e) {
-        toast.error(e?.response?.data?.error);
-      }
-    };
-    fetchCats();
-  }, [token]);
+  const { data: categories } = useCourseCategory();
 
   // ---------- Close dropdown when clicking outside ----------
   useEffect(() => {
@@ -86,7 +75,6 @@ const AddCourse = () => {
       }
       reset();
     } catch (error) {
-      console.log(error);
       toast.error(error?.response?.data?.error);
     } finally {
       setIsLoading(false);
@@ -168,7 +156,7 @@ const AddCourse = () => {
                 } w-full absolute top-14 left-0 right-0 z-40 dark:bg-slate-800 bg-[#fff] rounded-xl flex flex-col overflow-hidden transition-all duration-300 ease-in-out`}
                 style={{ boxShadow: "0 15px 60px -15px rgba(0,0,0,0.3)" }}
               >
-                {categories.map((cat) => (
+                {categories?.map((cat) => (
                   <p
                     key={cat.id}
                     className="py-2 px-4 dark:hover:bg-slate-900/40 hover:bg-[#ececec] transition-all duration-200 cursor-pointer"

@@ -42,7 +42,6 @@ const EditProfile = () => {
   };
 
   const [image, setImage] = useState("");
-  console.log(image);
 
   const handleUploadImage = () => {
     document.getElementById("image_input").click();
