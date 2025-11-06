@@ -160,9 +160,6 @@ const response = {
 const course = response.data;
 
 const CourseContent = ({ data }) => {
-
-  
-
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [discountInfo, setDiscountInfo] = useState();
   const [couponCode, setCouponCode] = useState("");

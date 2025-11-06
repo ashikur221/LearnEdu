@@ -9,12 +9,9 @@ import React from "react";
 import { ScrollRestoration, useParams } from "react-router-dom";
 
 const CourseDetailsPage = () => {
-
   const { id } = useParams();
-  console.log(id);
   const { data: courseData } = useSingleCourseData(id);
-
-
+  console.log(courseData);
 
   return (
     <div>

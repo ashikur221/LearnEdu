@@ -1,6 +1,10 @@
-import React from "react";
+/* eslint-disable no-constant-condition */
+import React, { useState } from "react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { CustomDuration, CustomLesson } from "@/lib/IconProvider";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
+import { useAuth } from "@/hooks/useAuth";
+import { FiLoader } from "react-icons/fi";
 
 const CourseRightSection = ({
   course,
@@ -8,6 +12,36 @@ const CourseRightSection = ({
   couponCode,
   setCouponCode,
 }) => {
+  const axiosSecure = useAxiosSecure();
+  const { token } = useAuth();
+  const [loading, setLoading] = useState(false);
+
+  const payment = async () => {
+    try {
+      setLoading(true);
+
+      const res = await axiosSecure.post(
+        `/enroll-course/${course.id}`,
+        {},
+        {
+          headers: {
+            authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const redirectUrl = res?.data?.url;
+      if (redirectUrl) {
+        window.open(redirectUrl, "_blank");
+      } else {
+        console.error("Payment URL not found");
+      }
+    } catch (error) {
+      console.error("Payment error:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <>
       <div className="">
@@ -50,8 +84,15 @@ const CourseRightSection = ({
                   <p className="text-2xl lg:text-4xl  text-black font-merriweather font-semibold">
                     ${course?.price.toFixed(2)}
                   </p>
-                  <button className="bg-theme-primary hover:bg-theme-secondary text-white px-8 py-4 rounded-full cursor-pointer">
-                    Enroll Now
+                  <button
+                    onClick={payment}
+                    className="bg-theme-primary hover:bg-theme-secondary text-white px-8 py-4 rounded-full cursor-pointer"
+                  >
+                    {loading ? (
+                      <FiLoader className="text-[1.5rem] animate-spin text-white text-center" />
+                    ) : (
+                      <span> Enroll Now</span>
+                    )}
                   </button>
                 </div>
               )}
