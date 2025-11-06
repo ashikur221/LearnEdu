@@ -2,6 +2,7 @@ import banner from "@/assets/images/courseBanner.png";
 import { useGSAP } from "@gsap/react";
 import { useRef } from "react";
 import { gsap } from "gsap";
+import { ImageUrl } from "@/utils/data";
 
 const CommonBanner = ({ bannerImg, title }) => {
 
@@ -32,7 +33,7 @@ const CommonBanner = ({ bannerImg, title }) => {
             {/* Video Background */}
 
             <img
-                src={bannerImg}
+                src={ImageUrl + bannerImg}
                 alt="Banner"
                 className="absolute top-0 left-0 w-full h-full object-cover"
             />

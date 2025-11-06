@@ -1,3 +1,4 @@
+import { ImageUrl } from '@/utils/data';
 import dayjs from 'dayjs';
 import React from 'react';
 import { FaStar } from 'react-icons/fa6';
@@ -5,12 +6,15 @@ import { FaStar } from 'react-icons/fa6';
 
 
 const CourseLeftSection = ({ course }) => {
+
+    console.log('course data', course);
+
     return (
         <div>
             {/* banner */}
             <div className="space-y-4 md:space-y-5">
                 <img
-                    src={course?.thumbnail}
+                    src={ImageUrl + course?.thumbnail}
                     className="w-full max-h-[500px] object-cover"
                     alt={course?.title}
                 />
@@ -18,9 +22,9 @@ const CourseLeftSection = ({ course }) => {
 
             {/* summary */}
             <div className="space-y-4 md:space-y-5 mt-4">
-                <button className='bg-theme-primary text-sm lg:text-xl text-white px-4 py-2 rounded-full'>
-                    {course?.category}
-                </button>
+                {/* <button className='bg-theme-primary text-sm lg:text-xl text-white px-4 py-2 rounded-full'>
+                    {course?.slug}
+                </button> */}
                 <p className="text-xl md:text-4xl font-merriweather font-semibold">{course?.title}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-4 items-center ">
                     <div className="flex items-center gap-2 ">
