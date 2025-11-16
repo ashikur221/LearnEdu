@@ -7,6 +7,12 @@ import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import { MoveLeft, MoveRight } from "lucide-react";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import { useQuery } from "@tanstack/react-query";
+
+import Skeleton from 'react-loading-skeleton'
+import 'react-loading-skeleton/dist/skeleton.css'
+import { ImageUrl } from "@/utils/data";
 
 const testimonials = [
   {
@@ -40,6 +46,28 @@ const testimonials = [
 ];
 
 const OurStudentSay = () => {
+
+  const axiosPublic = useAxiosPublic();
+  const { data: allTestimonials, isLoading } = useQuery({
+    queryKey: ["allTestimonials"],
+    queryFn: async () => {
+      const res = await axiosPublic.get('/testimonial');
+      return res?.data?.data;
+    }
+  })
+
+
+  if (isLoading) {
+    return (
+      <div className="section-padding-x section-padding-y">
+        <div className="relative">
+          <Skeleton height={400} />
+        </div>
+      </div>
+    )
+  }
+
+
   return (
     <div className="section-padding-x section-padding-y">
       <div className="relative">
@@ -88,26 +116,27 @@ const OurStudentSay = () => {
           }}
           className="mt-6 lg:mt-12 mx-10"
         >
-          {testimonials.map((item) => (
+          {allTestimonials?.map((item) => (
             <SwiperSlide key={item.id} className="py-10">
               <div className="bg-white p-8 rounded-lg shadow border min-h-[280px] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-1 py-3">
-                    <Star />
-                    <Star />
-                    <Star />
-                    <Star />
-                    <HalfStar />
+                    {
+                      Array.from({ length: item.rating > 5 ? 5 : item.rating })?.map((star) => (
+                        <Star />
+                      ))
+                    }
+
                   </div>
                   <p className="md:text-[20px] py-2 text-[#141414] font-medium">
-                    "{item.text}"
+                    "{item?.coment}"
                   </p>
                 </div>
                 <div className="flex items-center gap-4 pt-4">
-                  <img className="w-12 h-12" src={item.image} alt="icon" />
+                  <img className="w-12 h-12" src={ImageUrl + item?.image} alt="icon" />
                   <div>
-                    <h2 className="font-semibold md:text-lg">{item.name}</h2>
-                    <p className="text-gray text-sm">{item.title}</p>
+                    <h2 className="font-semibold md:text-lg">{item?.name}</h2>
+                    <p className="text-gray text-sm">{item?.designation}</p>
                   </div>
                 </div>
               </div>

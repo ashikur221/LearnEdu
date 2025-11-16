@@ -4,85 +4,11 @@ import { ImageProvider } from "@/lib/ImageProvider";
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import FeatureModal from "@/common/FeatureModal";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import { useQuery } from "@tanstack/react-query";
+import { ImageUrl } from "@/utils/data";
 
-const features = [
-  {
-    id: 1,
-    icon: ImageProvider.feature3,
-    title: "Video, PDF, and quiz support",
-    description:
-      "We offer rich content formats including videos, PDFs, and interactive quizzes to enhance learning and keep users engaged.",
-    details:
-      "With this feature, instructors can upload high-quality video lectures, attach supporting PDF documents for deeper study, and create quizzes to test learner understanding.",
-    position: "top-left",
-  },
-  {
-    id: 2,
-    icon: ImageProvider.feature2,
-    title: "Video & Communication Features",
-    description:
-      "Our platform supports multiple languages, making learning accessible and comfortable for users from diverse backgrounds.",
-    details: "This feature supports integrated video calls and chat.",
-    position: "top",
-  },
-  {
-    id: 3,
-    icon: ImageProvider.feature4,
-    title: "LMS with progress tracking and assessments",
-    description:
-      "Our platform supports multiple languages, making learning accessible and comfortable for users from diverse backgrounds.",
-    details:
-      "Students benefit from progress bars, personalized feedback, and badges.",
-    position: "top-right",
-  },
-  {
-    id: 4,
-    icon: ImageProvider.feature5,
-    title: "Zoom/live session integration",
-    description:
-      "Our platform supports multiple languages, making learning accessible and comfortable for users from diverse backgrounds.",
-    details:
-      "Instructors can schedule sessions, manage attendance, and record.",
-    position: "right",
-  },
-  {
-    id: 5,
-    icon: ImageProvider.feature6,
-    title: "Exam Preparation Section",
-    description:
-      "Our platform supports multiple languages, making learning accessible and comfortable for users from diverse backgrounds.",
-    details: "Includes instant feedback and detailed explanations.",
-    position: "bottom-right",
-  },
-  {
-    id: 6,
-    icon: ImageProvider.feature7,
-    title: "AI-powered exam simulation",
-    description:
-      "Our platform supports multiple languages, making learning accessible and comfortable for users from diverse backgrounds.",
-    details: "Adapts difficulty, gives feedback, and tracks weak areas.",
-    position: "bottom",
-    isHighlighted: true,
-  },
-  {
-    id: 7,
-    icon: ImageProvider.feature8,
-    title: "Booking system for mentorship",
-    description:
-      "Our platform supports multiple languages, making learning accessible and comfortable for users from diverse backgrounds.",
-    details: "Syncs with calendars, sends reminders, supports rescheduling.",
-    position: "bottom-left",
-  },
-  {
-    id: 8,
-    icon: ImageProvider.feature1,
-    title: "Multi-language support",
-    description:
-      "Our platform supports multiple languages, making learning accessible and comfortable for users from diverse backgrounds.",
-    details: "Supports auto-detection & subtitle support.",
-    position: "left",
-  },
-];
+
 
 const OurFeature = () => {
   const [modalOpen, setModalOpen] = useState(false);
@@ -116,6 +42,81 @@ const OurFeature = () => {
         return "";
     }
   };
+
+  const axiosPublic = useAxiosPublic();
+  const { data: featureData, isSuccess } = useQuery({
+    queryKey: ["featureData"],
+    queryFn: async () => {
+      const res = await axiosPublic.get('/whofor');
+      return res?.data?.data;
+    }
+  })
+
+
+
+  let features = [];
+  if (isSuccess) {
+    features = [
+      {
+        id: 1,
+        icon: ImageUrl + featureData[0]?.image,
+        title: featureData[0]?.title,
+        description: featureData[0]?.description,
+        position: "top-left",
+      },
+      {
+        id: 2,
+        icon: ImageUrl + featureData[1]?.image,
+        title: featureData[1]?.title,
+        description: featureData[1]?.description,
+        position: "top",
+      },
+      {
+        id: 3,
+        icon: ImageUrl + featureData[2]?.image,
+        title: featureData[2]?.title,
+        description: featureData[2]?.description,
+        position: "top-right",
+      },
+      {
+        id: 4,
+        icon: ImageUrl + featureData[3]?.image,
+        title: featureData[3]?.title,
+        description: featureData[3]?.description,
+        position: "right",
+      },
+      {
+        id: 5,
+        icon: ImageUrl + featureData[4]?.image,
+        title: featureData[4]?.title,
+        description: featureData[4]?.description,
+        position: "bottom-right",
+      },
+      {
+        id: 6,
+        icon: ImageUrl + featureData[5]?.image,
+        title: featureData[5]?.title,
+        description: featureData[5]?.description,
+        position: "bottom",
+        isHighlighted: true,
+      },
+      {
+        id: 7,
+        icon: ImageUrl + featureData[6]?.image,
+        title: featureData[6]?.title,
+        description: featureData[6]?.description,
+        position: "bottom-left",
+      },
+      {
+        id: 8,
+        icon: ImageUrl + featureData[7]?.image,
+        title: featureData[7]?.title,
+        description: featureData[7]?.description,
+        position: "left",
+      },
+    ];
+  }
+
 
   return (
     <div className="bg-white py-16">
@@ -159,7 +160,7 @@ const OurFeature = () => {
             </div>
 
             {/* Feature Boxes */}
-            {features.map((feature, index) => (
+            {features?.map((feature, index) => (
               <div
                 key={feature.id}
                 className={getPositionClasses(feature.position)}
@@ -169,11 +170,10 @@ const OurFeature = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: index * 0.1 }}
                   onClick={() => handleCardClick(feature)}
-                  className={`w-[350px] h-[230px] p-5 rounded-lg cursor-pointer transition-all duration-300 hover:scale-105 hover:text-white ${
-                    feature.isHighlighted
-                      ? "bg-blue-800 text-white shadow-xl"
-                      : "border border-yellow-300 shadow-lg bg-white hover:bg-blue-800"
-                  }`}
+                  className={`w-[350px] h-[230px] p-5 rounded-lg cursor-pointer transition-all duration-300 hover:scale-105 hover:text-white ${feature.isHighlighted
+                    ? "bg-blue-800 text-white shadow-xl"
+                    : "border border-yellow-300 shadow-lg bg-white hover:bg-blue-800"
+                    }`}
                 >
                   <div className="flex items-start gap-3">
                     <div className="flex-shrink-0 w-10 h-10">
@@ -185,20 +185,18 @@ const OurFeature = () => {
                     </div>
                     <div className="flex-1">
                       <h3
-                        className={`font-bold text-lg mb-2 ${
-                          feature.isHighlighted ? "text-white" : ""
-                        }`}
+                        className={`font-bold text-lg mb-2 ${feature.isHighlighted ? "text-white" : ""
+                          }`}
                       >
                         {feature.title}
                       </h3>
                       <p
-                        className={`text-[15px] leading-relaxed ${
-                          feature.isHighlighted
-                            ? "text-gray-300"
-                            : "text-gray-400"
-                        }`}
+                        className={`text-[15px] leading-relaxed ${feature.isHighlighted
+                          ? "text-gray-300"
+                          : "text-gray-400"
+                          }`}
                       >
-                        {feature.description}
+                        {feature.description.length > 100 ? feature.description.slice(0, 100) + "..." : feature.description}
                       </p>
                     </div>
                   </div>
