@@ -1,7 +1,9 @@
+import { ImageUrl } from "@/utils/data";
 import { ArrowRight } from "lucide-react";
 import React from "react";
 
 const BlogCard = ({ blogData }) => {
+  console.log('blog data', blogData);
   return (
     <div>
       <div
@@ -11,7 +13,7 @@ const BlogCard = ({ blogData }) => {
         <div className="overflow-hidden">
           <img
             className="w-full hover:scale-105 transition duration-500 ease-in-out"
-            src={`${import.meta.env.VITE_IMG_URL}/${blogData?.image}`}
+            src={ImageUrl + blogData?.image}
             alt={blogData?.title || "blog image"}
           />
         </div>

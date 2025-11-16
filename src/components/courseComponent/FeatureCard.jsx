@@ -116,7 +116,8 @@ const FeatureCard = () => {
     }
   })
 
- 
+
+  
 
 
   // category loading
