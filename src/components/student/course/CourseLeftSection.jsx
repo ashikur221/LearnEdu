@@ -29,7 +29,7 @@ const CourseLeftSection = ({ course }) => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-4 items-center ">
                     <div className="flex items-center gap-2 ">
                         <img
-                            src={`${course?.instructor?.image}`}
+                            src={`${ImageUrl + course?.user?.avatar}`}
                             alt="Instructor"
                             className="w-12 h-12 md:w-20 md:h-20 rounded-full"
                         />
@@ -38,7 +38,7 @@ const CourseLeftSection = ({ course }) => {
                                 {course?.instructor?.experience}
                             </p>
                             <p className="text-base md:text-lg font-medium">
-                                {course?.instructor?.name || "Instructor Name"}
+                                {course?.user?.name || "Instructor Name"}
                             </p>
                         </div>
                     </div>

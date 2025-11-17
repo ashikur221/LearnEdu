@@ -15,7 +15,7 @@ const CourseRightSection = ({
           <CardHeader>
             {course?.video ? (
               <video
-                src={`${course.video}`}
+                src={`${course?.video}`}
                 controls
                 className="w-full h-[350px] object-cover rounded-xl"
               ></video>

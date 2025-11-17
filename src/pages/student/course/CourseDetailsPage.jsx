@@ -5,6 +5,7 @@ import CourseContent from "@/components/student/course/CourseContent";
 import Newsletter from "@/components/student/course/Newsletter";
 import useSingleCourseData from "@/hooks/courseHooks/useSingleCourseData";
 import { ImageProvider2 } from "@/lib/ImageProvider2";
+import { ImageUrl } from "@/utils/data";
 import React from "react";
 import { ScrollRestoration, useParams } from "react-router-dom";
 
