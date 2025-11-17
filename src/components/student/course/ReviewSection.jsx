@@ -12,7 +12,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const ReviewSection = ({ rattings, allData }) => {
-    console.log(allData)
+    console.log('rattings', rattings);
     const BASE_URL = import.meta.env.VITE_IMG_URL;
 
     // Create refs for different sections
@@ -157,7 +157,7 @@ const ReviewSection = ({ rattings, allData }) => {
                                 </div>
 
                                 <p className="mt-2 text-sm sm:text-base text-gray-500 ">
-                                "I can't thank enough for the incredible courses they offer. I completed the 'Web Development Fundamentals' course, and it not only gave me the skills."
+                                    "I can't thank enough for the incredible courses they offer. I completed the 'Web Development Fundamentals' course, and it not only gave me the skills."
                                 </p>
                             </div>
                         </div>

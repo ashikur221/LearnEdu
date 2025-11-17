@@ -33,11 +33,10 @@ export default function CourseTabs({ courseData, data2 }) {
           <button
             key={tab}
             onClick={() => setActiveTab(tab.label)}
-            className={`px-3 py-1 md:px-5 md:py-2 rounded-full text-sm md:text-lg font-medium whitespace-nowrap transition cursor-pointer ${
-              activeTab === tab.label
+            className={`px-3 py-1 md:px-5 md:py-2 rounded-full text-sm md:text-lg font-medium whitespace-nowrap transition cursor-pointer ${activeTab === tab.label
                 ? "bg-theme-primary text-white"
                 : "text-gray-700 hover:bg-gray-100"
-            }`}
+              }`}
           >
             {tab.label}
           </button>

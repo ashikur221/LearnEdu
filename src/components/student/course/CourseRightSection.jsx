@@ -5,6 +5,7 @@ import { CustomDuration, CustomLesson } from "@/lib/IconProvider";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
 import { useAuth } from "@/hooks/useAuth";
 import { FiLoader } from "react-icons/fi";
+import toast from "react-hot-toast";
 
 const CourseRightSection = ({
   course,
@@ -38,6 +39,7 @@ const CourseRightSection = ({
       }
     } catch (error) {
       console.error("Payment error:", error);
+      toast.error(error?.response?.data?.message + ' Please Log in first');
     } finally {
       setLoading(false);
     }
@@ -49,7 +51,7 @@ const CourseRightSection = ({
           <CardHeader>
             {course?.video ? (
               <video
-                src={`${course.video}`}
+                src={`${course?.video}`}
                 controls
                 className="w-full h-[350px] object-cover rounded-xl"
               ></video>
@@ -64,20 +66,20 @@ const CourseRightSection = ({
             {/* Price Section */}
             <div className="mb-6">
               {/* discountInfo */}
-              {false ? (
+              {course?.offer_price ? (
                 <div className="space-y-1">
                   <p className="text-xl text-gray-500 line-through">
                     ${course?.price.toFixed(2)}
                   </p>
                   <p className="text-4xl font-bold text-green-600">
-                    ${course?.price.toFixed(2)}{" "}
-                    <span className="text-sm text-red-500">
-                      (${discountInfo.discount_amount} off)
-                    </span>
+                    ${course?.offer_price.toFixed(2)}{" "}
+                    {/* <span className="text-sm text-red-500">
+                      (${course?.offer_price} off)
+                    </span> */}
                   </p>
-                  <p className="text-sm text-green-500">
+                  {/* <p className="text-sm text-green-500">
                     Coupon applied: {discountInfo.coupon_code}
-                  </p>
+                  </p> */}
                 </div>
               ) : (
                 <div className="space-y-1 flex justify-between items-center">

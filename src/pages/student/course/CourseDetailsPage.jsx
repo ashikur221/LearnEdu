@@ -5,13 +5,14 @@ import CourseContent from "@/components/student/course/CourseContent";
 import Newsletter from "@/components/student/course/Newsletter";
 import useSingleCourseData from "@/hooks/courseHooks/useSingleCourseData";
 import { ImageProvider2 } from "@/lib/ImageProvider2";
+import { ImageUrl } from "@/utils/data";
 import React from "react";
 import { ScrollRestoration, useParams } from "react-router-dom";
 
 const CourseDetailsPage = () => {
   const { id } = useParams();
   const { data: courseData } = useSingleCourseData(id);
-  console.log(courseData);
+  console.log('from Course Details',id, courseData);
 
   return (
     <div>
@@ -21,7 +22,7 @@ const CourseDetailsPage = () => {
         title={courseData?.data?.title}
       />
       <CommonPageWrapper>
-        <CourseContent data={courseData?.data} />
+        <CourseContent courseData={courseData} />
         <Newsletter />
       </CommonPageWrapper>
     </div>

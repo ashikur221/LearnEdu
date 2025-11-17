@@ -6,6 +6,7 @@ import {
     CustomYoutube2,
     CustomLock
 } from "@/lib/IconProvider";
+import { ImageUrl } from "@/utils/data";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { useRef } from "react";
@@ -44,17 +45,19 @@ const InstructorSection = ({ courseData }) => {
             )
     }, [])
 
+    console.log("instructor sction", courseData)
+
     return (
         <div className="px-4 sm:px-6 py-8">
             <div className="flex flex-col  md:flex-row ">
                 {/* Image Section */}
                 <div ref={imgRef} className="md:w-1/2 ">
-                    {courseData?.instructor?.image ? (
+                    {courseData?.user?.avatar ? (
                         <div className=" flex justify-center md:justify-start">
                             <img
-                                src={`${courseData?.instructor?.image}`}
+                                src={`${ImageUrl + courseData?.user?.avatar}`}
                                 className="w-10/12 rounded-lg shadow-md"
-                                alt={courseData?.instructor?.name}
+                                alt={courseData?.user?.name}
                             />
                         </div>
                     ) : (
@@ -67,13 +70,13 @@ const InstructorSection = ({ courseData }) => {
                     <div className="border p-5 rounded-2xl border-black">
                         <div className="border-b pb-4 border-dashed border-gray-300">
                             <h2 className="text-2xl sm:text-3xl font-semibold text-gray-800">
-                                {courseData?.instructor?.name}
+                                {courseData?.user?.name}
                             </h2>
                             <p className="text-gray-600 text-base mt-1">
-                                {courseData?.instructor?.designation}
+                                {courseData?.user?.instructor?.designation}
                             </p>
                             <p className="text-gray-600 text-base">
-                                {courseData?.instructor?.experience}
+                                {courseData?.user?.instructor?.experience}
                             </p>
                         </div>
                     </div>
@@ -81,10 +84,10 @@ const InstructorSection = ({ courseData }) => {
 
 
 
-                    <div  className="border p-5 rounded-2xl border-black">
+                    <div className="border p-5 rounded-2xl border-black">
 
                         <h2 className="text-sm sm:text-xl font-semibold text-gray-800">
-                            About Kabir Nishat
+                            About  {courseData?.user?.name}
                         </h2>
                         {/* Bio Section */}
                         <div className="space-y-3">
@@ -100,10 +103,10 @@ const InstructorSection = ({ courseData }) => {
                             className="flex gap-3 sm:gap-4 flex-wrap pt-2"
                         >
                             {[
-                                { icon: CustomFB2, url: courseData?.instructor?.facebook_link },
-                                { icon: CustomYoutube2, url: courseData?.instructor?.youtube_link },
-                                { icon: CustomInsta2, url: courseData?.instructor?.instagram_link },
-                                { icon: CustomX2, url: courseData?.instructor?.twitter_link },
+                                { icon: CustomFB2, url: courseData?.user?.instructor?.facebook_link },
+                                { icon: CustomYoutube2, url: courseData?.user?.instructor?.youtube_link },
+                                { icon: CustomInsta2, url: courseData?.user?.instructor?.instagram_link },
+                                { icon: CustomX2, url: courseData?.user?.instructor?.twitter_link },
                             ].map((social, index) => (
                                 <a
                                     key={index}
