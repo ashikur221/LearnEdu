@@ -108,7 +108,9 @@ const InstructorDasboard = () => {
               </div>
             </div>
             <div className="flex items-center gap-2 w-full mt-4">
-              <Link className="w-full text-center px-4 py-2 rounded-full text-white bg-theme-primary cursor-pointer hover:bg-theme-secondary transform transition-all duration-200">
+              <Link
+                to={`/instructor-dashboard/update-course/${service?.id}`}
+                className="w-full text-center px-4 py-2 rounded-full text-white bg-theme-primary cursor-pointer hover:bg-theme-secondary transform transition-all duration-200">
                 View Details
               </Link>
               <Link

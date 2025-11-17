@@ -78,6 +78,8 @@ import SetupFlashcardTimer from "@/components/studentDashboardComponent/SetupFla
 import FlashCardExam from "@/components/studentDashboardComponent/FlashCardExam";
 import FlashCardExamResult from "@/components/studentDashboardComponent/FlashCardExamResult";
 import ResetOtp from "@/pages/authPages/ResetOtp";
+import AddCourseModule from "@/components/InstructorDasboardComponent/AddCourseModule";
+import UpdateCourse from "@/components/InstructorDasboardComponent/UpdateCourse";
 
 const router = createBrowserRouter([
   // home routes
@@ -242,6 +244,10 @@ const router = createBrowserRouter([
         element: <InstructorProfile />,
       },
       {
+        path: "update-course/:id",
+        element: <UpdateCourse />
+      },
+      {
         path: "add-course",
         children: [
           {
@@ -250,10 +256,11 @@ const router = createBrowserRouter([
           },
           {
             path: "add-chapter/:id",
-            element: <AddCourse2 />,
+            element: <AddCourseModule />,
           },
         ],
       },
+
       {
         path: "create-quiz",
         children: [
@@ -360,6 +367,7 @@ const router = createBrowserRouter([
           },
         ],
       },
+
       {
         path: "add-course",
         children: [

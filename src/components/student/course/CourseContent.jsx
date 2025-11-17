@@ -159,10 +159,7 @@ const response = {
 
 const course = response.data;
 
-const CourseContent = ({ data }) => {
-
-  
-
+const CourseContent = ({ courseData }) => {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [discountInfo, setDiscountInfo] = useState();
   const [couponCode, setCouponCode] = useState("");
@@ -233,15 +230,15 @@ const CourseContent = ({ data }) => {
           ref={leftSectionRef}
           className="w-full lg:w-3/4 space-y-6 lg:space-y-10"
         >
-          <CourseLeftSection course={data} />
+          <CourseLeftSection course={courseData?.data} />
 
-          <CourseTabs courseData={course} data2={response?.review_statistics} />
+          <CourseTabs courseData={courseData?.data} data2={courseData?.review_statistics} />
         </div>
 
         {/* right card */}
         <div ref={rightSectionRef} className="w-full lg:w-1/2 mt-6 lg:mt-0">
           <CourseRightSection
-            course={course}
+            course={courseData?.data}
             discountInfo={discountInfo}
             couponCode={couponCode}
             setCouponCode={setCouponCode}

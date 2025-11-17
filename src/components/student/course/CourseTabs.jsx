@@ -12,15 +12,8 @@ const tabs = [
   { label: "Review" },
 ];
 
-const firstExample = {
-  size: 30,
-  value: 2.5,
-  edit: false,
-};
-
 export default function CourseTabs({ courseData, data2 }) {
   const BASE_URL = import.meta.env.VITE_IMG_URL;
-  console.log(data2);
   const [activeTab, setActiveTab] = useState("Overview");
 
   const content = {

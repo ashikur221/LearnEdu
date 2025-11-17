@@ -112,6 +112,8 @@ const OverviewSection = ({ courseData }) => {
         );
     }, []);
 
+    console.log('data10', courseData);
+
     return (
         <div ref={sectionRef} className="space-y-5">
             <div className="">
@@ -127,9 +129,9 @@ const OverviewSection = ({ courseData }) => {
             </div>
             <div className="space-y-5">
                 <div ref={secondHeadingRef}>
-                    <h2 className="text-lg md:text-3xl font-semibold mb-2">
+                    {/* <h2 className="text-lg md:text-3xl font-semibold mb-2">
                         What You Will Learn?
-                    </h2>
+                    </h2> */}
                 </div>
                 <div ref={secondContentRef} dangerouslySetInnerHTML={{ __html: courseData?.infos }}></div>
             </div>

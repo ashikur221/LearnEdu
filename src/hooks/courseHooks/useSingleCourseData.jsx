@@ -5,7 +5,7 @@ import useAxiosSecure from '../useAxiosSecure';
 const useSingleCourseData = (id) => {
     const axiosSecure = useAxiosSecure();
     return useQuery({
-        queryKey: ['single-course-data'],
+        queryKey: ['singleDataCourse', id],
         queryFn: async () => {
             const res = await axiosSecure.get(`/course-details/${id}`);
             return res?.data;

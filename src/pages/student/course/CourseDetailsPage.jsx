@@ -10,12 +10,9 @@ import React from "react";
 import { ScrollRestoration, useParams } from "react-router-dom";
 
 const CourseDetailsPage = () => {
-
   const { id } = useParams();
-  console.log(id);
   const { data: courseData } = useSingleCourseData(id);
-
-
+  console.log('from Course Details',id, courseData);
 
   return (
     <div>
@@ -25,7 +22,7 @@ const CourseDetailsPage = () => {
         title={courseData?.data?.title}
       />
       <CommonPageWrapper>
-        <CourseContent data={courseData?.data} />
+        <CourseContent courseData={courseData} />
         <Newsletter />
       </CommonPageWrapper>
     </div>
