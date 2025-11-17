@@ -1,7 +1,9 @@
 import { Book, Clock, HalfStar, Star } from "@/assets/icon";
 import StarRating from "@/common/StartRating";
 import Title from "@/common/Title";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
 import { ImageProvider } from "@/lib/ImageProvider";
+import { useQuery } from "@tanstack/react-query";
 import React from "react";
 import { Link } from "react-router-dom";
 const courses = [
@@ -112,6 +114,15 @@ const courses = [
 ];
 
 const CourseCard = () => {
+  const axiosPublic = useAxiosPublic();
+
+  const { data, isLoading } = useQuery({
+    queryKey: ["coursesData"],
+    queryFn: async () => {
+      const res = await axiosPublic.get(`/courses?limit=8`);
+      return res?.data?.data;
+    },
+  });
   return (
     <div className="section-padding-x  lg:py-12">
       <div className="relative">

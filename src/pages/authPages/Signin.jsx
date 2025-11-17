@@ -141,19 +141,6 @@ const Signin = () => {
           </button>
         </form>
 
-        {/* OR */}
-        {/* <div className="flex items-center my-4">
-            <div className="flex-grow h-px bg-gray-300"></div>
-            <span className="px-2 text-sm text-gray-500">Or login with</span>
-            <div className="flex-grow h-px bg-gray-300"></div>
-          </div> */}
-
-        {/* Google */}
-        {/* <button className="w-8/12 mx-auto border rounded-full py-2 flex justify-center items-center gap-2 bg-gray-100 transition">
-            <FcGoogle className="text-xl" />
-            Continue with Google
-          </button> */}
-
         {/* Footer */}
         <p className="text-center text-sm text-gray-600 mt-6">
           Don't have an account?{" "}
