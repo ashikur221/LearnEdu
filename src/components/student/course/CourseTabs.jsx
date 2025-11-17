@@ -12,7 +12,7 @@ const tabs = [
   { label: "Review" },
 ];
 
-export default function CourseTabs({ courseData, data2 }) {
+export default function CourseTabs({ courseData, data2, refetch }) {
   const BASE_URL = import.meta.env.VITE_IMG_URL;
   const [activeTab, setActiveTab] = useState("Overview");
 
@@ -22,7 +22,11 @@ export default function CourseTabs({ courseData, data2 }) {
     Instructor: <InstructorSection courseData={courseData} />,
     Review: (
       <div>
-        <ReviewSection rattings={data2} allData={courseData} />
+        <ReviewSection
+          rattings={data2}
+          allData={courseData}
+          refetch={refetch}
+        />
       </div>
     ),
   };
@@ -33,10 +37,11 @@ export default function CourseTabs({ courseData, data2 }) {
           <button
             key={tab}
             onClick={() => setActiveTab(tab.label)}
-            className={`px-3 py-1 md:px-5 md:py-2 rounded-full text-sm md:text-lg font-medium whitespace-nowrap transition cursor-pointer ${activeTab === tab.label
+            className={`px-3 py-1 md:px-5 md:py-2 rounded-full text-sm md:text-lg font-medium whitespace-nowrap transition cursor-pointer ${
+              activeTab === tab.label
                 ? "bg-theme-primary text-white"
                 : "text-gray-700 hover:bg-gray-100"
-              }`}
+            }`}
           >
             {tab.label}
           </button>

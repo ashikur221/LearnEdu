@@ -13,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 import CourseLeftSection from "./CourseLeftSection";
 import CourseRightSection from "./CourseRightSection";
 import CourseTabs from "./CourseTabs";
+import CourseReviewForm from "./CourseReviewForm";
 
 const response = {
   success: true,
@@ -159,7 +160,7 @@ const response = {
 
 const course = response.data;
 
-const CourseContent = ({ courseData }) => {
+const CourseContent = ({ courseData, refetch }) => {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [discountInfo, setDiscountInfo] = useState();
   const [couponCode, setCouponCode] = useState("");
@@ -232,7 +233,11 @@ const CourseContent = ({ courseData }) => {
         >
           <CourseLeftSection course={courseData?.data} />
 
-          <CourseTabs courseData={courseData?.data} data2={courseData?.review_statistics} />
+          <CourseTabs
+            courseData={courseData?.data}
+            data2={courseData?.review_statistics}
+            refetch={refetch}
+          />
         </div>
 
         {/* right card */}
@@ -243,6 +248,8 @@ const CourseContent = ({ courseData }) => {
             couponCode={couponCode}
             setCouponCode={setCouponCode}
           />
+          {/* Review Form Section */}
+          <CourseReviewForm refetch={refetch} isReview={courseData?.isReview} />
         </div>
       </div>
 

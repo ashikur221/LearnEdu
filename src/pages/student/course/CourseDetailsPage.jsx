@@ -11,8 +11,8 @@ import { ScrollRestoration, useParams } from "react-router-dom";
 
 const CourseDetailsPage = () => {
   const { id } = useParams();
-  const { data: courseData } = useSingleCourseData(id);
-  console.log('from Course Details',id, courseData);
+  const { data: courseData, refetch } = useSingleCourseData(id);
+  console.log("from Course Details", id, courseData);
 
   return (
     <div>
@@ -22,7 +22,7 @@ const CourseDetailsPage = () => {
         title={courseData?.data?.title}
       />
       <CommonPageWrapper>
-        <CourseContent courseData={courseData} />
+        <CourseContent courseData={courseData} refetch={refetch} />
         <Newsletter />
       </CommonPageWrapper>
     </div>
