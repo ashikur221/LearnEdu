@@ -6,41 +6,31 @@ import React, { useState } from "react";
 import { FaChevronDown } from "react-icons/fa6";
 import { motion } from "framer-motion";
 import { useLocation } from "react-router-dom";
-export const accordingData = [
-  {
-    title: "What services does Omnedu offer?",
-    description:
-      "Omnedu provides a comprehensive learning platform with on-demand courses, live sessions, and freelance opportunities for learners, instructors, and professionals seeking to grow their skills or income.",
-  },
-  {
-    title: "How can I start learning on Omnedu?",
-    description:
-      "Simply sign up, browse through the available courses, and enroll in the one that matches your goals. You can learn at your own pace with lifetime access to course materials.",
-  },
-  {
-    title: "Can I become an instructor on Omnedu?",
-    description:
-      "Yes! Omnedu welcomes educators and industry experts to create and publish courses. Use our intuitive tools to manage content, track learner progress, and monetize your expertise.",
-  },
-  {
-    title: "What makes Omnedu different from other learning platforms?",
-    description:
-      "Omnedu combines learning with earning. You can not only gain new skills but also offer freelance services, build your portfolio, and connect with clients — all in one place.",
-  },
-  {
-    title: "Is Omnedu suitable for beginners?",
-    description:
-      "Absolutely. We offer beginner-friendly courses in design, development, marketing, business, and more — with structured content and hands-on projects to help you grow from the ground up.",
-  },
-];
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import { useQuery } from "@tanstack/react-query";
+import SkeletonAccordian from "@/common/skeleton/SkeletonAccordian";
 
 const Accordian = () => {
   const location = useLocation();
   const currentPath = location.pathname;
   const [isAccordingOpen, setIsAccordingOpen] = useState(0);
+  const axiosPublic = useAxiosPublic();
 
   const handleClick = (index) =>
     setIsAccordingOpen((prevIndex) => (prevIndex === index ? null : index));
+
+  const { data, isLoading } = useQuery({
+    queryKey: ["accordianData"],
+    queryFn: async () => {
+      const res = await axiosPublic.get(`/faq`);
+      return res?.data?.data;
+    },
+  });
+  const accordingData = data;
+
+  if (isLoading) {
+    return <SkeletonAccordian />;
+  }
   return (
     <div className="relative section-padding-x py-8 md:py-12 flex flex-col-reverse lg:flex-row items-center gap-12">
       <motion.div
@@ -76,7 +66,9 @@ const Accordian = () => {
                 className="flex gap-2 cursor-pointer items-center justify-between w-full"
                 onClick={() => handleClick(index)}
               >
-                <h2 className="font-[600] text-[1.2rem]">{according.title}</h2>
+                <h2 className="font-[600] text-[1.2rem]">
+                  {according.question}
+                </h2>
                 <p>
                   <FaChevronDown
                     className={`text-[1.2rem] dark:text-theme-primary text-text transition-all duration-300 ${
@@ -94,7 +86,7 @@ const Accordian = () => {
                 }`}
               >
                 <p className="text-[#424242] dark:text-[#abc2d3] text-[0.9rem] overflow-hidden">
-                  {according.description}
+                  {according.answer}
                 </p>
               </div>
             </article>
