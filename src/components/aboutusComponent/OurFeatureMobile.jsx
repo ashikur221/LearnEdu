@@ -1,5 +1,8 @@
 import FeatureModal from '@/common/FeatureModal';
+import useAxiosPublic from '@/hooks/useAxiosPublic';
 import { ImageProvider } from '@/lib/ImageProvider';
+import { ImageUrl } from '@/utils/data';
+import { useQuery } from '@tanstack/react-query';
 import React, { useState } from 'react';
 
 const OurFeatureMobile = () => {
@@ -10,88 +13,83 @@ const OurFeatureMobile = () => {
         setSelectedFeature(feature);
         setModalOpen(true);
     };
-    const features = [
-        {
-            id: 1,
-            icon: ImageProvider.feature3,
-            title: "Video, PDF, and quiz support",
-            description:
-                "We offer rich content formats including videos, PDFs, and interactive quizzes to enhance learning and keep users engaged.",
-            details:
-                "With this feature, instructors can upload high-quality video lectures, attach supporting PDF documents for deeper study, and create quizzes to test learner understanding.",
-            position: "top-left",
-        },
-        {
-            id: 2,
-            icon: ImageProvider.feature2,
-            title: "Video & Communication Features",
-            description:
-                "Our platform supports multiple languages, making learning accessible and comfortable for users from diverse backgrounds.",
-            details: "This feature supports integrated video calls and chat.",
-            position: "top",
-        },
-        {
-            id: 3,
-            icon: ImageProvider.feature4,
-            title: "LMS with progress tracking and assessments",
-            description:
-                "Our platform supports multiple languages, making learning accessible and comfortable for users from diverse backgrounds.",
-            details:
-                "Students benefit from progress bars, personalized feedback, and badges.",
-            position: "top-right",
-        },
-        {
-            id: 4,
-            icon: ImageProvider.feature5,
-            title: "Zoom/live session integration",
-            description:
-                "Our platform supports multiple languages, making learning accessible and comfortable for users from diverse backgrounds.",
-            details:
-                "Instructors can schedule sessions, manage attendance, and record.",
-            position: "right",
-        },
-        {
-            id: 5,
-            icon: ImageProvider.feature6,
-            title: "Exam Preparation Section",
-            description:
-                "Our platform supports multiple languages, making learning accessible and comfortable for users from diverse backgrounds.",
-            details: "Includes instant feedback and detailed explanations.",
-            position: "bottom-right",
-        },
-        {
-            id: 6,
-            icon: ImageProvider.feature7,
-            title: "AI-powered exam simulation",
-            description:
-                "Our platform supports multiple languages, making learning accessible and comfortable for users from diverse backgrounds.",
-            details: "Adapts difficulty, gives feedback, and tracks weak areas.",
-            position: "bottom",
-            isHighlighted: true,
-        },
-        {
-            id: 7,
-            icon: ImageProvider.feature8,
-            title: "Booking system for mentorship",
-            description:
-                "Our platform supports multiple languages, making learning accessible and comfortable for users from diverse backgrounds.",
-            details: "Syncs with calendars, sends reminders, supports rescheduling.",
-            position: "bottom-left",
-        },
-        {
-            id: 8,
-            icon: ImageProvider.feature1,
-            title: "Multi-language support",
-            description:
-                "Our platform supports multiple languages, making learning accessible and comfortable for users from diverse backgrounds.",
-            details: "Supports auto-detection & subtitle support.",
-            position: "left",
-        },
-    ];
+    const axiosPublic = useAxiosPublic();
+    const { data: featureData, isSuccess } = useQuery({
+        queryKey: ["featureData"],
+        queryFn: async () => {
+            const res = await axiosPublic.get('/whofor');
+            return res?.data?.data;
+        }
+    })
+
+
+
+    let features = [];
+    if (isSuccess) {
+        features = [
+            {
+                id: 1,
+                icon: ImageUrl + featureData[0]?.image,
+                title: featureData[0]?.title,
+                description: featureData[0]?.description,
+                position: "top-left",
+            },
+            {
+                id: 2,
+                icon: ImageUrl + featureData[1]?.image,
+                title: featureData[1]?.title,
+                description: featureData[1]?.description,
+                position: "top",
+            },
+            {
+                id: 3,
+                icon: ImageUrl + featureData[2]?.image,
+                title: featureData[2]?.title,
+                description: featureData[2]?.description,
+                position: "top-right",
+            },
+            {
+                id: 4,
+                icon: ImageUrl + featureData[3]?.image,
+                title: featureData[3]?.title,
+                description: featureData[3]?.description,
+                position: "right",
+            },
+            {
+                id: 5,
+                icon: ImageUrl + featureData[4]?.image,
+                title: featureData[4]?.title,
+                description: featureData[4]?.description,
+                position: "bottom-right",
+            },
+            {
+                id: 6,
+                icon: ImageUrl + featureData[5]?.image,
+                title: featureData[5]?.title,
+                description: featureData[5]?.description,
+                position: "bottom",
+                isHighlighted: true,
+            },
+            {
+                id: 7,
+                icon: ImageUrl + featureData[6]?.image,
+                title: featureData[6]?.title,
+                description: featureData[6]?.description,
+                position: "bottom-left",
+            },
+            {
+                id: 8,
+                icon: ImageUrl + featureData[7]?.image,
+                title: featureData[7]?.title,
+                description: featureData[7]?.description,
+                position: "left",
+            },
+        ];
+    }
 
     return (
         <div className='section-padding-x grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
-            {features.map((feature, index) => (
+            {features?.map((feature, index) => (
                 <div
                     key={feature.id}
                 >

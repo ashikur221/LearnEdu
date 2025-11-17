@@ -35,8 +35,17 @@ const FeatureCard = () => {
         }&search=${search}`
       );
       return res?.data?.data;
+<<<<<<< HEAD
     },
   });
+=======
+    }
+  })
+
+
+  
+
+>>>>>>> 6b3fa2a35e636d4ce24552f182578855b629733d
 
   // category loading
   if (categoriesLoading) {
