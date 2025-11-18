@@ -45,7 +45,7 @@ const UpdateSocialLink = () => {
             <input
               type="text"
               placeholder="Enter your destination"
-              {...register("destination", {
+              {...register("designation", {
                 required: "Destination is required",
               })}
               className="w-full border rounded-md px-3 py-2"
@@ -55,9 +55,9 @@ const UpdateSocialLink = () => {
             <label className="block mb-1 font-medium">Add Exprience</label>
             <input
               type="number"
-              placeholder="Enter your exprience"
-              {...register("exprience", {
-                required: "Exprience is required",
+              placeholder="Enter your experience"
+              {...register("experience", {
+                required: "Experience is required",
               })}
               className="w-full border rounded-md px-3 py-2"
             />
