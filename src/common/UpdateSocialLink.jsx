@@ -41,7 +41,7 @@ const UpdateSocialLink = () => {
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="my-4">
-            <label className="block mb-1 font-medium">Add Destination</label>
+            <label className="block mb-1 font-medium">Add Designation</label>
             <input
               type="text"
               placeholder="Enter your destination"
@@ -52,7 +52,7 @@ const UpdateSocialLink = () => {
             />
           </div>
           <div className="my-4">
-            <label className="block mb-1 font-medium">Add Exprience</label>
+            <label className="block mb-1 font-medium">Year Experience</label>
             <input
               type="number"
               placeholder="Enter your experience"
@@ -123,15 +123,15 @@ const UpdateSocialLink = () => {
               className="w-full border rounded-md px-3 py-2"
             />
           </div>
-          <div className="my-4">
-            <label className="block mb-1 font-medium">Whatsup Link</label>
+          {/* <div className="my-4">
+            <label className="block mb-1 font-medium">WhatsUp Link</label>
             <input
               type="text"
               placeholder="Enter your whatsup link"
               {...register("whatsapp", { required: "Whatsup is required" })}
               className="w-full border rounded-md px-3 py-2"
             />
-          </div>
+          </div> */}
         </div>
         <button
           type="submit"
