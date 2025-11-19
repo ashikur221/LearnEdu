@@ -15,6 +15,7 @@ const LanguageDropdown = ({ setIsOpen, isOpen }) => {
       { code: "es", name: "Spanish", icon: "https://flagcdn.com/es.svg" },
       { code: "de", name: "German", icon: "https://flagcdn.com/de.svg" },
       { code: "ar", name: "Arabic", icon: "https://flagcdn.com/sa.svg" },
+      { code: "ht", name: "Haitian Creole", icon: "https://flagcdn.com/ht.svg" },
     ],
     []
   );
@@ -119,11 +120,10 @@ const LanguageDropdown = ({ setIsOpen, isOpen }) => {
                   key={language.code}
                   type="button"
                   onClick={() => handleLanguageChange(language.code)}
-                  className={`flex items-center w-full px-4 py-2 md:py-3 text-sm text-left ${
-                    selectedLanguage === language.code
+                  className={`flex items-center w-full px-4 py-2 md:py-3 text-sm text-left ${selectedLanguage === language.code
                       ? "bg-white text-custom-primary"
                       : "text-gray-700 hover:bg-orange-50"
-                  }`}
+                    }`}
                 >
                   <img
                     src={language.icon}
