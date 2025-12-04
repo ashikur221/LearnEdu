@@ -9,6 +9,7 @@ import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { FiLoader } from "react-icons/fi";
 import useCourseCategory from "@/hooks/courseHooks/useCourseCategory";
+import { X } from "lucide-react";
 
 const AddCourse = () => {
   const {
@@ -75,7 +76,7 @@ const AddCourse = () => {
       }
       reset();
     } catch (error) {
-      toast.error(error?.response?.data?.error);
+      toast.error(error?.response?.data?.message || "Something went wrong!");
     } finally {
       setIsLoading(false);
     }
@@ -235,6 +236,7 @@ const AddCourse = () => {
             <div className="flex items-center gap-4">
               <input
                 type="file"
+                name="image"
                 id="thumb"
                 accept="image/*"
                 className="hidden"
@@ -248,11 +250,26 @@ const AddCourse = () => {
               </label>
 
               {thumbnailPreview ? (
-                <img
-                  src={thumbnailPreview}
-                  alt="thumb"
-                  className="w-[120px] h-[80px] object-cover rounded-lg border"
-                />
+                <div className="relative w-[120px] h-[80px]">
+                  <img
+                    src={thumbnailPreview}
+                    alt="thumb"
+                    className="w-full h-full object-cover rounded-lg border"
+                  />
+
+                  {/* Delete button */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setThumbnailPreview(null);
+                      setThumbnailFile(null);
+                      setValue("image", null);
+                    }}
+                    className="absolute -top-2 -right-2 bg-red-600 text-white w-4 h-4 rounded-full text-xs flex items-center justify-center shadow cursor-pointer"
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
               ) : (
                 <p className="text-gray-500 text-sm">Max 2 MB | JPG/PNG</p>
               )}
@@ -280,11 +297,26 @@ const AddCourse = () => {
               </label>
 
               {videoPreview ? (
-                <video
-                  src={videoPreview}
-                  controls
-                  className="w-[180px] h-[100px] object-cover rounded-lg border"
-                />
+                <div className="relative w-[180px] h-[100px]">
+                  <video
+                    src={videoPreview}
+                    controls
+                    className="w-full h-full object-cover rounded-lg border"
+                  />
+
+                  {/* Delete button */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVideoPreview(null);
+                      setVideoFile(null);
+                      setValue("video", null);
+                    }}
+                    className="absolute -top-2 -right-2 bg-red-600 text-white w-4 h-4 rounded-full text-xs flex items-center justify-center shadow cursor-pointer"
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
               ) : (
                 <p className="text-gray-500 text-sm">Max 50 MB | MP4/WebM</p>
               )}

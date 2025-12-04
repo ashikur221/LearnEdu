@@ -131,12 +131,8 @@ const FeatureCard = () => {
 
                   <div className="flex items-center justify-between py-3">
                     <div className="flex items-center gap-3">
-                      {/* <img className="w-8 h-8" src={course.icon} alt="icon" /> */}
                       <p>{course.instructor}</p>
                     </div>
-                    {/* <p className="py-2 px-4 rounded-full bg-[#BDC8FF33] text-theme-primary">
-                    {course.tag}
-                  </p> */}
                   </div>
 
                   <p className="md:text-lg text-theme-secondary">
